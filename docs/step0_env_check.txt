@@ -1,0 +1,19 @@
+Environment check  2026-12-19T13:09:44+00:00
+OS: Linux-7.0.0-48-generic-x86_64-with-glibc2.43
+[PASS] python >= 3.10                3.14.4
+[PASS] import numpy                  2.5.5
+[PASS] import pandas                 3.1.2
+[PASS] import anthropic              2.23.0
+[PASS] import mcp                    
+[PASS] import dotenv                 
+[PASS] import pytest                 9.2.0
+[PASS] import torch                  2.14.0+cu126 (CUDA build 12.6)
+[PASS] CUDA available                yes
+[FAIL] GPU kernels for this card     NVIDIA GeForce GTX 1060, sm_61; wheel supports sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90
+[PASS] GPU matmul + LSTM forward     checksum 262495.1
+[FAIL] .env with ANTHROPIC_API_KEY   missing; copy .env.example
+[PASS] .env not tracked              
+[PASS] no API keys in tracked files  
+[PASS] GitHub remote set             https://github.com/sylvanuskulakuyi2017-tech/explainable-electricity-load-forecasting-copilot.git
+
+13/15 checks passed
