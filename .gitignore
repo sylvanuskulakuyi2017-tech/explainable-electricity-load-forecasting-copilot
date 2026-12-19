@@ -1,0 +1,31 @@
+# secrets: never commit
+.env
+*.key
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# raw and derived data (large; reproduced by scripts, checksum recorded in docs)
+data/raw/
+data/interim/
+*.zip
+
+# caches
+.cache/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.synctex.gz

@@ -1,0 +1,10 @@
+# PyTorch is installed separately (see README, Step 0) because the GTX 1060
+# (Pascal, sm_61) needs the CUDA 12.6 wheel:
+#   pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu126
+# Versions below are minimums; exact versions are frozen in requirements.lock.txt.
+numpy>=1.26
+pandas>=2.2
+anthropic>=0.40
+mcp>=1.12,<2
+python-dotenv>=1.0
+pytest>=8.0
