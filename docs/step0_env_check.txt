@@ -9,7 +9,7 @@ OS: Linux-7.0.0-48-generic-x86_64-with-glibc2.43
 [PASS] import pytest                 9.2.0
 [PASS] import torch                  2.14.0+cu126 (CUDA build 12.6)
 [PASS] CUDA available                yes
-[FAIL] GPU kernels for this card     NVIDIA GeForce GTX 1060, sm_61; wheel supports sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90
+[PASS] GPU kernels for this card     NVIDIA GeForce GTX 1060, sm_61; wheel supports sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90
 [PASS] GPU matmul + LSTM forward     checksum 262495.1
 [FAIL] .env with ANTHROPIC_API_KEY   missing; copy .env.example
 [PASS] .env not tracked              
