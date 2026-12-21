@@ -1,0 +1,15 @@
+========================================================================
+PREPROCESSING  2026-12-21T08:25:17+00:00  (script 1.0.0, config 1.0.0)
+========================================================================
+Input integrity   13/13 checks passed
+F12 trim          removed 396 + 1263 rows
+F11 freeze        401 minutes set to missing
+Minutes kept      2,073,600  (missing load 26,380)
+Hours             34,560  valid 34,117  missing 443 (1.2818%)
+Missing reasons   {'no_data': 421, 'low_coverage': 15, 'logger_freeze': 7}
+Missing runs      15  (<= 2 h: 7); longest 121 h
+Hourly load kW    mean 1.091  min 0.124  max 6.561
+Validation        13/13 checks passed
+Output            data/processed/hourly_load.csv  (34,560 rows, 2,109,996 bytes)
+SHA-256           c27418beaea6e037cb4b36be935845291c710ab07f4d3117b9faad90afb8de12
+========================================================================
