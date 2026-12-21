@@ -1,0 +1,760 @@
+{
+  "meta": {
+    "script_version": "1.0.0",
+    "run_utc": "2026-12-21T06:37:42+00:00",
+    "python": "3.14.4",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "runtime_s": 37.4
+  },
+  "config": {
+    "near_zero_kw": 0.05,
+    "missing_tokens": [
+      "",
+      "?"
+    ],
+    "voltage_band_v": [
+      207,
+      253
+    ],
+    "submeter_tolerance_wh": 1.0,
+    "apparent_power_tolerance": 0.15,
+    "stuck_run_min_minutes": 60
+  },
+  "documented": {
+    "instances": 2075259,
+    "features": 9,
+    "period": "December 2006 to November 2010 (47 months)",
+    "missing_rows_pct_approx": 1.25,
+    "licence": "CC BY 4.0",
+    "doi": "10.24432/C58K54",
+    "file": "household_power_consumption.txt"
+  },
+  "integrity": {
+    "input_path": "data/raw/household_power_consumption.zip",
+    "input_size_bytes": 20640916,
+    "input_sha256": "9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff",
+    "zip_members": [
+      "household_power_consumption.txt"
+    ],
+    "zip_test": "OK",
+    "data_member": "household_power_consumption.txt",
+    "data_size_bytes": 132960755,
+    "data_sha256": "4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7"
+  },
+  "n_rows": 2075259,
+  "format": {
+    "header": [
+      "Date",
+      "Time",
+      "Global_active_power",
+      "Global_reactive_power",
+      "Voltage",
+      "Global_intensity",
+      "Sub_metering_1",
+      "Sub_metering_2",
+      "Sub_metering_3"
+    ],
+    "physical_lines": 2075260,
+    "encoding_utf8_ok": true,
+    "separator": ";",
+    "line_endings": "CRLF",
+    "unparseable_timestamps": 0,
+    "unparseable_timestamp_examples": [],
+    "raw_dtypes": {
+      "Date": "str",
+      "Time": "str",
+      "Global_active_power": "str",
+      "Global_reactive_power": "str",
+      "Voltage": "str",
+      "Global_intensity": "str",
+      "Sub_metering_1": "str",
+      "Sub_metering_2": "str",
+      "Sub_metering_3": "str"
+    },
+    "parsed_dtypes": {
+      "timestamp": "datetime64[us]",
+      "Global_active_power": "float64",
+      "Global_reactive_power": "float64",
+      "Voltage": "float64",
+      "Global_intensity": "float64",
+      "Sub_metering_1": "float64",
+      "Sub_metering_2": "float64",
+      "Sub_metering_3": "float64"
+    },
+    "tokens": {
+      "Global_active_power": {
+        "missing_token_counts": {
+          "": 0,
+          "?": 25979
+        },
+        "unparseable_count": 0,
+        "unparseable_examples": [],
+        "max_decimals": 3
+      },
+      "Global_reactive_power": {
+        "missing_token_counts": {
+          "": 0,
+          "?": 25979
+        },
+        "unparseable_count": 0,
+        "unparseable_examples": [],
+        "max_decimals": 3
+      },
+      "Voltage": {
+        "missing_token_counts": {
+          "": 0,
+          "?": 25979
+        },
+        "unparseable_count": 0,
+        "unparseable_examples": [],
+        "max_decimals": 3
+      },
+      "Global_intensity": {
+        "missing_token_counts": {
+          "": 0,
+          "?": 25979
+        },
+        "unparseable_count": 0,
+        "unparseable_examples": [],
+        "max_decimals": 3
+      },
+      "Sub_metering_1": {
+        "missing_token_counts": {
+          "": 0,
+          "?": 25979
+        },
+        "unparseable_count": 0,
+        "unparseable_examples": [],
+        "max_decimals": 3
+      },
+      "Sub_metering_2": {
+        "missing_token_counts": {
+          "": 0,
+          "?": 25979
+        },
+        "unparseable_count": 0,
+        "unparseable_examples": [],
+        "max_decimals": 3
+      },
+      "Sub_metering_3": {
+        "missing_token_counts": {
+          "": 25979,
+          "?": 0
+        },
+        "unparseable_count": 0,
+        "unparseable_examples": [],
+        "max_decimals": 3
+      }
+    },
+    "duplicate_rows": 0
+  },
+  "time": {
+    "first": "2006-12-16 17:24",
+    "last": "2010-11-26 21:02",
+    "span_days": 1441.15,
+    "expected_minutes_in_span": 2075259,
+    "unique_timestamps": 2075259,
+    "rows_out_of_order": 0,
+    "is_sorted": true,
+    "timestamps_not_on_whole_minute": 0,
+    "duplicate_timestamp_rows": 0,
+    "duplicate_timestamps_distinct": 0,
+    "duplicate_timestamps_with_conflicting_values": 0,
+    "duplicate_timestamp_examples": [],
+    "step_distribution": {
+      "0 days 00:01:00": 2075258
+    },
+    "gaps_absent_rows": {
+      "count": 0,
+      "missing_minutes_total": 0,
+      "largest": []
+    }
+  },
+  "missing": {
+    "rows_all_numeric_missing": 25979,
+    "rows_all_numeric_missing_pct": 1.2518,
+    "rows_partially_missing": 0,
+    "per_column": {
+      "Global_active_power": {
+        "count": 25979,
+        "pct": 1.2518
+      },
+      "Global_reactive_power": {
+        "count": 25979,
+        "pct": 1.2518
+      },
+      "Voltage": {
+        "count": 25979,
+        "pct": 1.2518
+      },
+      "Global_intensity": {
+        "count": 25979,
+        "pct": 1.2518
+      },
+      "Sub_metering_1": {
+        "count": 25979,
+        "pct": 1.2518
+      },
+      "Sub_metering_2": {
+        "count": 25979,
+        "pct": 1.2518
+      },
+      "Sub_metering_3": {
+        "count": 25979,
+        "pct": 1.2518
+      }
+    },
+    "grid_minutes": 2075259,
+    "grid_minutes_missing_target": 25979,
+    "grid_minutes_missing_target_pct": 1.2518,
+    "missing_runs": {
+      "count": 71,
+      "by_length": {
+        "1 min": 38,
+        "2-5 min": 17,
+        "6-30 min": 3,
+        "31-60 min": 4,
+        "61-180 min": 2,
+        "181 min-1 day": 1,
+        "> 1 day": 6
+      },
+      "minutes_by_length": {
+        "1 min": 38,
+        "2-5 min": 38,
+        "6-30 min": 51,
+        "31-60 min": 161,
+        "61-180 min": 153,
+        "181 min-1 day": 891,
+        "> 1 day": 24647
+      },
+      "longest": [
+        {
+          "start": "2010-08-17 21:02",
+          "end": "2010-08-22 21:27",
+          "minutes": 7226,
+          "hours": 120.4
+        },
+        {
+          "start": "2010-09-25 03:56",
+          "end": "2010-09-28 19:12",
+          "minutes": 5237,
+          "hours": 87.3
+        },
+        {
+          "start": "2007-04-28 00:21",
+          "end": "2007-04-30 14:23",
+          "minutes": 3723,
+          "hours": 62.0
+        },
+        {
+          "start": "2009-06-13 00:30",
+          "end": "2009-06-15 07:34",
+          "minutes": 3305,
+          "hours": 55.1
+        },
+        {
+          "start": "2010-01-12 14:53",
+          "end": "2010-01-14 19:01",
+          "minutes": 3129,
+          "hours": 52.1
+        },
+        {
+          "start": "2010-03-20 03:52",
+          "end": "2010-03-21 13:38",
+          "minutes": 2027,
+          "hours": 33.8
+        },
+        {
+          "start": "2009-08-13 05:00",
+          "end": "2009-08-13 19:50",
+          "minutes": 891,
+          "hours": 14.8
+        },
+        {
+          "start": "2007-07-15 16:49",
+          "end": "2007-07-15 18:11",
+          "minutes": 83,
+          "hours": 1.4
+        },
+        {
+          "start": "2008-12-10 10:48",
+          "end": "2008-12-10 11:57",
+          "minutes": 70,
+          "hours": 1.2
+        },
+        {
+          "start": "2007-07-15 18:21",
+          "end": "2007-07-15 19:07",
+          "minutes": 47,
+          "hours": 0.8
+        },
+        {
+          "start": "2008-10-25 10:28",
+          "end": "2008-10-25 11:10",
+          "minutes": 43,
+          "hours": 0.7
+        },
+        {
+          "start": "2009-02-01 16:29",
+          "end": "2009-02-01 17:06",
+          "minutes": 38,
+          "hours": 0.6
+        },
+        {
+          "start": "2007-06-09 17:59",
+          "end": "2007-06-09 18:31",
+          "minutes": 33,
+          "hours": 0.6
+        },
+        {
+          "start": "2009-02-17 10:06",
+          "end": "2009-02-17 10:29",
+          "minutes": 24,
+          "hours": 0.4
+        },
+        {
+          "start": "2007-08-01 08:12",
+          "end": "2007-08-01 08:32",
+          "minutes": 21,
+          "hours": 0.3
+        }
+      ]
+    },
+    "missing_pct_by_month": {
+      "2006-12": 0.02,
+      "2007-01": 0.0,
+      "2007-02": 0.0,
+      "2007-03": 0.0,
+      "2007-04": 8.62,
+      "2007-05": 0.0,
+      "2007-06": 0.1,
+      "2007-07": 0.29,
+      "2007-08": 0.05,
+      "2007-09": 0.0,
+      "2007-10": 0.0,
+      "2007-11": 0.0,
+      "2007-12": 0.0,
+      "2008-01": 0.0,
+      "2008-02": 0.01,
+      "2008-03": 0.0,
+      "2008-04": 0.0,
+      "2008-05": 0.0,
+      "2008-06": 0.0,
+      "2008-07": 0.0,
+      "2008-08": 0.0,
+      "2008-09": 0.0,
+      "2008-10": 0.1,
+      "2008-11": 0.02,
+      "2008-12": 0.16,
+      "2009-01": 0.0,
+      "2009-02": 0.16,
+      "2009-03": 0.0,
+      "2009-04": 0.0,
+      "2009-05": 0.01,
+      "2009-06": 7.65,
+      "2009-07": 0.01,
+      "2009-08": 2.0,
+      "2009-09": 0.01,
+      "2009-10": 0.0,
+      "2009-11": 0.0,
+      "2009-12": 0.0,
+      "2010-01": 7.01,
+      "2010-02": 0.0,
+      "2010-03": 4.54,
+      "2010-04": 0.0,
+      "2010-05": 0.0,
+      "2010-06": 0.0,
+      "2010-07": 0.0,
+      "2010-08": 16.19,
+      "2010-09": 12.12,
+      "2010-10": 0.0,
+      "2010-11": 0.0
+    }
+  },
+  "describe": {
+    "Global_active_power": {
+      "unit": "kW",
+      "count": 2049280,
+      "mean": 1.091615,
+      "std": 1.057294,
+      "min": 0.076,
+      "p0.1": 0.08,
+      "p1": 0.11,
+      "p5": 0.184,
+      "p25": 0.308,
+      "p50": 0.602,
+      "p75": 1.528,
+      "p95": 3.264,
+      "p99": 4.85,
+      "p99.9": 6.79,
+      "max": 11.122,
+      "skewness": 1.786233,
+      "distinct_values": 4186
+    },
+    "Global_reactive_power": {
+      "unit": "kW",
+      "count": 2049280,
+      "mean": 0.123714,
+      "std": 0.112722,
+      "min": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p25": 0.048,
+      "p50": 0.1,
+      "p75": 0.194,
+      "p95": 0.338,
+      "p99": 0.478,
+      "p99.9": 0.698,
+      "max": 1.39,
+      "skewness": 1.261914,
+      "distinct_values": 532
+    },
+    "Voltage": {
+      "unit": "V",
+      "count": 2049280,
+      "mean": 240.839858,
+      "std": 3.239987,
+      "min": 223.2,
+      "p0.1": 228.55,
+      "p1": 232.14,
+      "p5": 235.12,
+      "p25": 238.99,
+      "p50": 241.01,
+      "p75": 242.89,
+      "p95": 245.94,
+      "p99": 248.27,
+      "p99.9": 250.63,
+      "max": 254.15,
+      "skewness": -0.326665,
+      "distinct_values": 2837
+    },
+    "Global_intensity": {
+      "unit": "A",
+      "count": 2049280,
+      "mean": 4.627759,
+      "std": 4.444396,
+      "min": 0.2,
+      "p0.1": 0.2,
+      "p1": 0.6,
+      "p5": 0.8,
+      "p25": 1.4,
+      "p50": 2.6,
+      "p75": 6.4,
+      "p95": 13.8,
+      "p99": 20.6,
+      "p99.9": 29.0,
+      "max": 48.4,
+      "skewness": 1.8491,
+      "distinct_values": 221
+    },
+    "Sub_metering_1": {
+      "unit": "Wh",
+      "count": 2049280,
+      "mean": 1.121923,
+      "std": 6.153031,
+      "min": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p95": 1.0,
+      "p99": 38.0,
+      "p99.9": 44.0,
+      "max": 88.0,
+      "skewness": 5.944541,
+      "distinct_values": 88
+    },
+    "Sub_metering_2": {
+      "unit": "Wh",
+      "count": 2049280,
+      "mean": 1.29852,
+      "std": 5.822026,
+      "min": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 1.0,
+      "p95": 2.0,
+      "p99": 36.0,
+      "p99.9": 71.0,
+      "max": 80.0,
+      "skewness": 7.090553,
+      "distinct_values": 81
+    },
+    "Sub_metering_3": {
+      "unit": "Wh",
+      "count": 2049280,
+      "mean": 6.458447,
+      "std": 8.437154,
+      "min": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 17.0,
+      "p95": 19.0,
+      "p99": 20.0,
+      "p99.9": 30.0,
+      "max": 31.0,
+      "skewness": 0.724688,
+      "distinct_values": 32
+    }
+  },
+  "values": {
+    "negative_values": {
+      "Global_active_power": 0,
+      "Global_reactive_power": 0,
+      "Voltage": 0,
+      "Global_intensity": 0,
+      "Sub_metering_1": 0,
+      "Sub_metering_2": 0,
+      "Sub_metering_3": 0
+    },
+    "zero_load_rows": 0,
+    "near_zero_load_rows": {
+      "threshold_kw": 0.05,
+      "count": 0,
+      "count_incl_zero": 0
+    },
+    "min_positive_load_kw": 0.076,
+    "statistical_outliers": {
+      "Global_active_power": {
+        "iqr_1.5_low": 0,
+        "iqr_1.5_high": 94907,
+        "iqr_3_high": 14376,
+        "robust_z_gt_3.5": 171076,
+        "fence_high_1.5": 3.358
+      },
+      "Global_reactive_power": {
+        "iqr_1.5_low": 0,
+        "iqr_1.5_high": 40420,
+        "iqr_3_high": 3899,
+        "robust_z_gt_3.5": 8594,
+        "fence_high_1.5": 0.413
+      },
+      "Voltage": {
+        "iqr_1.5_low": 37187,
+        "iqr_1.5_high": 13880,
+        "iqr_3_high": 0,
+        "robust_z_gt_3.5": 10707,
+        "fence_high_1.5": 248.74
+      },
+      "Global_intensity": {
+        "iqr_1.5_low": 0,
+        "iqr_1.5_high": 100961,
+        "iqr_3_high": 16466,
+        "robust_z_gt_3.5": 147067,
+        "fence_high_1.5": 13.9
+      },
+      "Sub_metering_1": {
+        "iqr_1.5_low": 0,
+        "iqr_1.5_high": 169105,
+        "iqr_3_high": 169105,
+        "robust_z_gt_3.5": 0,
+        "fence_high_1.5": 0.0
+      },
+      "Sub_metering_2": {
+        "iqr_1.5_low": 0,
+        "iqr_1.5_high": 77151,
+        "iqr_3_high": 64224,
+        "robust_z_gt_3.5": 0,
+        "fence_high_1.5": 2.5
+      },
+      "Sub_metering_3": {
+        "iqr_1.5_low": 0,
+        "iqr_1.5_high": 0,
+        "iqr_3_high": 0,
+        "robust_z_gt_3.5": 715610,
+        "fence_high_1.5": 42.5
+      }
+    },
+    "top10_load": [
+      {
+        "timestamp": "2009-02-22 17:09",
+        "kw": 11.122
+      },
+      {
+        "timestamp": "2007-03-04 19:34",
+        "kw": 10.67
+      },
+      {
+        "timestamp": "2007-03-04 19:33",
+        "kw": 10.65
+      },
+      {
+        "timestamp": "2009-02-22 17:08",
+        "kw": 10.536
+      },
+      {
+        "timestamp": "2008-11-30 20:19",
+        "kw": 10.348
+      },
+      {
+        "timestamp": "2008-10-19 01:24",
+        "kw": 10.29
+      },
+      {
+        "timestamp": "2008-01-27 19:24",
+        "kw": 10.162
+      },
+      {
+        "timestamp": "2007-03-04 19:32",
+        "kw": 10.154
+      },
+      {
+        "timestamp": "2008-11-30 20:17",
+        "kw": 10.074
+      },
+      {
+        "timestamp": "2008-10-19 01:25",
+        "kw": 10.064
+      }
+    ]
+  },
+  "physics": {
+    "rows_checked": 2049280,
+    "submeters_exceed_total_energy": {
+      "count": 33,
+      "pct": 0.0016,
+      "worst_wh": -2.4
+    },
+    "unmetered_energy_wh_per_min": {
+      "mean": 9.314693,
+      "min": -2.4,
+      "max": 124.833333
+    },
+    "apparent_power_mismatch_gt_15pct": {
+      "rows_with_S_over_0.5kVA": 1133937,
+      "count": 12151,
+      "pct": 1.0716,
+      "median_rel_diff": 0.010919
+    },
+    "voltage_outside_207_253V": {
+      "low": 0,
+      "high": 57
+    },
+    "stuck_load_runs_ge_60min": {
+      "count": 1,
+      "longest": [
+        {
+          "start": "2008-10-06 10:09",
+          "minutes": 401,
+          "value_kw": 0.36
+        }
+      ]
+    }
+  },
+  "calendar": {
+    "days_in_span": 1442,
+    "complete_days_1440": 1358,
+    "partial_days": 75,
+    "days_without_valid_data": 9,
+    "first_day_valid_minutes": 396,
+    "last_day_valid_minutes": 1263,
+    "rows_per_year": {
+      "2006": 21996,
+      "2007": 525600,
+      "2008": 527040,
+      "2009": 525600,
+      "2010": 475023
+    },
+    "hourly_preview": {
+      "hours_in_span": 34589,
+      "hours_by_coverage": {
+        "<60_valid_minutes": 504,
+        "<45_valid_minutes": 438,
+        "<30_valid_minutes": 432,
+        "<1_valid_minutes": 421
+      },
+      "hourly_mean_kw_min": 0.124,
+      "hourly_mean_kw_max": 6.560533,
+      "hours_with_mean_below_near_zero": 0,
+      "hours_with_mean_below_0.1kw": 0,
+      "note": "hours with >= 30 valid minutes, no filling; Step 2 defines the final rule"
+    }
+  },
+  "documented_comparison": [
+    {
+      "item": "rows",
+      "documented": 2075259,
+      "observed": 2075259,
+      "match": true
+    },
+    {
+      "item": "columns (incl. Date, Time)",
+      "documented": 9,
+      "observed": 9,
+      "match": true
+    },
+    {
+      "item": "column names",
+      "documented": "Date, Time, Global_active_power, Global_reactive_power, Voltage, Global_intensity, Sub_metering_1, Sub_metering_2, Sub_metering_3",
+      "observed": "Date, Time, Global_active_power, Global_reactive_power, Voltage, Global_intensity, Sub_metering_1, Sub_metering_2, Sub_metering_3",
+      "match": true
+    },
+    {
+      "item": "period",
+      "documented": "December 2006 to November 2010 (47 months)",
+      "observed": "2006-12-16 17:24 to 2010-11-26 21:02",
+      "match": true
+    },
+    {
+      "item": "rows with missing values (%)",
+      "documented": "~1.25",
+      "observed": 1.2518,
+      "match": true
+    },
+    {
+      "item": "data file name",
+      "documented": "household_power_consumption.txt",
+      "observed": "household_power_consumption.txt",
+      "match": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "issue": "Missing load minutes",
+      "evidence": "25979 minutes (1.2518%) in 71 runs; longest 120.4 h",
+      "affects": "Step 2 coverage and forward-fill limit"
+    },
+    {
+      "id": "F8",
+      "issue": "Statistical outliers in load (high side)",
+      "evidence": "94907 minutes above Q3+1.5 IQR (3.358 kW); max 11.122 kW",
+      "affects": "keep or cap (load is right-skewed)"
+    },
+    {
+      "id": "F9",
+      "issue": "Sub-meters exceed total active energy",
+      "evidence": "33 rows (worst -2.4 Wh)",
+      "affects": "use of sub-meter features"
+    },
+    {
+      "id": "F10",
+      "issue": "Voltage outside 230 V +/-10 %",
+      "evidence": "{'low': 0, 'high': 57}",
+      "affects": "voltage is not a model input"
+    },
+    {
+      "id": "F11",
+      "issue": "Identical consecutive load readings >= 60 min",
+      "evidence": "1 runs; longest 401 min",
+      "affects": "possible sensor freeze"
+    },
+    {
+      "id": "F12",
+      "issue": "Partial first/last day",
+      "evidence": "first 396, last 1263 valid minutes",
+      "affects": "Step 3 split boundaries"
+    }
+  ]
+}

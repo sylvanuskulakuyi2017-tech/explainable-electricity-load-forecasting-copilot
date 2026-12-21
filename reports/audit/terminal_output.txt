@@ -1,0 +1,31 @@
+======================================================================
+DATASET AUDIT  2026-12-21T06:37:42+00:00  (script 1.0.0)
+======================================================================
+File              data/raw/household_power_consumption.zip  (20,640,916 bytes)
+SHA-256 (input)   9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff
+SHA-256 (data)    4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7  [household_power_consumption.txt]
+Expected SHA-256  not given
+Rows              2,075,259   Columns 9
+Period            2006-12-16 17:24 .. 2010-11-26 21:02  (1441.15 days)
+Sorted            True   duplicate timestamps 0   duplicate rows 0
+Absent minutes    0 in 0 gaps
+Missing rows      25,979 (1.2518%), partial 0
+Missing load      25,979 of 2,075,259 grid minutes (1.2518%), 71 runs, longest 120.4 h
+Negative values   0
+Zero load         0   near-zero (<0.05 kW) 0
+Load kW           mean 1.092  median 0.602  min 0.076  max 11.122
+Outliers (load)   94,907 above Q3+1.5 IQR
+Sub-meter > total 33   voltage out of band 57   stuck runs >=60 min 1
+Complete days     1358 of 1442   hours <30 valid min 432
+----------------------------------------------------------------------
+Documented vs observed:
+  [OK ] rows: documented 2075259, observed 2075259
+  [OK ] columns (incl. Date, Time): documented 9, observed 9
+  [OK ] period: documented December 2006 to November 2010 (47 months), observed 2006-12-16 17:24 to 2010-11-26 21:02
+  [OK ] rows with missing values (%): documented ~1.25, observed 1.2518
+  [OK ] data file name: documented household_power_consumption.txt, observed household_power_consumption.txt
+----------------------------------------------------------------------
+Findings requiring a decision: 6 (F1, F8, F9, F10, F11, F12)
+======================================================================
+
+Written to reports/audit/: audit_summary.txt, audit_report.md, audit_results.json, household_power_consumption.zip.sha256
