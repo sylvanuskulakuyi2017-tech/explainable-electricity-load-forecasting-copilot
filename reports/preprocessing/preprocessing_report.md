@@ -165,7 +165,7 @@ Same input, config and script version produce a byte-identical CSV (tested in
 `tests/test_preprocess.py`).
 
 ### Manual verification of hourly aggregation for three out of 6
-
+### 1
 - Date: 17 December 2006
 - file name: 20061217_0000.txt
 - Time interval: 00:00–00:59
@@ -179,3 +179,37 @@ Same input, config and script version produce a byte-identical CSV (tested in
 - Pipeline-generated mean: 1.882467 kW
 - Absolute difference (6 d.p.): 0.000000 kW
 - Verification status: PASS
+### 2
+- Date: 21 December 2006
+- file name: 20061221_1100.txt
+- Time interval: 11:00–11:59
+- Original dataset lines: 6818–6877
+- Variable: Global_active_power
+- Total observations: 60
+- Valid observations: 58
+- Missing observations: 2
+- Missing timestamps: 11:23 and 11:24
+- Coverage: 96.67%
+- Minimum required coverage: 75%
+- Sum of valid readings: 31.010
+- Independently calculated mean: 0.534655 kW
+- Pipeline-generated mean: 0.534655 kW
+- Absolute difference (6 d.p.): 0.000000 kW
+- Verification status: PASS
+### 3
+- Date: 20 May 2010
+- file name: 20100520_2300.txt
+- Time interval: 23:00–23:59
+- Original dataset lines: 1801778–1801837
+- Variable: Global_active_power
+- Total observations: 60
+- Valid observations: 60
+- Missing observations: 0
+- Coverage: 100%
+- Minimum required coverage: 75%
+- Sum of valid readings: 34.148
+- Independently calculated mean: 0.569133 kW
+- Pipeline-generated mean: 0.569133 kW
+- Absolute difference (6 d.p.): 0.000000 kW
+- Verification status: PASS
+
