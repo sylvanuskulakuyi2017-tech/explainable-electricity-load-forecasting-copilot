@@ -163,3 +163,19 @@ sha256sum -c data/processed/hourly_load.csv.sha256
 ```
 Same input, config and script version produce a byte-identical CSV (tested in
 `tests/test_preprocess.py`).
+
+### Manual verification of hourly aggregation for three out of 6
+
+- Date: 17 December 2006
+- file name: 20061217_0000.txt
+- Time interval: 00:00–00:59
+- Original dataset lines: 398–457
+- Variable: Global_active_power
+- Valid observations: 60
+- Missing observations: 0
+- Coverage: 100%
+- Sum of readings: 112.948
+- Independently calculated mean: 1.882467 kW
+- Pipeline-generated mean: 1.882467 kW
+- Absolute difference (6 d.p.): 0.000000 kW
+- Verification status: PASS
