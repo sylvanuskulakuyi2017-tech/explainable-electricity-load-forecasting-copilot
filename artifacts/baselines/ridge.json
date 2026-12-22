@@ -1,0 +1,36 @@
+{
+  "alpha": 1000,
+  "selection": [
+    {
+      "alpha": 1,
+      "holdout_MAE_kW": 0.37681564396518075
+    },
+    {
+      "alpha": 10,
+      "holdout_MAE_kW": 0.3767624483543495
+    },
+    {
+      "alpha": 100,
+      "holdout_MAE_kW": 0.37634141793023124
+    },
+    {
+      "alpha": 1000,
+      "holdout_MAE_kW": 0.37408791516975
+    },
+    {
+      "alpha": 10000,
+      "holdout_MAE_kW": 0.3744836889805162
+    },
+    {
+      "alpha": 100000,
+      "holdout_MAE_kW": 0.41276960552328873
+    }
+  ],
+  "holdout": {
+    "cutoff": "2009-05-27 15:00",
+    "fit_samples": 20611,
+    "holdout_samples": 2293
+  },
+  "n_features": 1346,
+  "features": "X_seq (168x7) + X_fut (24x7) + X_ctx (2), flattened"
+}

@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "evaluation": {
+    "split": "val",
+    "primary": "validation forecasts issued at 00:00 (daily_issue = 1)",
+    "secondary": "all hourly validation forecasts",
+    "test_split_used": false
+  },
+  "near_zero_kw": 0.05,
+  "reference_model": "seasonal_naive_168h",
+  "models": ["persistence", "seasonal_naive_24h", "seasonal_naive_168h", "same_hour_mean_7d",
+             "hour_of_week_profile", "ridge", "sarima"],
+  "same_hour_mean_days": 7,
+  "ridge": {"alphas": [1, 10, 100, 1000, 10000, 100000], "holdout_fraction": 0.10},
+  "sarima": {
+    "fit_on": "last fit_window_days of the training split; parameters then fixed",
+    "fit_window_days": 84,
+    "p": [1, 2], "d": 0, "q": [0, 1],
+    "P": [0, 1], "D": 1, "Q": [0, 1], "s": 24,
+    "weekly_fourier_k": 2,
+    "maxiter": 200
+  },
+  "checks": {"perturbation_origins_per_model": 8, "sarima_crosscheck_origins": 4, "hand_check_origins": 20},
+  "selection_rule": "Step 5 selects the LSTM configuration with the lowest mean MAE (kW) over 3 seeds on the primary validation set (00:00 issues). The LSTM is reported as better than a baseline only if its mean validation MAE is lower on exactly the same forecasts. Baselines are reference points and are never selected as the project model. The test split is used only in Step 6, after the model and evaluation settings are frozen.",
+  "random_seed": 20261222
+}

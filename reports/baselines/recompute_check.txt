@@ -1,0 +1,20 @@
+== primary: predictions/baselines_val_daily.csv  (checksum OK, max |y_true - observed| 0.0e+00 kW, missing observed 0)
+model                    MAE rep   MAE new  RMSE new  MAPE new       n  result
+ridge                   0.484361  0.484361  0.668620   58.9365    4728  OK
+sarima                  0.495161  0.495161  0.694228   61.9151    4728  OK
+hour_of_week_profile    0.505147  0.505147  0.705928   54.5636    4728  OK
+same_hour_mean_7d       0.506917  0.506917  0.714266   62.4706    4728  OK
+seasonal_naive_168h     0.597745  0.597745  0.876861   65.3593    4728  OK
+seasonal_naive_24h      0.667208  0.667208  0.960527   76.3838    4728  OK
+persistence             0.834350  0.834350  1.116926   85.6557    4728  OK
+== secondary: predictions/baselines_val_hourly.csv.gz  (checksum OK, max |y_true - observed| 0.0e+00 kW, missing observed 0)
+model                    MAE rep   MAE new  RMSE new  MAPE new       n  result
+ridge                   0.482620  0.482620  0.663727   58.7542  112632  OK
+sarima                  0.495066  0.495066  0.691200   61.9179  112632  OK
+hour_of_week_profile    0.505546  0.505546  0.706800   54.4592  112632  OK
+same_hour_mean_7d       0.506477  0.506477  0.714057   62.3363  112632  OK
+seasonal_naive_168h     0.598041  0.598041  0.877731   65.3260  112632  OK
+seasonal_naive_24h      0.667998  0.667998  0.962042   76.4376  112632  OK
+persistence             0.929590  0.929590  1.216432  122.6537  112632  OK
+
+ALL METRICS REPRODUCED

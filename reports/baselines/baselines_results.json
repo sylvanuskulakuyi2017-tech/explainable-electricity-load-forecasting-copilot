@@ -1,0 +1,527 @@
+{
+  "meta": {
+    "script_version": "1.0.0",
+    "run_utc": "2026-12-22T19:29:46+00:00",
+    "python": "3.14.4",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "statsmodels": "0.15.0",
+    "config_sha256": "4ff403067a13aa386bc2f74b9dc2fc64c17dad9fdb4d16f88e8337092e5cdc88",
+    "runtime_s": 344.3,
+    "timing_s": {
+      "naive (4 models)": 0.0,
+      "hour_of_week_profile": 0.0,
+      "ridge": 5.2,
+      "sarima (grid + filter + forecast)": 214.6
+    }
+  },
+  "config": {
+    "version": "1.0.0",
+    "evaluation": {
+      "split": "val",
+      "primary": "validation forecasts issued at 00:00 (daily_issue = 1)",
+      "secondary": "all hourly validation forecasts",
+      "test_split_used": false
+    },
+    "near_zero_kw": 0.05,
+    "reference_model": "seasonal_naive_168h",
+    "models": [
+      "persistence",
+      "seasonal_naive_24h",
+      "seasonal_naive_168h",
+      "same_hour_mean_7d",
+      "hour_of_week_profile",
+      "ridge",
+      "sarima"
+    ],
+    "same_hour_mean_days": 7,
+    "ridge": {
+      "alphas": [
+        1,
+        10,
+        100,
+        1000,
+        10000,
+        100000
+      ],
+      "holdout_fraction": 0.1
+    },
+    "sarima": {
+      "fit_on": "last fit_window_days of the training split; parameters then fixed",
+      "fit_window_days": 84,
+      "p": [
+        1,
+        2
+      ],
+      "d": 0,
+      "q": [
+        0,
+        1
+      ],
+      "P": [
+        0,
+        1
+      ],
+      "D": 1,
+      "Q": [
+        0,
+        1
+      ],
+      "s": 24,
+      "weekly_fourier_k": 2,
+      "maxiter": 200
+    },
+    "checks": {
+      "perturbation_origins_per_model": 8,
+      "sarima_crosscheck_origins": 4,
+      "hand_check_origins": 20
+    },
+    "selection_rule": "Step 5 selects the LSTM configuration with the lowest mean MAE (kW) over 3 seeds on the primary validation set (00:00 issues). The LSTM is reported as better than a baseline only if its mean validation MAE is lower on exactly the same forecasts. Baselines are reference points and are never selected as the project model. The test split is used only in Step 6, after the model and evaluation settings are frozen.",
+    "random_seed": 20261222
+  },
+  "input_checks": [
+    {
+      "id": "S1",
+      "check": "hourly_features.csv matches its Step 3 checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "S2",
+      "check": "samples.csv matches its Step 3 checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "S3",
+      "check": "scaler.json matches its Step 3 checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "S4",
+      "check": "config/dataset.json unchanged since Step 3",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "sets": {
+    "primary": {
+      "issues": 197,
+      "predictions_per_model": 4728
+    },
+    "secondary": {
+      "issues": 4693,
+      "predictions_per_model": 112632
+    }
+  },
+  "prediction_files": {
+    "primary": "predictions/baselines_val_daily.csv",
+    "secondary": "predictions/baselines_val_hourly.csv.gz"
+  },
+  "observed_load_file": "data/processed/hourly_load.csv",
+  "metrics": {
+    "primary": [
+      {
+        "model": "ridge",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.4843610033840947,
+        "RMSE_kW": 0.6686195818444479,
+        "ME_kW": -0.022246296531302875,
+        "MAPE_pct": 58.93649131042725,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": 0.18968652222941884
+      },
+      {
+        "model": "sarima",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.495161472715736,
+        "RMSE_kW": 0.6942277561021223,
+        "ME_kW": 0.002578456218274114,
+        "MAPE_pct": 61.91509929348874,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": 0.1716178383252015
+      },
+      {
+        "model": "hour_of_week_profile",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.5051474551607446,
+        "RMSE_kW": 0.7059282520694325,
+        "ME_kW": -0.15460726099830793,
+        "MAPE_pct": 54.56364975652834,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": 0.15491175317913097
+      },
+      {
+        "model": "same_hour_mean_7d",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.5069167045262267,
+        "RMSE_kW": 0.714265997682535,
+        "ME_kW": 0.005334875,
+        "MAPE_pct": 62.470581108411096,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": 0.1519518811077405
+      },
+      {
+        "model": "seasonal_naive_168h",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.5977452142554992,
+        "RMSE_kW": 0.8768605410163082,
+        "ME_kW": 0.004602655033840945,
+        "MAPE_pct": 65.35930248753296,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": 0.0
+      },
+      {
+        "model": "seasonal_naive_24h",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.667208111252115,
+        "RMSE_kW": 0.9605266464100966,
+        "ME_kW": 0.006025014382402707,
+        "MAPE_pct": 76.38383967403016,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": -0.11620820265894194
+      },
+      {
+        "model": "persistence",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.8343503155668359,
+        "RMSE_kW": 1.1169259274510361,
+        "ME_kW": -0.3611574268189509,
+        "MAPE_pct": 85.65565752359353,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": -0.3958293528222254
+      }
+    ],
+    "secondary": [
+      {
+        "model": "ridge",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.4826196924941403,
+        "RMSE_kW": 0.6637274372275359,
+        "ME_kW": -0.019501291222743095,
+        "MAPE_pct": 58.75422741481179,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": 0.1929996032957647
+      },
+      {
+        "model": "sarima",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.4950661927604944,
+        "RMSE_kW": 0.6912001495771648,
+        "ME_kW": 0.0027553607589317387,
+        "MAPE_pct": 61.91790537320811,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": 0.17218750049776477
+      },
+      {
+        "model": "hour_of_week_profile",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.5055464392801335,
+        "RMSE_kW": 0.7068000235755749,
+        "ME_kW": -0.1561524595585624,
+        "MAPE_pct": 54.459205225349784,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": 0.15466321951536444
+      },
+      {
+        "model": "same_hour_mean_7d",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.506476611460331,
+        "RMSE_kW": 0.7140571601724701,
+        "ME_kW": 0.004462337719298244,
+        "MAPE_pct": 62.33629777960793,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": 0.15310785546765382
+      },
+      {
+        "model": "seasonal_naive_168h",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.5980414563179203,
+        "RMSE_kW": 0.8777312084977591,
+        "ME_kW": 0.004997390350877194,
+        "MAPE_pct": 65.32597302590577,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": 0.0
+      },
+      {
+        "model": "seasonal_naive_24h",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.6679980390919099,
+        "RMSE_kW": 0.9620418294405928,
+        "ME_kW": 0.00564063716350593,
+        "MAPE_pct": 76.43762182341946,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": -0.11697614276559531
+      },
+      {
+        "model": "persistence",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.9295896967114141,
+        "RMSE_kW": 1.2164318595320573,
+        "ME_kW": 0.0032177480112223896,
+        "MAPE_pct": 122.65372269784443,
+        "MAPE_excluded_hours": 0,
+        "MAE_skill_vs_ref": -0.554390062579946
+      }
+    ]
+  },
+  "fitted": {
+    "sarima": {
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        0,
+        1,
+        1,
+        24
+      ],
+      "converged": true,
+      "weekly_fourier_k": 2,
+      "aic": 2291.154822843071,
+      "fit_start": "2009-06-28 00:00",
+      "fit_end": "2009-09-19 23:00",
+      "n_fit_hours": 2016,
+      "params": {
+        "sin1": -0.03327939520681503,
+        "cos1": 0.039524658157771224,
+        "sin2": -0.07624895911674347,
+        "cos2": -0.03364736258074732,
+        "ar.L1": 0.5207550234996804,
+        "ma.S.L24": -0.8847948699380044,
+        "sigma2": 0.18571078594387308
+      }
+    },
+    "sarima_grid": [
+      {
+        "order": "(1, 0, 0)",
+        "seasonal_order": "(0, 1, 0, 24)",
+        "aic": 3401.2699514934966,
+        "converged": true,
+        "seconds": 2.6
+      },
+      {
+        "order": "(1, 0, 0)",
+        "seasonal_order": "(0, 1, 1, 24)",
+        "aic": 2291.154822843071,
+        "converged": true,
+        "seconds": 9.0
+      },
+      {
+        "order": "(1, 0, 0)",
+        "seasonal_order": "(1, 1, 0, 24)",
+        "aic": 2835.037394173826,
+        "converged": true,
+        "seconds": 9.0
+      },
+      {
+        "order": "(1, 0, 0)",
+        "seasonal_order": "(1, 1, 1, 24)",
+        "aic": 2292.597887703121,
+        "converged": true,
+        "seconds": 29.7
+      },
+      {
+        "order": "(1, 0, 1)",
+        "seasonal_order": "(0, 1, 0, 24)",
+        "aic": 3402.5431352734686,
+        "converged": true,
+        "seconds": 2.6
+      },
+      {
+        "order": "(1, 0, 1)",
+        "seasonal_order": "(0, 1, 1, 24)",
+        "aic": 2292.658364721955,
+        "converged": true,
+        "seconds": 13.2
+      },
+      {
+        "order": "(1, 0, 1)",
+        "seasonal_order": "(1, 1, 0, 24)",
+        "aic": 2836.6467271551737,
+        "converged": true,
+        "seconds": 11.7
+      },
+      {
+        "order": "(1, 0, 1)",
+        "seasonal_order": "(1, 1, 1, 24)",
+        "aic": 2293.9905892622837,
+        "converged": true,
+        "seconds": 29.0
+      },
+      {
+        "order": "(2, 0, 0)",
+        "seasonal_order": "(0, 1, 0, 24)",
+        "aic": 3402.5449096885213,
+        "converged": true,
+        "seconds": 2.3
+      },
+      {
+        "order": "(2, 0, 0)",
+        "seasonal_order": "(0, 1, 1, 24)",
+        "aic": 2293.4622646348453,
+        "converged": true,
+        "seconds": 9.7
+      },
+      {
+        "order": "(2, 0, 0)",
+        "seasonal_order": "(1, 1, 0, 24)",
+        "aic": 2836.2976773255687,
+        "converged": true,
+        "seconds": 9.1
+      },
+      {
+        "order": "(2, 0, 0)",
+        "seasonal_order": "(1, 1, 1, 24)",
+        "aic": 2294.0468833817154,
+        "converged": true,
+        "seconds": 27.6
+      },
+      {
+        "order": "(2, 0, 1)",
+        "seasonal_order": "(0, 1, 0, 24)",
+        "aic": null,
+        "converged": false,
+        "seconds": 4.0
+      },
+      {
+        "order": "(2, 0, 1)",
+        "seasonal_order": "(0, 1, 1, 24)",
+        "aic": null,
+        "converged": false,
+        "seconds": 16.7
+      },
+      {
+        "order": "(2, 0, 1)",
+        "seasonal_order": "(1, 1, 0, 24)",
+        "aic": null,
+        "converged": false,
+        "seconds": 16.6
+      },
+      {
+        "order": "(2, 0, 1)",
+        "seasonal_order": "(1, 1, 1, 24)",
+        "aic": null,
+        "converged": false,
+        "seconds": 18.5
+      }
+    ],
+    "ridge": {
+      "alpha": 1000,
+      "selection": [
+        {
+          "alpha": 1,
+          "holdout_MAE_kW": 0.37681564396518075
+        },
+        {
+          "alpha": 10,
+          "holdout_MAE_kW": 0.3767624483543495
+        },
+        {
+          "alpha": 100,
+          "holdout_MAE_kW": 0.37634141793023124
+        },
+        {
+          "alpha": 1000,
+          "holdout_MAE_kW": 0.37408791516975
+        },
+        {
+          "alpha": 10000,
+          "holdout_MAE_kW": 0.3744836889805162
+        },
+        {
+          "alpha": 100000,
+          "holdout_MAE_kW": 0.41276960552328873
+        }
+      ],
+      "holdout": {
+        "cutoff": "2009-05-27 15:00",
+        "fit_samples": 20611,
+        "holdout_samples": 2293
+      },
+      "n_features": 1346,
+      "features": "X_seq (168x7) + X_fut (24x7) + X_ctx (2), flattened"
+    },
+    "profile": {
+      "n_hours": 24043,
+      "fit_end": "2009-09-19 23:00"
+    }
+  },
+  "validity_checks": [
+    {
+      "id": "B1",
+      "check": "every model forecasts the same issue times x 24 horizons, no missing predictions",
+      "passed": true,
+      "detail": "4693 issue times x 24 = 112632 per model, 7 models"
+    },
+    {
+      "id": "B2",
+      "check": "test split untouched; all fitting ends inside the training split",
+      "passed": true,
+      "detail": {
+        "scaler": "2009-09-19 23:00",
+        "profile": "2009-09-19 23:00",
+        "ridge (last fit target)": "2009-09-19 23:00",
+        "sarima": "2009-09-19 23:00"
+      }
+    },
+    {
+      "id": "B3",
+      "check": "naive forecasts equal values read back by timestamp",
+      "passed": true,
+      "detail": "20 origins, max diff 0.0e+00"
+    },
+    {
+      "id": "B4",
+      "check": "perturbing all values at and after the issue time leaves every forecast unchanged",
+      "passed": true,
+      "detail": "8 origins per model; changed: {'persistence': 0, 'seasonal_naive_24h': 0, 'seasonal_naive_168h': 0, 'same_hour_mean_7d': 0, 'hour_of_week_profile': 0, 'ridge': 0, 'sarima': 0}"
+    },
+    {
+      "id": "B5",
+      "check": "SARIMA state-propagation forecast equals statsmodels get_forecast",
+      "passed": true,
+      "detail": "4 origins, max diff 0.0e+00 kW"
+    },
+    {
+      "id": "B6",
+      "check": "y_true equals observed load_kw at target_time (none missing)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "B7",
+      "check": "metrics recomputed from the written prediction file equal the reported metrics",
+      "passed": true,
+      "detail": "max MAE diff 0.0e+00"
+    }
+  ],
+  "figure": true,
+  "outputs": {
+    "predictions/baselines_val_daily.csv": "1b57ea9a58f1670f0733a041a05aa65cffb527537de1e03313c06f2dbd57856b",
+    "predictions/baselines_val_hourly.csv.gz": "a4e4e9a57f39e7db484c20f3aa022733455c63d4af6ae72cb94bf17186a245bf",
+    "artifacts/baselines/hour_of_week_profile.csv": "9ef6e55b1b1d7d75974234c0a7edecaf97b88d7b7e0b5ddc5154c42fba79e299",
+    "artifacts/baselines/ridge.json": "bd71cc0788a267e5e408d6bfa48650c399152e3ccf618e04feedc256678b4ca2",
+    "artifacts/baselines/ridge.npz": "07c3a5fb2416dea63d7bd836c905e54d3fc8b60060707db4ce887c5bd16dc8c7",
+    "artifacts/baselines/sarima.pkl": "3c431efff26ea71be3361c37661a16538143b96d1d6265d43235b40d89b48592",
+    "artifacts/baselines/sarima_order_selection.csv": "df378885a80287f194910d1ab9b77c10e789add2871091e9402f389f43b5184c",
+    "artifacts/baselines/sarima_params.json": "c79d92abf7935c1c61075e2f4af41de126979fffa98e3fd1e23d35068d3b4b46"
+  }
+}
