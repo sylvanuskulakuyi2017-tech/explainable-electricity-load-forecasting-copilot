@@ -1,0 +1,340 @@
+{
+  "meta": {
+    "script_version": "1.0.0",
+    "run_utc": "2026-12-22T18:00:35+00:00",
+    "python": "3.14.4",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "config_sha256": "d9fef8b394110c03369ecf9d6a3b0bacfc76b4a9975b2ac5eea97fd6a79d4716",
+    "runtime_s": 3.8
+  },
+  "config": {
+    "version": "1.0.0",
+    "target": "load_kw",
+    "frequency": "1h",
+    "split": {
+      "method": "chronological, whole days",
+      "fractions": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+      },
+      "shuffle": false,
+      "sample_assignment": "a sample belongs to the split that contains all 24 of its target hours; samples whose targets span two splits are dropped",
+      "inputs_may_come_from_earlier_split": true
+    },
+    "window": {
+      "input_hours": 168,
+      "horizon_hours": 24,
+      "strategy": "direct multi-output (24 outputs from one forward pass)",
+      "issue_stride_hours": 1,
+      "daily_issue_hour": 0
+    },
+    "missing": {
+      "max_input_fill_hours": 2,
+      "input_fill_method": "forward fill from the last observed hour (causal)",
+      "target_imputation": false
+    },
+    "normalization": {
+      "method": "zscore",
+      "fit_on": "train split, observed (not filled) hours only",
+      "applies_to": [
+        "load inputs",
+        "lag features",
+        "trailing means",
+        "targets"
+      ]
+    },
+    "leakage_checks": {
+      "perturbation_samples_per_split": 25
+    },
+    "random_seed": 20261222,
+    "csv_float_decimals": 6
+  },
+  "input": {
+    "file": "data/processed/hourly_load.csv",
+    "sha256": "c27418beaea6e037cb4b36be935845291c710ab07f4d3117b9faad90afb8de12"
+  },
+  "integrity_checks": [
+    {
+      "id": "D1",
+      "check": "hourly_load.csv SHA-256 equals its Step 2 .sha256 file",
+      "passed": true,
+      "detail": "c27418beaea6e037cb4b36be935845291c710ab07f4d3117b9faad90afb8de12"
+    },
+    {
+      "id": "D2",
+      "check": "SHA-256 equals preprocessing_results.json",
+      "passed": true,
+      "detail": "c27418beaea6e037cb4b36be935845291c710ab07f4d3117b9faad90afb8de12"
+    },
+    {
+      "id": "D3",
+      "check": "row count equals Step 2",
+      "passed": true,
+      "detail": "34560 rows"
+    },
+    {
+      "id": "D4",
+      "check": "required columns present",
+      "passed": true,
+      "detail": [
+        "load_kw",
+        "valid_minutes",
+        "treated_minutes",
+        "missing",
+        "missing_reason",
+        "sub_metering_1_wh",
+        "sub_metering_2_wh",
+        "sub_metering_3_wh"
+      ]
+    },
+    {
+      "id": "D5",
+      "check": "continuous hourly grid, sorted, unique",
+      "passed": true,
+      "detail": "2006-12-17 00:00:00 .. 2010-11-25 23:00:00"
+    },
+    {
+      "id": "D6",
+      "check": "missing flag consistent with empty load_kw",
+      "passed": true,
+      "detail": "443 missing hours"
+    }
+  ],
+  "splits": [
+    {
+      "split": "train",
+      "start": "2006-12-17 00:00",
+      "end": "2009-09-19 23:00",
+      "days": 1008,
+      "hours": 24192,
+      "missing_hours": 149,
+      "filled_hours": 16,
+      "load_mean_kw": 1.086295,
+      "load_std_kw": 0.92848,
+      "load_min_kw": 0.124,
+      "load_max_kw": 6.560533,
+      "samples": 22927,
+      "daily_00h_samples": 958,
+      "samples_with_filled_inputs": 1176,
+      "X_seq_shape": "(22927, 168, 7)",
+      "X_fut_shape": "(22927, 24, 7)",
+      "X_ctx_shape": "(22927, 2)",
+      "y_shape": "(22927, 24)"
+    },
+    {
+      "split": "val",
+      "start": "2009-09-20 00:00",
+      "end": "2010-04-23 23:00",
+      "days": 216,
+      "hours": 5184,
+      "missing_hours": 86,
+      "filled_hours": 4,
+      "load_mean_kw": 1.249172,
+      "load_std_kw": 0.887072,
+      "load_min_kw": 0.1956,
+      "load_max_kw": 5.3368,
+      "samples": 4693,
+      "daily_00h_samples": 197,
+      "samples_with_filled_inputs": 0,
+      "X_seq_shape": "(4693, 168, 7)",
+      "X_fut_shape": "(4693, 24, 7)",
+      "X_ctx_shape": "(4693, 2)",
+      "y_shape": "(4693, 24)"
+    },
+    {
+      "split": "test",
+      "start": "2010-04-24 00:00",
+      "end": "2010-11-25 23:00",
+      "days": 216,
+      "hours": 5184,
+      "missing_hours": 208,
+      "filled_hours": 4,
+      "load_mean_kw": 0.954309,
+      "load_std_kw": 0.711684,
+      "load_min_kw": 0.1951,
+      "load_max_kw": 5.626833,
+      "samples": 4571,
+      "daily_00h_samples": 192,
+      "samples_with_filled_inputs": 0,
+      "X_seq_shape": "(4571, 168, 7)",
+      "X_fut_shape": "(4571, 24, 7)",
+      "X_ctx_shape": "(4571, 2)",
+      "y_shape": "(4571, 24)"
+    }
+  ],
+  "days_per_month": {
+    "train": {
+      "1": 93,
+      "2": 85,
+      "3": 93,
+      "4": 90,
+      "5": 93,
+      "6": 90,
+      "7": 93,
+      "8": 93,
+      "9": 79,
+      "10": 62,
+      "11": 60,
+      "12": 77
+    },
+    "val": {
+      "1": 31,
+      "2": 28,
+      "3": 31,
+      "4": 23,
+      "9": 11,
+      "10": 31,
+      "11": 30,
+      "12": 31
+    },
+    "test": {
+      "4": 7,
+      "5": 31,
+      "6": 30,
+      "7": 31,
+      "8": 31,
+      "9": 30,
+      "10": 31,
+      "11": 25
+    }
+  },
+  "scaler": {
+    "method": "zscore",
+    "variable": "load_kw",
+    "unit": "kW",
+    "mean": 1.086295,
+    "std": 0.928461,
+    "n_hours": 24043,
+    "fit_start": "2006-12-17 00:00",
+    "fit_end": "2009-09-19 23:00",
+    "fit_rows": "train split, observed hours only (filled and missing hours excluded)"
+  },
+  "sample_info": {
+    "candidate_issue_times": 34369,
+    "kept": 32191,
+    "dropped": 2178,
+    "dropped_by_reason_not_exclusive": {
+      "targets_span_two_splits": 46,
+      "target_hour_missing": 788,
+      "input_gap_longer_than_fill_limit": 1755
+    }
+  },
+  "leakage_checks": [
+    {
+      "id": "L1",
+      "check": "splits contiguous, whole days, every hour in exactly one split",
+      "passed": true,
+      "detail": {
+        "train": 1008,
+        "val": 216,
+        "test": 216
+      }
+    },
+    {
+      "id": "L2",
+      "check": "target hours inside the sample's split; no overlap between splits",
+      "passed": true,
+      "detail": {
+        "train-val": 0,
+        "train-test": 0,
+        "val-test": 0
+      }
+    },
+    {
+      "id": "L3",
+      "check": "chronological order: train targets < val targets < test targets; shuffle disabled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "L4",
+      "check": "all inputs (incl. lag features of the last target hour) end at issue_time - 1 h",
+      "passed": true,
+      "detail": "lag24 of target t+23 = t-1 h; lag168 of target t = t-168 h"
+    },
+    {
+      "id": "L5",
+      "check": "no target hour is missing or filled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "L6",
+      "check": "each filled input copies an earlier observed hour, at most 2 h before",
+      "passed": true,
+      "detail": "24 filled hours"
+    },
+    {
+      "id": "L7",
+      "check": "scaler refits identically from train-split observed hours; fit ends before validation",
+      "passed": true,
+      "detail": {
+        "mean": 1.086295,
+        "std": 0.928461,
+        "fit_end": "2009-09-19 23:00"
+      }
+    },
+    {
+      "id": "L8",
+      "check": "perturbing all values at and after the issue time leaves X_seq, X_fut, X_ctx unchanged",
+      "passed": true,
+      "detail": "75 samples tested, 0 changed"
+    },
+    {
+      "id": "L9",
+      "check": "y_z * std + mean reproduces y_kw (float32 tolerance)",
+      "passed": true,
+      "detail": "503 samples checked"
+    },
+    {
+      "id": "L10",
+      "check": "arrays rebuilt from the written CSV files equal the in-memory arrays (CSV rounding)",
+      "passed": true,
+      "detail": "max abs diff 4.77e-07"
+    }
+  ],
+  "feature_definitions": {
+    "load_z": "(load_input_kw - scaler.mean) / scaler.std for each input hour",
+    "input_filled": "1 if the input hour was missing and filled with the last observed hour (gap <= 2 h so far), else 0",
+    "hour_sin / hour_cos": "sin/cos(2*pi*hour/24) of the hour's timestamp",
+    "dow_sin / dow_cos": "sin/cos(2*pi*weekday/7), Monday = 0",
+    "is_weekend": "1 on Saturday and Sunday",
+    "lag24_z": "load_z of the hour 24 h before the target hour (inside the input window for all 24 targets)",
+    "lag168_z": "load_z of the hour 168 h before the target hour (inside the input window for all 24 targets)",
+    "trailing_mean_24h_z": "mean load_z of the last 24 input hours",
+    "trailing_mean_168h_z": "mean load_z of all 168 input hours",
+    "y_z / y_kw": "target load of hours t .. t+23 (z-score / kW); never filled"
+  },
+  "features": {
+    "X_seq": [
+      "load_z",
+      "input_filled",
+      "hour_sin",
+      "hour_cos",
+      "dow_sin",
+      "dow_cos",
+      "is_weekend"
+    ],
+    "X_fut": [
+      "hour_sin",
+      "hour_cos",
+      "dow_sin",
+      "dow_cos",
+      "is_weekend",
+      "lag24_z",
+      "lag168_z"
+    ],
+    "X_ctx": [
+      "trailing_mean_24h_z",
+      "trailing_mean_168h_z"
+    ]
+  },
+  "outputs": {
+    "data/features/hourly_features.csv": "d76df114b0cac05d683554d6cc3d573a9a61b1816011833cd5544c55cf9b3943",
+    "data/features/samples.csv": "4a021fc4a154a2996dbd65d627dde727ac9721112bd530985c484b482126bfbe",
+    "data/features/scaler.json": "9d4991070dad759e318943342524ef5ed9104d043ae71ee37903b33663ed7a91",
+    "data/features/split_manifest.json": "43b2eec26f76d9814fc9e5cb291f095f80f4a5265b1b877fc26c72867da847f1"
+  }
+}

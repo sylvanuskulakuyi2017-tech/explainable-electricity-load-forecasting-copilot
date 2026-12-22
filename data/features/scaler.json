@@ -1,0 +1,11 @@
+{
+  "method": "zscore",
+  "variable": "load_kw",
+  "unit": "kW",
+  "mean": 1.0862952767125567,
+  "std": 0.9284611108602298,
+  "n_hours": 24043,
+  "fit_start": "2006-12-17 00:00",
+  "fit_end": "2009-09-19 23:00",
+  "fit_rows": "train split, observed hours only (filled and missing hours excluded)"
+}

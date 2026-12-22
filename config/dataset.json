@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "target": "load_kw",
+  "frequency": "1h",
+  "split": {
+    "method": "chronological, whole days",
+    "fractions": {"train": 0.70, "val": 0.15, "test": 0.15},
+    "shuffle": false,
+    "sample_assignment": "a sample belongs to the split that contains all 24 of its target hours; samples whose targets span two splits are dropped",
+    "inputs_may_come_from_earlier_split": true
+  },
+  "window": {
+    "input_hours": 168,
+    "horizon_hours": 24,
+    "strategy": "direct multi-output (24 outputs from one forward pass)",
+    "issue_stride_hours": 1,
+    "daily_issue_hour": 0
+  },
+  "missing": {
+    "max_input_fill_hours": 2,
+    "input_fill_method": "forward fill from the last observed hour (causal)",
+    "target_imputation": false
+  },
+  "normalization": {
+    "method": "zscore",
+    "fit_on": "train split, observed (not filled) hours only",
+    "applies_to": ["load inputs", "lag features", "trailing means", "targets"]
+  },
+  "leakage_checks": {
+    "perturbation_samples_per_split": 25
+  },
+  "random_seed": 20261222,
+  "csv_float_decimals": 6
+}
