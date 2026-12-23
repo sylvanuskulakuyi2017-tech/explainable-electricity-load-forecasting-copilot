@@ -46,3 +46,9 @@ reports/london_training/**/*.npz
 # Derived household consumption data
 reports/london_audit/**/selected_half_hourly.csv.gz
 reports/london_preparation/**/hourly_kw.csv.gz
+
+# London excluded raw readings
+reports/london_audit/**/excluded_rows.csv
+
+# Local training resumption metadata
+reports/london_training/**/done.json

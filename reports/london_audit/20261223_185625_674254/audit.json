@@ -1,0 +1,23 @@
+{
+  "sha256": "149a6a9c43c622fd0a14b7d11be055665317d3018d9fb7e1043bd51420bfaea5",
+  "csv_files": 168,
+  "counts": {
+    "rows": 167932474,
+    "unparsed_dates": 0,
+    "off_grid_or_blank_id": 5560,
+    "window_rows": 138040269,
+    "invalid_energy": 0,
+    "negative": 0,
+    "zeros": 1655298
+  },
+  "tariff_rows": {
+    "std": 110068492,
+    "tou": 27971777
+  },
+  "start": "2012-07-01 00:00:00",
+  "end_exclusive": "2014-01-01 00:00:00",
+  "eligible": 3289,
+  "seed": 17,
+  "rule": "Std throughout observed window, at least 98% complete hours. Retain zero, exclude negative, duplicate or missing slots.",
+  "timestamp_policy": "As recorded, timezone naive. No interval start/end shift applied."
+}
