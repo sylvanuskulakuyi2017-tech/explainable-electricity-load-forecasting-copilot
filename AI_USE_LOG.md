@@ -5,7 +5,7 @@ model identifier and dates. This log must match the "AI Tools Used" section of
 the report and the commit history. Add an entry for each working session: what
 was asked, what was accepted and what was changed.
 
-## Tools used so far
+## Tools used
 
 | Provider | Product | Exact model |
 |---|---|---|
