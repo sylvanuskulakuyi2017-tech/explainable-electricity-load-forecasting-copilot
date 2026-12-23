@@ -1,0 +1,37 @@
+{
+  "exploratory": true,
+  "catboost_version": "1.2.10",
+  "params": {
+    "loss_function": "MAE",
+    "iterations": 600,
+    "learning_rate": 0.05,
+    "depth": 6,
+    "l2_leaf_reg": 4,
+    "random_seed": 17,
+    "task_type": "CPU",
+    "thread_count": 4,
+    "allow_writing_files": false,
+    "verbose": 100
+  },
+  "categorical_features": [
+    "hour",
+    "weekday",
+    "month"
+  ],
+  "train_days": 958,
+  "validation_days": 197,
+  "catboost": {
+    "mae_kw": 0.45778435806713813,
+    "rmse_kw": 0.6672481775012292,
+    "mape_pct": 47.367690073080865,
+    "mape_count": 4728
+  },
+  "histogram_boosting": {
+    "mae_kw": 0.46363691073018415,
+    "rmse_kw": 0.6752144655019158,
+    "mape_pct": 49.181755612576026,
+    "mape_count": 4728
+  },
+  "catboost_minus_hist_mae_kw": -0.005852552663046018,
+  "lstm_b_rounded_mae_kw": 0.4836
+}

@@ -1,0 +1,205 @@
+{
+  "metrics": {
+    "hist": {
+      "mae_kw": 0.46363691073018415,
+      "rmse_kw": 0.6752144655019158,
+      "mape_pct": 49.181755612576026,
+      "mape_count": 4728
+    },
+    "ridge": {
+      "mae_kw": 0.4843610033840947,
+      "rmse_kw": 0.6686195818444479,
+      "mape_pct": 58.93649131042725,
+      "mape_count": 4728
+    },
+    "lstmbensemble": {
+      "mae_kw": 0.4835887605752961,
+      "rmse_kw": 0.6945944585088563,
+      "mape_pct": 50.027042519863365,
+      "mape_count": 4728
+    },
+    "lstmbs17": {
+      "mae_kw": 0.485557155033841,
+      "rmse_kw": 0.6958255785899886,
+      "mape_pct": 49.9230795230099,
+      "mape_count": 4728
+    },
+    "lstmbs29": {
+      "mae_kw": 0.4985957115059221,
+      "rmse_kw": 0.7152163498482201,
+      "mape_pct": 51.00083387283184,
+      "mape_count": 4728
+    },
+    "lstmbs43": {
+      "mae_kw": 0.48917764741962777,
+      "rmse_kw": 0.7010705329178958,
+      "mape_pct": 52.07599466445838,
+      "mape_count": 4728
+    },
+    "cat_17": {
+      "mae_kw": 0.45778435806713813,
+      "rmse_kw": 0.6672481775012292,
+      "mape_pct": 47.367690073080865,
+      "mape_count": 4728
+    },
+    "cat_29": {
+      "mae_kw": 0.4567008271015087,
+      "rmse_kw": 0.6692206037957695,
+      "mape_pct": 46.74442619903381,
+      "mape_count": 4728
+    },
+    "cat_43": {
+      "mae_kw": 0.45604652124486933,
+      "rmse_kw": 0.6662114470990047,
+      "mape_pct": 46.74208218785926,
+      "mape_count": 4728
+    },
+    "cat_ensemble": {
+      "mae_kw": 0.45590367175451424,
+      "rmse_kw": 0.666452942262502,
+      "mape_pct": 46.82856098839785,
+      "mape_count": 4728
+    },
+    "cat_mean_seed": {
+      "mae_kw": 0.45684390213783876,
+      "rmse_kw": 0.6675600761320011,
+      "mape_pct": 46.95139948665798,
+      "mape_count": 4728.0,
+      "seed_mae_sd": 0.0008777084109907775
+    },
+    "lstm_b_mean_seed": {
+      "mae_kw": 0.49111017131979695,
+      "rmse_kw": 0.7040374871187015,
+      "mape_pct": 50.99996935343338,
+      "mape_count": 4728.0,
+      "seed_mae_sd": 0.006730674200067601
+    }
+  },
+  "delta_low_high_kw": {
+    "cat_mean_seed minus lstm_b_mean_seed": [
+      -0.034266269181958194,
+      -0.044893778809128336,
+      -0.0228923622812549
+    ],
+    "cat_ensemble minus lstmbensemble": [
+      -0.027685088820781842,
+      -0.03809271197496798,
+      -0.016618030561816332
+    ],
+    "cat_ensemble minus hist": [
+      -0.007733238975669853,
+      -0.013977065822530187,
+      -0.0012628666775962442
+    ],
+    "cat_ensemble minus ridge": [
+      -0.028457331629580494,
+      -0.035414195731824874,
+      -0.02115158933642369
+    ],
+    "cat_17 minus hist": [
+      -0.00585255266304596,
+      -0.012011530908983754,
+      0.00040742901202465786
+    ],
+    "cat_mean_seed minus hist": [
+      -0.006793008592345354,
+      -0.013031876214263036,
+      -0.0003188906628349693
+    ],
+    "cat_mean_seed minus ridge": [
+      -0.02751710124625599,
+      -0.03449467685930713,
+      -0.020175479488461635
+    ]
+  },
+  "maximum_replay_error_kw": {
+    "hist": 0.0,
+    "cat_17": 0.0
+  },
+  "bootstrap": {
+    "block_calendar_days": 7,
+    "replicates": 10000,
+    "seed": 20261223
+  },
+  "catboost": "1.2.10",
+  "sklearn": "1.10.0",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "params": {
+    "loss_function": "MAE",
+    "iterations": 600,
+    "learning_rate": 0.05,
+    "depth": 6,
+    "l2_leaf_reg": 4,
+    "random_seed": 17,
+    "task_type": "CPU",
+    "thread_count": 4,
+    "allow_writing_files": false,
+    "verbose": 100
+  },
+  "categorical": [
+    "hour",
+    "weekday",
+    "month"
+  ],
+  "hist_params": {
+    "loss": "absolute_error",
+    "max_iter": 180,
+    "learning_rate": 0.055,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 40,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 17
+  },
+  "exploratory": true,
+  "issues": [],
+  "frozen_before": {
+    "artifacts/lstm/frozen.json": "2ffbcbf8d051e1b4acc1e2169b44c152b81944ffaa88390b2ce1672030420605",
+    "artifacts/lstm/frozen.json.sha256": "b159654185d3bbbdde2285e3fba798866d70d84293e34397112a974ffab88dcb",
+    "artifacts/lstm/logs/lstm_A_s17.csv": "8d940d3bfc00f5bcba391ffd90312bfd94997a410a8a808b48ebd8e7b02d3b11",
+    "artifacts/lstm/logs/lstm_A_s29.csv": "e1136ca77ebd4cc2013a1895cc9b7a0907115d0a5091ced316b0b417f166dca0",
+    "artifacts/lstm/logs/lstm_A_s43.csv": "8d9233f848dfdb8e878e28beeb96c15bcd585a96039d36c7613c4c3b0dbce59f",
+    "artifacts/lstm/logs/lstm_B_s17.csv": "b21c96d2e9e49d1891ea34060f8504c50c811ccbc97c99df4601f5517b5c0b56",
+    "artifacts/lstm/logs/lstm_B_s29.csv": "37ad67c54ac88f30ac7e46c53f3e3be587b36d76171e48dcd94105f2fc4292af",
+    "artifacts/lstm/logs/lstm_B_s43.csv": "1a17e064ec08ab658e85b2b9af7728a29e8d77c641d2ac88301067b28173111f",
+    "artifacts/lstm/logs/lstm_C_s17.csv": "8e0a52a598c2820c7d7a4ac01a9a0d31ef355087f9d5c00cb7f7499599fcd59c",
+    "artifacts/lstm/logs/lstm_C_s29.csv": "5f0cdec106217e5574f82a2082e64414f06a66fd41d0c40aefc60f967649de95",
+    "artifacts/lstm/logs/lstm_C_s43.csv": "668c802aba2f512c049e4ab4193a911ed8e0643b65b3fa736e9dac975e9717c5",
+    "artifacts/lstm/lstm_A_s17.pt": "42ac8b7078cd10083c554e797ebf5a9e287dff65771e1c6fc06eeb35a6551160",
+    "artifacts/lstm/lstm_A_s29.pt": "0fcbe1cf24f2a1dc28774175300d8585564193d95b444463bc48d2c5d2e8cee8",
+    "artifacts/lstm/lstm_A_s43.pt": "18a1de3c73b6a121e268ad6c911ed543898adbb19d44c4f0938a0c6a08feceb2",
+    "artifacts/lstm/lstm_B_s17.pt": "54ecff44d8e833c21866612196dbc74173019fc6ddd421123c83f4193a133010",
+    "artifacts/lstm/lstm_B_s29.pt": "f4ae08b2fe33b604f2a40f2131ca929f41cc6480395caa423689532da25faadb",
+    "artifacts/lstm/lstm_B_s43.pt": "16bd68a7f93ee3b22fbe6a0156f11c4139c5180b006087bc9ffd16f6a35b27c5",
+    "artifacts/lstm/lstm_C_s17.pt": "f9da9aec8c04c08c59fc4d24944fd804e5009d295e0f1a41aeb490b7cdf1143f",
+    "artifacts/lstm/lstm_C_s29.pt": "19a761bffd92c342c83e4e97af1501b307e477ef9a6c2b5056a31a375fc5a646",
+    "artifacts/lstm/lstm_C_s43.pt": "46d2573180bbb86bb9333704b35c3baa222c0d570a28aa85a4b904cfb1ee04a4"
+  },
+  "frozen_after": {
+    "artifacts/lstm/frozen.json": "2ffbcbf8d051e1b4acc1e2169b44c152b81944ffaa88390b2ce1672030420605",
+    "artifacts/lstm/frozen.json.sha256": "b159654185d3bbbdde2285e3fba798866d70d84293e34397112a974ffab88dcb",
+    "artifacts/lstm/logs/lstm_A_s17.csv": "8d940d3bfc00f5bcba391ffd90312bfd94997a410a8a808b48ebd8e7b02d3b11",
+    "artifacts/lstm/logs/lstm_A_s29.csv": "e1136ca77ebd4cc2013a1895cc9b7a0907115d0a5091ced316b0b417f166dca0",
+    "artifacts/lstm/logs/lstm_A_s43.csv": "8d9233f848dfdb8e878e28beeb96c15bcd585a96039d36c7613c4c3b0dbce59f",
+    "artifacts/lstm/logs/lstm_B_s17.csv": "b21c96d2e9e49d1891ea34060f8504c50c811ccbc97c99df4601f5517b5c0b56",
+    "artifacts/lstm/logs/lstm_B_s29.csv": "37ad67c54ac88f30ac7e46c53f3e3be587b36d76171e48dcd94105f2fc4292af",
+    "artifacts/lstm/logs/lstm_B_s43.csv": "1a17e064ec08ab658e85b2b9af7728a29e8d77c641d2ac88301067b28173111f",
+    "artifacts/lstm/logs/lstm_C_s17.csv": "8e0a52a598c2820c7d7a4ac01a9a0d31ef355087f9d5c00cb7f7499599fcd59c",
+    "artifacts/lstm/logs/lstm_C_s29.csv": "5f0cdec106217e5574f82a2082e64414f06a66fd41d0c40aefc60f967649de95",
+    "artifacts/lstm/logs/lstm_C_s43.csv": "668c802aba2f512c049e4ab4193a911ed8e0643b65b3fa736e9dac975e9717c5",
+    "artifacts/lstm/lstm_A_s17.pt": "42ac8b7078cd10083c554e797ebf5a9e287dff65771e1c6fc06eeb35a6551160",
+    "artifacts/lstm/lstm_A_s29.pt": "0fcbe1cf24f2a1dc28774175300d8585564193d95b444463bc48d2c5d2e8cee8",
+    "artifacts/lstm/lstm_A_s43.pt": "18a1de3c73b6a121e268ad6c911ed543898adbb19d44c4f0938a0c6a08feceb2",
+    "artifacts/lstm/lstm_B_s17.pt": "54ecff44d8e833c21866612196dbc74173019fc6ddd421123c83f4193a133010",
+    "artifacts/lstm/lstm_B_s29.pt": "f4ae08b2fe33b604f2a40f2131ca929f41cc6480395caa423689532da25faadb",
+    "artifacts/lstm/lstm_B_s43.pt": "16bd68a7f93ee3b22fbe6a0156f11c4139c5180b006087bc9ffd16f6a35b27c5",
+    "artifacts/lstm/lstm_C_s17.pt": "f9da9aec8c04c08c59fc4d24944fd804e5009d295e0f1a41aeb490b7cdf1143f",
+    "artifacts/lstm/lstm_C_s29.pt": "19a761bffd92c342c83e4e97af1501b307e477ef9a6c2b5056a31a375fc5a646",
+    "artifacts/lstm/lstm_C_s43.pt": "46d2573180bbb86bb9333704b35c3baa222c0d570a28aa85a4b904cfb1ee04a4"
+  },
+  "status": "CHECKS PASSED"
+}

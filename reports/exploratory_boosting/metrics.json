@@ -1,0 +1,22 @@
+{
+  "exploratory": true,
+  "sklearn": "1.10.0",
+  "params": {
+    "loss": "absolute_error",
+    "max_iter": 180,
+    "learning_rate": 0.055,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 40,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 17
+  },
+  "train_days": 958,
+  "validation_days": 197,
+  "mae_kw": 0.46363691073018415,
+  "rmse_kw": 0.6752144655019158,
+  "mape_pct": 49.181755612576026,
+  "mape_count": 4728,
+  "lstm_reference_rounded_kw": 0.4836,
+  "mae_minus_rounded_lstm_kw": -0.019963089269815826
+}
