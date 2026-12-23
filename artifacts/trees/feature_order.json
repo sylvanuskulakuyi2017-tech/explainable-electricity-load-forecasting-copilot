@@ -1,0 +1,34 @@
+{
+  "features": [
+    "hour",
+    "lag_7d",
+    "lag_6d",
+    "lag_5d",
+    "lag_4d",
+    "lag_3d",
+    "lag_2d",
+    "lag_1d",
+    "hour_mean",
+    "hour_median",
+    "hour_std",
+    "hour_mean_3d",
+    "weekday",
+    "weekend",
+    "month",
+    "last",
+    "mean_3h",
+    "mean_24h",
+    "max_24h",
+    "mean_week",
+    "std_week",
+    "median_week",
+    "evening_mean"
+  ],
+  "catboost_categorical": [
+    "hour",
+    "weekday",
+    "month"
+  ],
+  "issue_hour": 0,
+  "definition": "src/loadcast/trees.py day_features"
+}

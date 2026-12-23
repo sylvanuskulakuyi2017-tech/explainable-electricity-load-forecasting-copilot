@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "origin": "Step 5B exploratory scripts (scripts/try_boosting.py, scripts/try_catboost.py, scripts/verify_step5b.py); settings copied unchanged",
+  "settings_provenance": "Not tuned on UCI or London validation data; source of the values recorded in docs/selection_amendment.md section 4",
+  "issue_hour": 0,
+  "features": ["hour", "lag_7d", "lag_6d", "lag_5d", "lag_4d", "lag_3d", "lag_2d", "lag_1d",
+               "hour_mean", "hour_median", "hour_std", "hour_mean_3d",
+               "weekday", "weekend", "month", "last", "mean_3h", "mean_24h", "max_24h",
+               "mean_week", "std_week", "median_week", "evening_mean"],
+  "catboost_categorical": ["hour", "weekday", "month"],
+  "histgb": {"loss": "absolute_error", "max_iter": 180, "learning_rate": 0.055, "max_leaf_nodes": 15,
+             "min_samples_leaf": 40, "l2_regularization": 1.0, "early_stopping": false, "random_state": 17},
+  "catboost": {"loss_function": "MAE", "iterations": 600, "learning_rate": 0.05, "depth": 6, "l2_leaf_reg": 4,
+               "task_type": "CPU", "thread_count": 4, "allow_writing_files": false, "verbose": false},
+  "catboost_seeds": [17, 29, 43],
+  "final_model": "catboost_ensemble: equal-weight mean of the forecasts of seeds 17, 29, 43",
+  "expected": {"train_midnight_issues": 958, "val_midnight_issues": 197,
+               "lstm_frozen_sha256_prefix": "2ffbcbf8d051e1b4"},
+  "step5b_evidence": {
+    "histgb": "reports/exploratory_boosting/validation.csv",
+    "catboost_s17": "reports/exploratory_catboost/validation.csv",
+    "verification_run": "reports/verification_5b/20261223_182050_941454/validation.csv"
+  },
+  "replay_tolerance_kw": 1e-06,
+  "reload_tolerance_kw": 1e-09,
+  "near_zero_kw": 0.05
+}

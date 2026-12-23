@@ -218,11 +218,14 @@ def holdout_split(issue_time: np.ndarray, target_end: np.ndarray, fraction: floa
     return cutoff, target_end < cutoff, issue_time >= cutoff
 
 
-def load_built(features_dir: Path = Path("data/features")) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+def load_built(features_dir: Path = Path("data/features"), nrows: int | None = None
+               ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """Load the committed Step 3 outputs. Steps 5-7 build their arrays from
-    these files, so every step uses exactly the same inputs."""
+    these files, so every step uses exactly the same inputs. `nrows` limits the
+    hourly rows read (e.g. to stop at the end of validation before Step 6)."""
     d = Path(features_dir)
-    ft = pd.read_csv(d / "hourly_features.csv", keep_default_na=False, na_values=[""], index_col="timestamp")
+    ft = pd.read_csv(d / "hourly_features.csv", keep_default_na=False, na_values=[""], index_col="timestamp",
+                     nrows=nrows)
     ft.index = pd.to_datetime(ft.index, format="%Y-%m-%d %H:%M")
     samples = pd.read_csv(d / "samples.csv")
     for c in ("issue_time", "input_start", "input_end", "target_start", "target_end"):

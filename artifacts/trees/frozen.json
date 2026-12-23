@@ -1,0 +1,138 @@
+{
+  "frozen_utc": "2026-12-23T18:06:45+00:00",
+  "final_model": "catboost_ensemble",
+  "definition": "catboost_ensemble: equal-weight mean of the forecasts of seeds 17, 29, 43",
+  "members": [
+    "catboost_s17.cbm",
+    "catboost_s29.cbm",
+    "catboost_s43.cbm"
+  ],
+  "ensemble_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "comparators_frozen_here": [
+    "histgb_s17.joblib"
+  ],
+  "other_frozen_comparators": {
+    "LSTM-B ensemble": "artifacts/lstm/frozen.json"
+  },
+  "files": {
+    "histgb_s17.joblib": "e344cf73b755691b3fd93d73a051c420fec784cfb451bc391ed8ee0b056e4fa7",
+    "catboost_s17.cbm": "946cabc171eca6ce3411e3e55e2781490408146e3d8b59a0d1b6c758b263ae41",
+    "catboost_s29.cbm": "22d5894a11c411dbe8c13e80e0a6a56205d3baa3f92fbf09e508a7108fb2ccd9",
+    "catboost_s43.cbm": "73dcd6e72e10d1e9c70e990a2923f80de1491455cdee937553294887e2c85392",
+    "feature_order.json": "04380d3654a2abdc2e7ff42cc183c7d27383a23cc780f6b4e3f75dfc87ef0147"
+  },
+  "issue_hour": 0,
+  "features": [
+    "hour",
+    "lag_7d",
+    "lag_6d",
+    "lag_5d",
+    "lag_4d",
+    "lag_3d",
+    "lag_2d",
+    "lag_1d",
+    "hour_mean",
+    "hour_median",
+    "hour_std",
+    "hour_mean_3d",
+    "weekday",
+    "weekend",
+    "month",
+    "last",
+    "mean_3h",
+    "mean_24h",
+    "max_24h",
+    "mean_week",
+    "std_week",
+    "median_week",
+    "evening_mean"
+  ],
+  "catboost_categorical": [
+    "hour",
+    "weekday",
+    "month"
+  ],
+  "settings": {
+    "histgb": {
+      "loss": "absolute_error",
+      "max_iter": 180,
+      "learning_rate": 0.055,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 17
+    },
+    "catboost": {
+      "loss_function": "MAE",
+      "iterations": 600,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 4,
+      "task_type": "CPU",
+      "thread_count": 4,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "seeds": [
+      17,
+      29,
+      43
+    ]
+  },
+  "versions": {
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "catboost": "1.2.10",
+    "sklearn": "1.10.0"
+  },
+  "inputs": {
+    "hourly_features.csv": "d76df114b0cac05d683554d6cc3d573a9a61b1816011833cd5544c55cf9b3943",
+    "samples.csv": "4a021fc4a154a2996dbd65d627dde727ac9721112bd530985c484b482126bfbe",
+    "config/dataset.json": "d9fef8b394110c03369ecf9d6a3b0bacfc76b4a9975b2ac5eea97fd6a79d4716",
+    "config/trees.json": "ae1de18da345bafbeaea6ac942683d90c0fa874eef956ca2dc4d51d6dd75ae87",
+    "config/baselines.json": "4ff403067a13aa386bc2f74b9dc2fc64c17dad9fdb4d16f88e8337092e5cdc88",
+    "artifacts/lstm/frozen.json": "2ffbcbf8d051e1b4acc1e2169b44c152b81944ffaa88390b2ce1672030420605",
+    "docs/selection_amendment.md": "4aa6f43ff3f609dc090877d91504a9adfd238bf51e0ba98ecc383c99325a50d1"
+  },
+  "validation_primary": {
+    "catboost_ensemble": {
+      "MAE_kW": 0.4559036687817259,
+      "RMSE_kW": 0.6664529415421329,
+      "MAPE_pct": 46.8285610121022
+    },
+    "catboost_s43": {
+      "MAE_kW": 0.4560465196700508,
+      "RMSE_kW": 0.6662114412728201,
+      "MAPE_pct": 46.74208247010405
+    },
+    "catboost_s29": {
+      "MAE_kW": 0.45670082423857866,
+      "RMSE_kW": 0.6692206032608568,
+      "MAPE_pct": 46.7444261660102
+    },
+    "catboost_s17": {
+      "MAE_kW": 0.45778435088832486,
+      "RMSE_kW": 0.667248172364407,
+      "MAPE_pct": 47.367689141429004
+    },
+    "histgb_s17": {
+      "MAE_kW": 0.46363691539763113,
+      "RMSE_kW": 0.6752144697066754,
+      "MAPE_pct": 49.18175589039826
+    }
+  },
+  "negative_forecasts_validation": {
+    "histgb_s17": 0,
+    "catboost_s17": 0,
+    "catboost_s29": 0,
+    "catboost_s43": 0,
+    "catboost_ensemble": 0
+  },
+  "rule": "Step 6 verifies every hash above before reading the test split. No model, feature, setting or rule changes after Step 6."
+}
