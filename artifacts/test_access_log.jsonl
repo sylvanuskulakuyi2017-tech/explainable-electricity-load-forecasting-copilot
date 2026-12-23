@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-23T19:19:43+00:00", "event": "test split read", "mode": "first scoring", "script": "1.0.0"}
+{"time_utc": "2026-12-23T19:20:28+00:00", "event": "test split read", "mode": "replay", "script": "1.0.0"}

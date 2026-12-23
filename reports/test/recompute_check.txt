@@ -1,0 +1,33 @@
+== primary: predictions/test_daily.csv  (checksum OK, max |y_true - observed| 0.0e+00 kW, missing observed 0)
+model                    MAE rep   MAE new  RMSE new  MAPE new       n  result
+catboost_s43            0.389709  0.389709  0.582181   47.7224    4608  OK
+catboost_ensemble       0.389766  0.389766  0.581882   47.6981    4608  OK
+catboost_s29            0.390742  0.390742  0.583934   47.7098    4608  OK
+catboost_s17            0.391554  0.391554  0.582446   48.1404    4608  OK
+histgb_s17              0.394037  0.394037  0.583182   49.7004    4608  OK
+lstm_B_ensemble         0.407094  0.407094  0.597208   50.0067    4608  OK
+lstm_B_s29              0.414066  0.414066  0.605146   50.0116    4608  OK
+lstm_B_s43              0.414568  0.414568  0.604975   51.9157    4608  OK
+lstm_B_s17              0.417597  0.417597  0.611189   52.0134    4608  OK
+sarima                  0.425613  0.425613  0.581414   64.3279    4608  OK
+ridge                   0.431613  0.431613  0.587668   65.3621    4608  OK
+same_hour_mean_7d       0.433905  0.433905  0.604594   63.8587    4608  OK
+hour_of_week_profile    0.503287  0.503287  0.668804   87.8612    4608  OK
+seasonal_naive_24h      0.512522  0.512522  0.762815   67.5354    4608  OK
+seasonal_naive_168h     0.556703  0.556703  0.804319   78.2140    4608  OK
+persistence             0.661440  0.661440  0.923318   88.9377    4608  OK
+== secondary: predictions/test_hourly_exploratory.csv.gz  (checksum OK, max |y_true - observed| 0.0e+00 kW, missing observed 0)
+model                    MAE rep   MAE new  RMSE new  MAPE new       n  result
+lstm_B_ensemble         0.408216  0.408216  0.598646   49.4771  109704  OK
+lstm_B_s29              0.414427  0.414427  0.607235   48.9330  109704  OK
+lstm_B_s43              0.415110  0.415110  0.605530   51.5729  109704  OK
+lstm_B_s17              0.419691  0.419691  0.612976   51.5903  109704  OK
+sarima                  0.428305  0.428305  0.583052   64.6834  109704  OK
+same_hour_mean_7d       0.434505  0.434505  0.605219   63.8051  109704  OK
+ridge                   0.435402  0.435402  0.589980   66.2020  109704  OK
+hour_of_week_profile    0.504414  0.504414  0.669842   88.1179  109704  OK
+seasonal_naive_24h      0.512299  0.512299  0.762962   67.3243  109704  OK
+seasonal_naive_168h     0.557036  0.557036  0.804160   78.1306  109704  OK
+persistence             0.680652  0.680652  0.934267   98.6276  109704  OK
+
+ALL METRICS REPRODUCED

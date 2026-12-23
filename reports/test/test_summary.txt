@@ -1,0 +1,36 @@
+====================================================================================
+TEST EVALUATION  2026-12-23T19:19:36+00:00  (script 1.0.0; one-time scoring; device cuda)
+====================================================================================
+Integrity checks  14/14 passed;  validation replay 4/4 passed
+Test set          192 days issued at 00:00 (4,608 hours)  2010-04-24 to 2010-11-25;  mean actual load 0.952 kW
+------------------------------------------------------------------------------------
+model                    MAE kW   MAPE %  RMSE kW   WAPE %  bias kW  neg.   (primary, test)
+catboost_s43             0.3897    47.72   0.5822    40.96  -0.1027     0
+catboost_ensemble        0.3898    47.70   0.5819    40.96  -0.1032     0
+catboost_s29             0.3907    47.71   0.5839    41.07  -0.1061     0
+catboost_s17             0.3916    48.14   0.5824    41.15  -0.1008     0
+histgb_s17               0.3940    49.70   0.5832    41.41  -0.0890     0
+lstm_B_ensemble          0.4071    50.01   0.5972    42.78  -0.0984     0
+lstm_B_s29               0.4141    50.01   0.6051    43.52  -0.1224     0
+lstm_B_s43               0.4146    51.92   0.6050    43.57  -0.0823     0
+lstm_B_s17               0.4176    52.01   0.6112    43.89  -0.0906     0
+sarima                   0.4256    64.33   0.5814    44.73   0.0154     0
+ridge                    0.4316    65.36   0.5877    45.36   0.0190     9
+same_hour_mean_7d        0.4339    63.86   0.6046    45.60   0.0123     0
+hour_of_week_profile     0.5033    87.86   0.6688    52.89   0.1337     0
+seasonal_naive_24h       0.5125    67.54   0.7628    53.86   0.0029     0
+seasonal_naive_168h      0.5567    78.21   0.8043    58.51   0.0193     0
+persistence              0.6614    88.94   0.9233    69.51  -0.0969     0
+------------------------------------------------------------------------------------
+Pre-registered comparisons (7-day block bootstrap, Holm over the two):
+  catboost_ensemble - ridge              -0.0418 kW  95% CI [-0.0562, -0.0294]  p_Holm 0.0000  SIGNIFICANT
+  catboost_ensemble - lstm_B_ensemble    -0.0173 kW  95% CI [-0.0266, -0.0082]  p_Holm 0.0000  SIGNIFICANT
+Exploratory comparisons (unadjusted):
+  catboost_ensemble - histgb_s17         -0.0043 kW  95% CI [-0.0097, +0.0010]  p 0.1112
+  catboost_ensemble - sarima             -0.0358 kW  95% CI [-0.0511, -0.0213]  p 0.0000
+  catboost_ensemble - seasonal_naive_168h -0.1669 kW  95% CI [-0.1988, -0.1381]  p 0.0000
+------------------------------------------------------------------------------------
+* CONFIRMATORY: catboost_ensemble has significantly lower test MAE than ridge (-0.0418 kW, 95% CI [-0.0562, -0.0294], Holm p = 0.0000).
+* CONFIRMATORY: catboost_ensemble has significantly lower test MAE than lstm_B_ensemble (-0.0173 kW, 95% CI [-0.0266, -0.0082], Holm p = 0.0000).
+* Lowest test MAE: catboost_s43. The final model catboost_ensemble is not the best on test; this is reported as is.
+====================================================================================

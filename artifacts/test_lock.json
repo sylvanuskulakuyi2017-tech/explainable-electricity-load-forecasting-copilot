@@ -1,0 +1,12 @@
+{
+  "scored_utc": "2026-12-23T19:19:36+00:00",
+  "script": "1.0.0",
+  "evaluation_config_sha256": "600035cdbee7ba1b203d06fa8b3b96fecca4831a7ded37f2e6c158439043b2dd",
+  "tree_frozen_sha256": "004116c63500ddab4c664326d90b14895b24f856b17369f8ecbe0dbb8724e1cc",
+  "lstm_frozen_sha256": "2ffbcbf8d051e1b4acc1e2169b44c152b81944ffaa88390b2ce1672030420605",
+  "outputs": {
+    "predictions/test_daily.csv": "535897cb05d62decd4421a557060b42b24b451288e5af912942b81198016042a",
+    "predictions/test_hourly_exploratory.csv.gz": "a5e879a86f355e844e22f4dff0144f6b9cfac405b55c4db7f86519a29b3f42f3"
+  },
+  "results_sha256": "5dc2f97cf19377caa272041ab4dc1c1c1743c5b85d34bdd992f15163314d692e"
+}

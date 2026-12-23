@@ -1,0 +1,6 @@
+model_a,model_b,days,calendar_days,block_days,resamples,mean_MAE_diff_kW,ci95_low_kW,ci95_high_kW,p_value,share_days_a_better,p_holm,significant
+catboost_ensemble,ridge,192,216,7,10000,-0.041848,-0.056156,-0.029392,0.000000,0.755208,0.000000,True
+catboost_ensemble,lstm_B_ensemble,192,216,7,10000,-0.017328,-0.026568,-0.008230,0.000000,0.630208,0.000000,True
+catboost_ensemble,histgb_s17,192,216,7,10000,-0.004272,-0.009698,0.000971,0.111200,0.541667,,
+catboost_ensemble,sarima,192,216,7,10000,-0.035848,-0.051096,-0.021336,0.000000,0.682292,,
+catboost_ensemble,seasonal_naive_168h,192,216,7,10000,-0.166937,-0.198792,-0.138082,0.000000,0.901042,,
