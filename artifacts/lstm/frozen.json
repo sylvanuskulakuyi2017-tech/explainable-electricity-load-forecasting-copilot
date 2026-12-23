@@ -1,0 +1,54 @@
+{
+  "frozen_utc": "2026-12-23T14:59:15+00:00",
+  "selected_config": "B",
+  "hyperparameters": {
+    "size": "medium",
+    "lstm_layers": 2,
+    "hidden": 64,
+    "dense": 64,
+    "lstm_dropout": 0.1,
+    "head_dropout": 0.2
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "final_model": "Equal-weight mean of the forecasts of the selected configuration's three seed models (3-seed ensemble). The ensemble and each seed are reported separately. All three checkpoints are frozen before Step 6.",
+  "ensemble_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "checkpoints": {
+    "lstm_B_s17.pt": "54ecff44d8e833c21866612196dbc74173019fc6ddd421123c83f4193a133010",
+    "lstm_B_s29.pt": "f4ae08b2fe33b604f2a40f2131ca929f41cc6480395caa423689532da25faadb",
+    "lstm_B_s43.pt": "16bd68a7f93ee3b22fbe6a0156f11c4139c5180b006087bc9ffd16f6a35b27c5"
+  },
+  "inputs": {
+    "scaler.json": "9d4991070dad759e318943342524ef5ed9104d043ae71ee37903b33663ed7a91",
+    "hourly_features.csv": "d76df114b0cac05d683554d6cc3d573a9a61b1816011833cd5544c55cf9b3943",
+    "samples.csv": "4a021fc4a154a2996dbd65d627dde727ac9721112bd530985c484b482126bfbe",
+    "config/dataset.json": "d9fef8b394110c03369ecf9d6a3b0bacfc76b4a9975b2ac5eea97fd6a79d4716",
+    "config/lstm.json": "919fae3cc6942e8ab4dcc8cea240724a0abc1b37aa78db45575f36747c82ce0f",
+    "config/baselines.json": "4ff403067a13aa386bc2f74b9dc2fc64c17dad9fdb4d16f88e8337092e5cdc88"
+  },
+  "evaluation_settings": {
+    "near_zero_kw": 0.05,
+    "reference_model": "seasonal_naive_168h",
+    "metrics": [
+      "MAE_kW",
+      "RMSE_kW",
+      "MAPE_pct",
+      "ME_kW"
+    ],
+    "test_issue_hour": 0
+  },
+  "validation_primary_MAE_kW": {
+    "ensemble": 0.4835887605752961,
+    "seed_17": 0.485557,
+    "seed_29": 0.498596,
+    "seed_43": 0.489178
+  },
+  "rule": "Step 6 must verify these hashes before reading the test split; any change to the model or settings after this point invalidates the test result."
+}

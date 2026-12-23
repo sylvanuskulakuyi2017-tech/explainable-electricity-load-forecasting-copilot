@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "script_version": "1.0.0",
+    "run_utc": "2026-12-23T14:30:12+00:00",
+    "python": "3.14.4",
+    "torch": "2.14.0+cu126",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "config_sha256": "919fae3cc6942e8ab4dcc8cea240724a0abc1b37aa78db45575f36747c82ce0f",
+    "device": "cuda (NVIDIA GeForce GTX 1060)"
+  },
+  "status": "FAILED",
+  "exit_code": 1,
+  "stage": "input checks",
+  "checks": [
+    {
+      "id": "E1",
+      "check": "hourly_features.csv matches its Step 3 checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E2",
+      "check": "samples.csv matches its Step 3 checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E3",
+      "check": "scaler.json matches its Step 3 checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E4",
+      "check": "config/dataset.json unchanged since Step 3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E5",
+      "check": "config/baselines.json (selection rule) unchanged since Step 4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E6",
+      "check": "training samples",
+      "passed": true,
+      "detail": "22927 (expected 22927)"
+    },
+    {
+      "id": "E7",
+      "check": "validation samples",
+      "passed": true,
+      "detail": "4693 (expected 4693)"
+    },
+    {
+      "id": "E8",
+      "check": "primary validation issues (00:00)",
+      "passed": true,
+      "detail": "197 (expected 197)"
+    },
+    {
+      "id": "E9",
+      "check": "input window / horizon",
+      "passed": true,
+      "detail": "168 h / 24 h"
+    },
+    {
+      "id": "E10",
+      "check": "scaler mean / std (training split)",
+      "passed": true,
+      "detail": "1.086295 / 0.928461"
+    },
+    {
+      "id": "E11",
+      "check": "predictions per model: primary / secondary",
+      "passed": true,
+      "detail": "4728 / 112632"
+    },
+    {
+      "id": "E12",
+      "check": "feature shapes X_seq / X_fut / X_ctx",
+      "passed": true,
+      "detail": "(168, 7) / (24, 7) / (2,)"
+    },
+    {
+      "id": "E13",
+      "check": "no test-split sample loaded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E14",
+      "check": "CUDA GPU with kernels for this card",
+      "passed": false,
+      "detail": "NVIDIA GeForce GTX 1060, sm_61, torch 2.14.0+cu126"
+    },
+    {
+      "id": "E15",
+      "check": "early-stopping hold-out identical to the Ridge hold-out (Step 4)",
+      "passed": true,
+      "detail": "cutoff 2009-05-27 15:00"
+    }
+  ]
+}

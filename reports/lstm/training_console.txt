@@ -1,0 +1,188 @@
+== lstm_A_s17 (small)
+  lstm_A_s17 epoch  1  train 0.5909  hold-out 0.3607 kW  lr 1.0e-03  *
+  lstm_A_s17 epoch  2  train 0.5423  hold-out 0.3512 kW  lr 1.0e-03  *
+  lstm_A_s17 epoch  3  train 0.5309  hold-out 0.3414 kW  lr 1.0e-03  *
+  lstm_A_s17 epoch  4  train 0.5238  hold-out 0.3429 kW  lr 1.0e-03
+  lstm_A_s17 epoch  5  train 0.5196  hold-out 0.3405 kW  lr 1.0e-03  *
+  lstm_A_s17 epoch  6  train 0.5148  hold-out 0.3310 kW  lr 1.0e-03  *
+  lstm_A_s17 epoch  7  train 0.5113  hold-out 0.3311 kW  lr 1.0e-03
+  lstm_A_s17 epoch  8  train 0.5077  hold-out 0.3325 kW  lr 1.0e-03
+  lstm_A_s17 epoch  9  train 0.5042  hold-out 0.3340 kW  lr 1.0e-03
+  lstm_A_s17 epoch 10  train 0.5030  hold-out 0.3410 kW  lr 1.0e-03
+  lstm_A_s17 epoch 11  train 0.4974  hold-out 0.3322 kW  lr 5.0e-04
+  lstm_A_s17 epoch 12  train 0.4964  hold-out 0.3295 kW  lr 5.0e-04  *
+  lstm_A_s17 epoch 13  train 0.4948  hold-out 0.3359 kW  lr 5.0e-04
+  lstm_A_s17 epoch 14  train 0.4938  hold-out 0.3365 kW  lr 5.0e-04
+  lstm_A_s17 epoch 15  train 0.4924  hold-out 0.3309 kW  lr 5.0e-04
+  lstm_A_s17 epoch 16  train 0.4908  hold-out 0.3323 kW  lr 5.0e-04
+  lstm_A_s17 epoch 17  train 0.4884  hold-out 0.3328 kW  lr 2.5e-04
+  lstm_A_s17 epoch 18  train 0.4880  hold-out 0.3329 kW  lr 2.5e-04
+  lstm_A_s17 epoch 19  train 0.4867  hold-out 0.3341 kW  lr 2.5e-04
+== lstm_A_s29 (small)
+  lstm_A_s29 epoch  1  train 0.5905  hold-out 0.3579 kW  lr 1.0e-03  *
+  lstm_A_s29 epoch  2  train 0.5383  hold-out 0.3451 kW  lr 1.0e-03  *
+  lstm_A_s29 epoch  3  train 0.5281  hold-out 0.3498 kW  lr 1.0e-03
+  lstm_A_s29 epoch  4  train 0.5200  hold-out 0.3434 kW  lr 1.0e-03  *
+  lstm_A_s29 epoch  5  train 0.5148  hold-out 0.3446 kW  lr 1.0e-03
+  lstm_A_s29 epoch  6  train 0.5111  hold-out 0.3443 kW  lr 1.0e-03
+  lstm_A_s29 epoch  7  train 0.5063  hold-out 0.3479 kW  lr 1.0e-03
+  lstm_A_s29 epoch  8  train 0.5033  hold-out 0.3416 kW  lr 1.0e-03  *
+  lstm_A_s29 epoch  9  train 0.4998  hold-out 0.3426 kW  lr 1.0e-03
+  lstm_A_s29 epoch 10  train 0.4967  hold-out 0.3399 kW  lr 1.0e-03  *
+  lstm_A_s29 epoch 11  train 0.4930  hold-out 0.3498 kW  lr 1.0e-03
+  lstm_A_s29 epoch 12  train 0.4909  hold-out 0.3544 kW  lr 1.0e-03
+  lstm_A_s29 epoch 13  train 0.4875  hold-out 0.3529 kW  lr 1.0e-03
+  lstm_A_s29 epoch 14  train 0.4859  hold-out 0.3428 kW  lr 1.0e-03
+  lstm_A_s29 epoch 15  train 0.4802  hold-out 0.3511 kW  lr 5.0e-04
+  lstm_A_s29 epoch 16  train 0.4785  hold-out 0.3542 kW  lr 5.0e-04
+  lstm_A_s29 epoch 17  train 0.4779  hold-out 0.3596 kW  lr 5.0e-04
+== lstm_A_s43 (small)
+  lstm_A_s43 epoch  1  train 0.5929  hold-out 0.3611 kW  lr 1.0e-03  *
+  lstm_A_s43 epoch  2  train 0.5418  hold-out 0.3485 kW  lr 1.0e-03  *
+  lstm_A_s43 epoch  3  train 0.5299  hold-out 0.3423 kW  lr 1.0e-03  *
+  lstm_A_s43 epoch  4  train 0.5228  hold-out 0.3432 kW  lr 1.0e-03
+  lstm_A_s43 epoch  5  train 0.5171  hold-out 0.3449 kW  lr 1.0e-03
+  lstm_A_s43 epoch  6  train 0.5131  hold-out 0.3438 kW  lr 1.0e-03
+  lstm_A_s43 epoch  7  train 0.5071  hold-out 0.3421 kW  lr 1.0e-03  *
+  lstm_A_s43 epoch  8  train 0.5039  hold-out 0.3481 kW  lr 1.0e-03
+  lstm_A_s43 epoch  9  train 0.5007  hold-out 0.3386 kW  lr 1.0e-03  *
+  lstm_A_s43 epoch 10  train 0.4978  hold-out 0.3412 kW  lr 1.0e-03
+  lstm_A_s43 epoch 11  train 0.4962  hold-out 0.3424 kW  lr 1.0e-03
+  lstm_A_s43 epoch 12  train 0.4934  hold-out 0.3534 kW  lr 1.0e-03
+  lstm_A_s43 epoch 13  train 0.4906  hold-out 0.3372 kW  lr 1.0e-03  *
+  lstm_A_s43 epoch 14  train 0.4898  hold-out 0.3412 kW  lr 1.0e-03
+  lstm_A_s43 epoch 15  train 0.4850  hold-out 0.3407 kW  lr 1.0e-03
+  lstm_A_s43 epoch 16  train 0.4833  hold-out 0.3425 kW  lr 1.0e-03
+  lstm_A_s43 epoch 17  train 0.4821  hold-out 0.3474 kW  lr 1.0e-03
+  lstm_A_s43 epoch 18  train 0.4758  hold-out 0.3445 kW  lr 5.0e-04
+  lstm_A_s43 epoch 19  train 0.4742  hold-out 0.3475 kW  lr 5.0e-04
+  lstm_A_s43 epoch 20  train 0.4726  hold-out 0.3544 kW  lr 5.0e-04
+== lstm_B_s17 (medium)
+  lstm_B_s17 epoch  1  train 0.5785  hold-out 0.3526 kW  lr 1.0e-03  *
+  lstm_B_s17 epoch  2  train 0.5349  hold-out 0.3445 kW  lr 1.0e-03  *
+  lstm_B_s17 epoch  3  train 0.5245  hold-out 0.3409 kW  lr 1.0e-03  *
+  lstm_B_s17 epoch  4  train 0.5182  hold-out 0.3398 kW  lr 1.0e-03  *
+  lstm_B_s17 epoch  5  train 0.5136  hold-out 0.3579 kW  lr 1.0e-03
+  lstm_B_s17 epoch  6  train 0.5069  hold-out 0.3434 kW  lr 1.0e-03
+  lstm_B_s17 epoch  7  train 0.5013  hold-out 0.3418 kW  lr 1.0e-03
+  lstm_B_s17 epoch  8  train 0.4961  hold-out 0.3505 kW  lr 1.0e-03
+  lstm_B_s17 epoch  9  train 0.4859  hold-out 0.3368 kW  lr 5.0e-04  *
+  lstm_B_s17 epoch 10  train 0.4815  hold-out 0.3448 kW  lr 5.0e-04
+  lstm_B_s17 epoch 11  train 0.4784  hold-out 0.3420 kW  lr 5.0e-04
+  lstm_B_s17 epoch 12  train 0.4744  hold-out 0.3405 kW  lr 5.0e-04
+  lstm_B_s17 epoch 13  train 0.4701  hold-out 0.3504 kW  lr 5.0e-04
+  lstm_B_s17 epoch 14  train 0.4637  hold-out 0.3523 kW  lr 2.5e-04
+  lstm_B_s17 epoch 15  train 0.4612  hold-out 0.3552 kW  lr 2.5e-04
+  lstm_B_s17 epoch 16  train 0.4592  hold-out 0.3522 kW  lr 2.5e-04
+== lstm_B_s29 (medium)
+  lstm_B_s29 epoch  1  train 0.5770  hold-out 0.3528 kW  lr 1.0e-03  *
+  lstm_B_s29 epoch  2  train 0.5365  hold-out 0.3474 kW  lr 1.0e-03  *
+  lstm_B_s29 epoch  3  train 0.5300  hold-out 0.3441 kW  lr 1.0e-03  *
+  lstm_B_s29 epoch  4  train 0.5259  hold-out 0.3413 kW  lr 1.0e-03  *
+  lstm_B_s29 epoch  5  train 0.5219  hold-out 0.3377 kW  lr 1.0e-03  *
+  lstm_B_s29 epoch  6  train 0.5167  hold-out 0.3377 kW  lr 1.0e-03
+  lstm_B_s29 epoch  7  train 0.5155  hold-out 0.3393 kW  lr 1.0e-03
+  lstm_B_s29 epoch  8  train 0.5094  hold-out 0.3385 kW  lr 1.0e-03
+  lstm_B_s29 epoch  9  train 0.5055  hold-out 0.3298 kW  lr 1.0e-03  *
+  lstm_B_s29 epoch 10  train 0.5001  hold-out 0.3293 kW  lr 1.0e-03  *
+  lstm_B_s29 epoch 11  train 0.4930  hold-out 0.3358 kW  lr 1.0e-03
+  lstm_B_s29 epoch 12  train 0.4866  hold-out 0.3342 kW  lr 1.0e-03
+  lstm_B_s29 epoch 13  train 0.4784  hold-out 0.3334 kW  lr 1.0e-03
+  lstm_B_s29 epoch 14  train 0.4715  hold-out 0.3405 kW  lr 1.0e-03
+  lstm_B_s29 epoch 15  train 0.4597  hold-out 0.3372 kW  lr 5.0e-04
+  lstm_B_s29 epoch 16  train 0.4553  hold-out 0.3368 kW  lr 5.0e-04
+  lstm_B_s29 epoch 17  train 0.4516  hold-out 0.3504 kW  lr 5.0e-04
+== lstm_B_s43 (medium)
+  lstm_B_s43 epoch  1  train 0.5788  hold-out 0.3508 kW  lr 1.0e-03  *
+  lstm_B_s43 epoch  2  train 0.5353  hold-out 0.3497 kW  lr 1.0e-03  *
+  lstm_B_s43 epoch  3  train 0.5265  hold-out 0.3388 kW  lr 1.0e-03  *
+  lstm_B_s43 epoch  4  train 0.5204  hold-out 0.3393 kW  lr 1.0e-03
+  lstm_B_s43 epoch  5  train 0.5172  hold-out 0.3353 kW  lr 1.0e-03  *
+  lstm_B_s43 epoch  6  train 0.5119  hold-out 0.3370 kW  lr 1.0e-03
+  lstm_B_s43 epoch  7  train 0.5085  hold-out 0.3360 kW  lr 1.0e-03
+  lstm_B_s43 epoch  8  train 0.5027  hold-out 0.3380 kW  lr 1.0e-03
+  lstm_B_s43 epoch  9  train 0.4992  hold-out 0.3310 kW  lr 1.0e-03  *
+  lstm_B_s43 epoch 10  train 0.4926  hold-out 0.3344 kW  lr 1.0e-03
+  lstm_B_s43 epoch 11  train 0.4882  hold-out 0.3496 kW  lr 1.0e-03
+  lstm_B_s43 epoch 12  train 0.4850  hold-out 0.3390 kW  lr 1.0e-03
+  lstm_B_s43 epoch 13  train 0.4775  hold-out 0.3362 kW  lr 1.0e-03
+  lstm_B_s43 epoch 14  train 0.4669  hold-out 0.3346 kW  lr 5.0e-04
+  lstm_B_s43 epoch 15  train 0.4627  hold-out 0.3381 kW  lr 5.0e-04
+  lstm_B_s43 epoch 16  train 0.4596  hold-out 0.3471 kW  lr 5.0e-04
+== lstm_C_s17 (large)
+[W1223 17:45:43.287935744 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3743416320 bytes (free: 3155951616, total: 6360465408).
+  lstm_C_s17 epoch  1  train 0.5671  hold-out 0.3546 kW  lr 1.0e-03  *
+  lstm_C_s17 epoch  2  train 0.5299  hold-out 0.3399 kW  lr 1.0e-03  *
+  lstm_C_s17 epoch  3  train 0.5201  hold-out 0.3340 kW  lr 1.0e-03  *
+  lstm_C_s17 epoch  4  train 0.5132  hold-out 0.3356 kW  lr 1.0e-03
+  lstm_C_s17 epoch  5  train 0.5072  hold-out 0.3370 kW  lr 1.0e-03
+  lstm_C_s17 epoch  6  train 0.4995  hold-out 0.3301 kW  lr 1.0e-03  *
+  lstm_C_s17 epoch  7  train 0.4923  hold-out 0.3311 kW  lr 1.0e-03
+  lstm_C_s17 epoch  8  train 0.4826  hold-out 0.3496 kW  lr 1.0e-03
+  lstm_C_s17 epoch  9  train 0.4741  hold-out 0.3414 kW  lr 1.0e-03
+  lstm_C_s17 epoch 10  train 0.4643  hold-out 0.3403 kW  lr 1.0e-03
+  lstm_C_s17 epoch 11  train 0.4465  hold-out 0.3429 kW  lr 5.0e-04
+  lstm_C_s17 epoch 12  train 0.4367  hold-out 0.3517 kW  lr 5.0e-04
+  lstm_C_s17 epoch 13  train 0.4300  hold-out 0.3539 kW  lr 5.0e-04
+== lstm_C_s29 (large)
+  lstm_C_s29 epoch  1  train 0.5661  hold-out 0.3512 kW  lr 1.0e-03  *
+  lstm_C_s29 epoch  2  train 0.5310  hold-out 0.3392 kW  lr 1.0e-03  *
+  lstm_C_s29 epoch  3  train 0.5209  hold-out 0.3404 kW  lr 1.0e-03
+  lstm_C_s29 epoch  4  train 0.5130  hold-out 0.3362 kW  lr 1.0e-03  *
+  lstm_C_s29 epoch  5  train 0.5072  hold-out 0.3409 kW  lr 1.0e-03
+  lstm_C_s29 epoch  6  train 0.5004  hold-out 0.3451 kW  lr 1.0e-03
+  lstm_C_s29 epoch  7  train 0.4945  hold-out 0.3403 kW  lr 1.0e-03
+  lstm_C_s29 epoch  8  train 0.4877  hold-out 0.3426 kW  lr 1.0e-03
+  lstm_C_s29 epoch  9  train 0.4706  hold-out 0.3463 kW  lr 5.0e-04
+  lstm_C_s29 epoch 10  train 0.4622  hold-out 0.3687 kW  lr 5.0e-04
+  lstm_C_s29 epoch 11  train 0.4541  hold-out 0.3643 kW  lr 5.0e-04
+== lstm_C_s43 (large)
+  lstm_C_s43 epoch  1  train 0.5684  hold-out 0.3501 kW  lr 1.0e-03  *
+  lstm_C_s43 epoch  2  train 0.5315  hold-out 0.3470 kW  lr 1.0e-03  *
+  lstm_C_s43 epoch  3  train 0.5205  hold-out 0.3403 kW  lr 1.0e-03  *
+  lstm_C_s43 epoch  4  train 0.5108  hold-out 0.3364 kW  lr 1.0e-03  *
+  lstm_C_s43 epoch  5  train 0.5057  hold-out 0.3426 kW  lr 1.0e-03
+  lstm_C_s43 epoch  6  train 0.4979  hold-out 0.3417 kW  lr 1.0e-03
+  lstm_C_s43 epoch  7  train 0.4903  hold-out 0.3482 kW  lr 1.0e-03
+  lstm_C_s43 epoch  8  train 0.4818  hold-out 0.3396 kW  lr 1.0e-03
+  lstm_C_s43 epoch  9  train 0.4651  hold-out 0.3372 kW  lr 5.0e-04
+  lstm_C_s43 epoch 10  train 0.4550  hold-out 0.3514 kW  lr 5.0e-04
+  lstm_C_s43 epoch 11  train 0.4477  hold-out 0.3411 kW  lr 5.0e-04
+================================================================================
+LSTM  2026-12-23T14:40:52+00:00  (script 1.0.0, config 1.0.0, device cuda (NVIDIA GeForce GTX 1060))
+================================================================================
+Input checks      15/15 passed
+Early stopping    training-tail hold-out from 2009-05-27 15:00 (20,611 fit / 2,293 hold-out samples)
+--------------------------------------------------------------------------------
+run               params best ep  hold-out   val MAE  val MAPE    min
+lstm_A_s17        12,536      12    0.3295    0.4870     52.41    0.4
+lstm_A_s29        12,536      10    0.3399    0.5014     52.53    0.3
+lstm_A_s43        12,536      13    0.3372    0.5014     53.07    0.4
+lstm_B_s17        68,568       9    0.3368    0.4856     49.92    1.1
+lstm_B_s29        68,568      10    0.3293    0.4986     51.00    1.2
+lstm_B_s43        68,568       9    0.3310    0.4892     52.08    1.1
+lstm_C_s17       243,608       6    0.3301    0.4947     53.26    5.1
+lstm_C_s29       243,608       4    0.3362    0.4924     50.99    4.3
+lstm_C_s43       243,608       4    0.3364    0.4916     51.53    4.0
+--------------------------------------------------------------------------------
+LSTM-A  mean val MAE 0.4966 ± 0.0083 kW   ensemble 0.4880
+LSTM-B  mean val MAE 0.4911 ± 0.0067 kW   ensemble 0.4836   <- SELECTED
+LSTM-C  mean val MAE 0.4929 ± 0.0016 kW   ensemble 0.4870
+--------------------------------------------------------------------------------
+Primary validation (00:00 issues), same forecasts:
+  lstm_B_ensemble        MAE 0.4836  RMSE 0.6946  MAPE 50.03%  skill +0.191
+  ridge                  MAE 0.4844  RMSE 0.6686  MAPE 58.94%  skill +0.190
+  lstm_B_s17             MAE 0.4856  RMSE 0.6958  MAPE 49.92%  skill +0.188
+  lstm_B_s43             MAE 0.4892  RMSE 0.7011  MAPE 52.08%  skill +0.182
+  sarima                 MAE 0.4952  RMSE 0.6942  MAPE 61.92%  skill +0.172
+  lstm_B_s29             MAE 0.4986  RMSE 0.7152  MAPE 51.00%  skill +0.166
+  vs ridge                diff -0.0008 kW  95% CI [-0.0128, +0.0113]  not significant
+  vs sarima               diff -0.0116 kW  95% CI [-0.0275, +0.0047]  not significant
+  vs seasonal_naive_168h  diff -0.1142 kW  95% CI [-0.1402, -0.0887]  significant
+--------------------------------------------------------------------------------
+The LSTM-B ensemble (0.4836 kW) beats the strongest baseline, ridge (0.4844 kW), on the primary validation set; the difference is NOT statistically significant (95% CI [-0.0128, +0.0113] kW).
+Validity checks   7/7 passed
+Frozen            artifacts/lstm/frozen.json  sha256 2ffbcbf8d051e1b4..
+================================================================================
+
+Written: artifacts/lstm/ (9 checkpoints, logs, frozen.json), predictions/lstm_val_daily.csv, predictions/lstm_val_hourly.csv.gz, reports/lstm/

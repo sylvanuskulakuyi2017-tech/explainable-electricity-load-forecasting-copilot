@@ -1,0 +1,36 @@
+================================================================================
+LSTM  2026-12-23T14:40:52+00:00  (script 1.0.0, config 1.0.0, device cuda (NVIDIA GeForce GTX 1060))
+================================================================================
+Input checks      15/15 passed
+Early stopping    training-tail hold-out from 2009-05-27 15:00 (20,611 fit / 2,293 hold-out samples)
+--------------------------------------------------------------------------------
+run               params best ep  hold-out   val MAE  val MAPE    min
+lstm_A_s17        12,536      12    0.3295    0.4870     52.41    0.4
+lstm_A_s29        12,536      10    0.3399    0.5014     52.53    0.3
+lstm_A_s43        12,536      13    0.3372    0.5014     53.07    0.4
+lstm_B_s17        68,568       9    0.3368    0.4856     49.92    1.1
+lstm_B_s29        68,568      10    0.3293    0.4986     51.00    1.2
+lstm_B_s43        68,568       9    0.3310    0.4892     52.08    1.1
+lstm_C_s17       243,608       6    0.3301    0.4947     53.26    5.1
+lstm_C_s29       243,608       4    0.3362    0.4924     50.99    4.3
+lstm_C_s43       243,608       4    0.3364    0.4916     51.53    4.0
+--------------------------------------------------------------------------------
+LSTM-A  mean val MAE 0.4966 ± 0.0083 kW   ensemble 0.4880
+LSTM-B  mean val MAE 0.4911 ± 0.0067 kW   ensemble 0.4836   <- SELECTED
+LSTM-C  mean val MAE 0.4929 ± 0.0016 kW   ensemble 0.4870
+--------------------------------------------------------------------------------
+Primary validation (00:00 issues), same forecasts:
+  lstm_B_ensemble        MAE 0.4836  RMSE 0.6946  MAPE 50.03%  skill +0.191
+  ridge                  MAE 0.4844  RMSE 0.6686  MAPE 58.94%  skill +0.190
+  lstm_B_s17             MAE 0.4856  RMSE 0.6958  MAPE 49.92%  skill +0.188
+  lstm_B_s43             MAE 0.4892  RMSE 0.7011  MAPE 52.08%  skill +0.182
+  sarima                 MAE 0.4952  RMSE 0.6942  MAPE 61.92%  skill +0.172
+  lstm_B_s29             MAE 0.4986  RMSE 0.7152  MAPE 51.00%  skill +0.166
+  vs ridge                diff -0.0008 kW  95% CI [-0.0128, +0.0113]  not significant
+  vs sarima               diff -0.0116 kW  95% CI [-0.0275, +0.0047]  not significant
+  vs seasonal_naive_168h  diff -0.1142 kW  95% CI [-0.1402, -0.0887]  significant
+--------------------------------------------------------------------------------
+The LSTM-B ensemble (0.4836 kW) beats the strongest baseline, ridge (0.4844 kW), on the primary validation set; the difference is NOT statistically significant (95% CI [-0.0128, +0.0113] kW).
+Validity checks   7/7 passed
+Frozen            artifacts/lstm/frozen.json  sha256 2ffbcbf8d051e1b4..
+================================================================================

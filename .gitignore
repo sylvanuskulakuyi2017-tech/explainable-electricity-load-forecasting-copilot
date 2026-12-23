@@ -30,3 +30,19 @@ data/interim/
 *.blg
 *.synctex.gz
 artifacts/baselines/sarima.pkl
+
+# LibreOffice temporary files
+.~lock.*#
+
+# External raw datasets
+data/external/london/raw/
+
+# Reproducible London model checkpoints
+reports/london_training/**/*.pt
+reports/london_training/**/*.cbm
+reports/london_training/**/*.joblib
+reports/london_training/**/*.npz
+
+# Derived household consumption data
+reports/london_audit/**/selected_half_hourly.csv.gz
+reports/london_preparation/**/hourly_kw.csv.gz

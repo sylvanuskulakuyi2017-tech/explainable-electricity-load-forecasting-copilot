@@ -1,0 +1,4 @@
+model_a,model_b,days,mean_MAE_diff_kW,ci95_low_kW,ci95_high_kW,share_days_a_better,significant
+lstm_B_ensemble,ridge,197,-0.000772,-0.012809,0.011300,0.517766,False
+lstm_B_ensemble,sarima,197,-0.011573,-0.027498,0.004668,0.583756,False
+lstm_B_ensemble,seasonal_naive_168h,197,-0.114156,-0.140155,-0.088688,0.715736,True

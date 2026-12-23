@@ -1,0 +1,1296 @@
+{
+  "meta": {
+    "script_version": "1.0.0",
+    "run_utc": "2026-12-23T14:40:52+00:00",
+    "python": "3.14.4",
+    "torch": "2.14.0+cu126",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "config_sha256": "919fae3cc6942e8ab4dcc8cea240724a0abc1b37aa78db45575f36747c82ce0f",
+    "device": "cuda (NVIDIA GeForce GTX 1060)",
+    "runtime_min": 18.4
+  },
+  "config": {
+    "version": "1.0.0",
+    "decided": "2026-12-23, before any LSTM training",
+    "expected": {
+      "train_samples": 22927,
+      "val_samples": 4693,
+      "primary_val_issues": 197,
+      "input_hours": 168,
+      "horizon_hours": 24,
+      "scaler_mean": 1.086295,
+      "scaler_std": 0.928461,
+      "primary_predictions_per_model": 4728,
+      "secondary_predictions_per_model": 112632
+    },
+    "configs": {
+      "A": {
+        "size": "small",
+        "lstm_layers": 1,
+        "hidden": 32,
+        "dense": 32,
+        "lstm_dropout": 0.0,
+        "head_dropout": 0.1
+      },
+      "B": {
+        "size": "medium",
+        "lstm_layers": 2,
+        "hidden": 64,
+        "dense": 64,
+        "lstm_dropout": 0.1,
+        "head_dropout": 0.2
+      },
+      "C": {
+        "size": "large",
+        "lstm_layers": 2,
+        "hidden": 128,
+        "dense": 128,
+        "lstm_dropout": 0.2,
+        "head_dropout": 0.3
+      }
+    },
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "training": {
+      "framework": "PyTorch",
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "loss": "L1 (MAE) on z-scaled targets",
+      "batch_size": 64,
+      "shuffle_training_batches": true,
+      "max_epochs": 50,
+      "gradient_clip_norm": 1.0,
+      "scheduler": {
+        "name": "ReduceLROnPlateau",
+        "patience": 3,
+        "factor": 0.5
+      },
+      "early_stopping": {
+        "monitor": "MAE (kW) on the training-tail hold-out (the same block Ridge used in Step 4)",
+        "holdout_fraction": 0.1,
+        "patience": 7,
+        "min_delta_kw": 0.0001,
+        "restore_best_weights": true
+      },
+      "precision": "fp32",
+      "device": "cuda",
+      "cudnn_deterministic": true
+    },
+    "selection": {
+      "rule": "Select the configuration with the lowest mean MAE (kW) over seeds 17, 29 and 43 on the primary validation set (00:00 issues). Validation data are not used for training, early stopping or learning-rate scheduling.",
+      "final_model": "Equal-weight mean of the forecasts of the selected configuration's three seed models (3-seed ensemble). The ensemble and each seed are reported separately. All three checkpoints are frozen before Step 6."
+    },
+    "evaluation": {
+      "near_zero_kw": 0.05,
+      "reference_model": "seasonal_naive_168h",
+      "bootstrap": {
+        "resamples": 10000,
+        "compare_with": [
+          "ridge",
+          "sarima",
+          "seasonal_naive_168h"
+        ],
+        "seed": 20261223
+      }
+    },
+    "reload_tolerance_kw": 1e-05
+  },
+  "input_checks": [
+    {
+      "id": "E1",
+      "check": "hourly_features.csv matches its Step 3 checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E2",
+      "check": "samples.csv matches its Step 3 checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E3",
+      "check": "scaler.json matches its Step 3 checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E4",
+      "check": "config/dataset.json unchanged since Step 3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E5",
+      "check": "config/baselines.json (selection rule) unchanged since Step 4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E6",
+      "check": "training samples",
+      "passed": true,
+      "detail": "22927 (expected 22927)"
+    },
+    {
+      "id": "E7",
+      "check": "validation samples",
+      "passed": true,
+      "detail": "4693 (expected 4693)"
+    },
+    {
+      "id": "E8",
+      "check": "primary validation issues (00:00)",
+      "passed": true,
+      "detail": "197 (expected 197)"
+    },
+    {
+      "id": "E9",
+      "check": "input window / horizon",
+      "passed": true,
+      "detail": "168 h / 24 h"
+    },
+    {
+      "id": "E10",
+      "check": "scaler mean / std (training split)",
+      "passed": true,
+      "detail": "1.086295 / 0.928461"
+    },
+    {
+      "id": "E11",
+      "check": "predictions per model: primary / secondary",
+      "passed": true,
+      "detail": "4728 / 112632"
+    },
+    {
+      "id": "E12",
+      "check": "feature shapes X_seq / X_fut / X_ctx",
+      "passed": true,
+      "detail": "(168, 7) / (24, 7) / (2,)"
+    },
+    {
+      "id": "E13",
+      "check": "no test-split sample loaded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E14",
+      "check": "CUDA GPU with kernels for this card",
+      "passed": true,
+      "detail": "NVIDIA GeForce GTX 1060, sm_61, torch 2.14.0+cu126"
+    },
+    {
+      "id": "E15",
+      "check": "early-stopping hold-out identical to the Ridge hold-out (Step 4)",
+      "passed": true,
+      "detail": "cutoff 2009-05-27 15:00"
+    }
+  ],
+  "holdout": {
+    "cutoff": "2009-05-27 15:00",
+    "fit_samples": 20611,
+    "holdout_samples": 2293
+  },
+  "param_counts": {
+    "A": 12536,
+    "B": 68568,
+    "C": 243608
+  },
+  "runs": [
+    {
+      "run": "lstm_A_s17",
+      "config": "A",
+      "seed": 17,
+      "best_epoch": 12,
+      "epochs_run": 19,
+      "holdout_MAE_kW": 0.329532407713698,
+      "train_seconds": 21.5,
+      "n_params": 12536,
+      "val_primary_MAE_kW": 0.48695142681895087,
+      "val_primary_MAPE_pct": 52.40812304259364
+    },
+    {
+      "run": "lstm_A_s29",
+      "config": "A",
+      "seed": 29,
+      "best_epoch": 10,
+      "epochs_run": 17,
+      "holdout_MAE_kW": 0.33985673246472453,
+      "train_seconds": 19.0,
+      "n_params": 12536,
+      "val_primary_MAE_kW": 0.5013897313874788,
+      "val_primary_MAPE_pct": 52.53164655140124
+    },
+    {
+      "run": "lstm_A_s43",
+      "config": "A",
+      "seed": 43,
+      "best_epoch": 13,
+      "epochs_run": 20,
+      "holdout_MAE_kW": 0.33716101623304356,
+      "train_seconds": 22.5,
+      "n_params": 12536,
+      "val_primary_MAE_kW": 0.5013646723773266,
+      "val_primary_MAPE_pct": 53.06996666557179
+    },
+    {
+      "run": "lstm_B_s17",
+      "config": "B",
+      "seed": 17,
+      "best_epoch": 9,
+      "epochs_run": 16,
+      "holdout_MAE_kW": 0.336790987283416,
+      "train_seconds": 65.8,
+      "n_params": 68568,
+      "val_primary_MAE_kW": 0.485557155033841,
+      "val_primary_MAPE_pct": 49.9230795230099
+    },
+    {
+      "run": "lstm_B_s29",
+      "config": "B",
+      "seed": 29,
+      "best_epoch": 10,
+      "epochs_run": 17,
+      "holdout_MAE_kW": 0.32932560757725254,
+      "train_seconds": 70.1,
+      "n_params": 68568,
+      "val_primary_MAE_kW": 0.4985957115059221,
+      "val_primary_MAPE_pct": 51.00083387283184
+    },
+    {
+      "run": "lstm_B_s43",
+      "config": "B",
+      "seed": 43,
+      "best_epoch": 9,
+      "epochs_run": 16,
+      "holdout_MAE_kW": 0.3310325676806314,
+      "train_seconds": 66.0,
+      "n_params": 68568,
+      "val_primary_MAE_kW": 0.48917764741962777,
+      "val_primary_MAPE_pct": 52.07599466445838
+    },
+    {
+      "run": "lstm_C_s17",
+      "config": "C",
+      "seed": 17,
+      "best_epoch": 6,
+      "epochs_run": 13,
+      "holdout_MAE_kW": 0.33010331246556435,
+      "train_seconds": 303.1,
+      "n_params": 243608,
+      "val_primary_MAE_kW": 0.4947092920896785,
+      "val_primary_MAPE_pct": 53.26209809874495
+    },
+    {
+      "run": "lstm_C_s29",
+      "config": "C",
+      "seed": 29,
+      "best_epoch": 4,
+      "epochs_run": 11,
+      "holdout_MAE_kW": 0.336156550196859,
+      "train_seconds": 259.5,
+      "n_params": 243608,
+      "val_primary_MAE_kW": 0.4923634744077834,
+      "val_primary_MAPE_pct": 50.986693992605545
+    },
+    {
+      "run": "lstm_C_s43",
+      "config": "C",
+      "seed": 43,
+      "best_epoch": 4,
+      "epochs_run": 11,
+      "holdout_MAE_kW": 0.3363885034669755,
+      "train_seconds": 239.5,
+      "n_params": 243608,
+      "val_primary_MAE_kW": 0.4916349306260575,
+      "val_primary_MAPE_pct": 51.52548209057173
+    }
+  ],
+  "selection": {
+    "selected_config": "B",
+    "ensemble_model": "lstm_B_ensemble",
+    "by_config": {
+      "A": {
+        "mean_MAE_kW": 0.4965686101945854,
+        "std_MAE_kW": 0.008328734540669049,
+        "seed_MAEs_kW": [
+          0.486951,
+          0.50139,
+          0.501365
+        ],
+        "ensemble_MAE_kW": 0.4879905843908629
+      },
+      "B": {
+        "mean_MAE_kW": 0.49111017131979695,
+        "std_MAE_kW": 0.006730674200067601,
+        "seed_MAEs_kW": [
+          0.485557,
+          0.498596,
+          0.489178
+        ],
+        "ensemble_MAE_kW": 0.4835887605752961
+      },
+      "C": {
+        "mean_MAE_kW": 0.4929025657078398,
+        "std_MAE_kW": 0.0016065146045389231,
+        "seed_MAEs_kW": [
+          0.494709,
+          0.492363,
+          0.491635
+        ],
+        "ensemble_MAE_kW": 0.4869986890862944
+      }
+    }
+  },
+  "sets": {
+    "primary_issues": 197,
+    "secondary_issues": 4693
+  },
+  "prediction_files": {
+    "primary": "predictions/lstm_val_daily.csv",
+    "secondary": "predictions/lstm_val_hourly.csv.gz"
+  },
+  "observed_load_file": "data/processed/hourly_load.csv",
+  "near_zero_kw": 0.05,
+  "metrics": {
+    "primary": [
+      {
+        "model": "lstm_B_ensemble",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.4835887605752961,
+        "RMSE_kW": 0.6945944585088563,
+        "ME_kW": -0.12459309179357023,
+        "MAPE_pct": 50.027042519863365,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_B_s17",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.485557155033841,
+        "RMSE_kW": 0.6958255785899886,
+        "ME_kW": -0.1282753035109983,
+        "MAPE_pct": 49.9230795230099,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_A_s17",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.48695142681895087,
+        "RMSE_kW": 0.691551718558003,
+        "ME_kW": -0.08327954357021997,
+        "MAPE_pct": 52.40812304259364,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_C_ensemble",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.4869986890862944,
+        "RMSE_kW": 0.6931495565437144,
+        "ME_kW": -0.1278691057529611,
+        "MAPE_pct": 51.22187041242482,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_A_ensemble",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.4879905843908629,
+        "RMSE_kW": 0.6949952622483635,
+        "ME_kW": -0.10739003278341794,
+        "MAPE_pct": 51.65252008653396,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_B_s43",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.48917764741962777,
+        "RMSE_kW": 0.7010705329178958,
+        "ME_kW": -0.10149395917935701,
+        "MAPE_pct": 52.07599466445838,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_C_s43",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.4916349306260575,
+        "RMSE_kW": 0.6975960033892838,
+        "ME_kW": -0.13364320346869712,
+        "MAPE_pct": 51.52548209057173,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_C_s29",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.4923634744077834,
+        "RMSE_kW": 0.7034501502594934,
+        "ME_kW": -0.13968825317258882,
+        "MAPE_pct": 50.986693992605545,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_C_s17",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.4947092920896785,
+        "RMSE_kW": 0.7015983955086469,
+        "ME_kW": -0.11027586442470388,
+        "MAPE_pct": 53.26209809874495,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_B_s29",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.4985957115059221,
+        "RMSE_kW": 0.7152163498482201,
+        "ME_kW": -0.1440100038071066,
+        "MAPE_pct": 51.00083387283184,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_A_s43",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.5013646723773266,
+        "RMSE_kW": 0.7115453493000643,
+        "ME_kW": -0.11709243718274114,
+        "MAPE_pct": 53.06996666557179,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_A_s29",
+        "issues": 197,
+        "n": 4728,
+        "MAE_kW": 0.5013897313874788,
+        "RMSE_kW": 0.715945034110342,
+        "ME_kW": -0.12179810152284262,
+        "MAPE_pct": 52.53164655140124,
+        "MAPE_excluded_hours": 0
+      }
+    ],
+    "secondary": [
+      {
+        "model": "lstm_C_ensemble",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.4790420825875417,
+        "RMSE_kW": 0.6854569032020739,
+        "ME_kW": -0.13284991616947225,
+        "MAPE_pct": 49.67200314008634,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_B_ensemble",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.4817444147489168,
+        "RMSE_kW": 0.6917275102942093,
+        "ME_kW": -0.14538239056396052,
+        "MAPE_pct": 49.47165018931719,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_C_s17",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.48312712159954535,
+        "RMSE_kW": 0.69033252475378,
+        "ME_kW": -0.10106843756658854,
+        "MAPE_pct": 51.19694201370051,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_B_s17",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.48478202022515804,
+        "RMSE_kW": 0.6963198590033967,
+        "ME_kW": -0.14480236089210882,
+        "MAPE_pct": 49.77914326027993,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_A_ensemble",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.4852016276635414,
+        "RMSE_kW": 0.6929702205205097,
+        "ME_kW": -0.13650846818843668,
+        "MAPE_pct": 49.94730330330873,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_A_s17",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.4868010429274096,
+        "RMSE_kW": 0.6928821289255265,
+        "ME_kW": -0.11338127419383479,
+        "MAPE_pct": 51.050854112745725,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_C_s43",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.48766755479792606,
+        "RMSE_kW": 0.6952368287246027,
+        "ME_kW": -0.14831567781802685,
+        "MAPE_pct": 50.02822323040369,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_C_s29",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.48836635291924146,
+        "RMSE_kW": 0.6961558315831916,
+        "ME_kW": -0.14916563504155125,
+        "MAPE_pct": 50.678604392857274,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_B_s43",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.4903270545049364,
+        "RMSE_kW": 0.701556718018336,
+        "ME_kW": -0.1263680087808083,
+        "MAPE_pct": 51.44785905065121,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_B_s29",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.493984132777541,
+        "RMSE_kW": 0.7077727864518807,
+        "ME_kW": -0.16497680253391575,
+        "MAPE_pct": 49.97632662129786,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_A_s29",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.49783045757866323,
+        "RMSE_kW": 0.7128709779700839,
+        "ME_kW": -0.15929203846153844,
+        "MAPE_pct": 50.46403900450957,
+        "MAPE_excluded_hours": 0
+      },
+      {
+        "model": "lstm_A_s43",
+        "issues": 4693,
+        "n": 112632,
+        "MAE_kW": 0.4985019062433412,
+        "RMSE_kW": 0.710330154099538,
+        "ME_kW": -0.13685209357908942,
+        "MAPE_pct": 51.52299205924531,
+        "MAPE_excluded_hours": 0
+      }
+    ]
+  },
+  "comparison_primary": [
+    {
+      "model": "lstm_B_ensemble",
+      "issues": 197,
+      "n": 4728,
+      "MAE_kW": 0.4835887605752961,
+      "RMSE_kW": 0.6945944585088563,
+      "ME_kW": -0.12459309179357023,
+      "MAPE_pct": 50.027042519863365,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.19097844860604485
+    },
+    {
+      "model": "ridge",
+      "issues": 197,
+      "n": 4728,
+      "MAE_kW": 0.4843610033840947,
+      "RMSE_kW": 0.6686195818444479,
+      "ME_kW": -0.022246296531302875,
+      "MAPE_pct": 58.93649131042725,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.18968652222941884
+    },
+    {
+      "model": "lstm_B_s17",
+      "issues": 197,
+      "n": 4728,
+      "MAE_kW": 0.485557155033841,
+      "RMSE_kW": 0.6958255785899886,
+      "ME_kW": -0.1282753035109983,
+      "MAPE_pct": 49.9230795230099,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.18768541603698186
+    },
+    {
+      "model": "lstm_B_s43",
+      "issues": 197,
+      "n": 4728,
+      "MAE_kW": 0.48917764741962777,
+      "RMSE_kW": 0.7010705329178958,
+      "ME_kW": -0.10149395917935701,
+      "MAPE_pct": 52.07599466445838,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.18162850031529565
+    },
+    {
+      "model": "sarima",
+      "issues": 197,
+      "n": 4728,
+      "MAE_kW": 0.495161472715736,
+      "RMSE_kW": 0.6942277561021223,
+      "ME_kW": 0.002578456218274114,
+      "MAPE_pct": 61.91509929348874,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.1716178383252015
+    },
+    {
+      "model": "lstm_B_s29",
+      "issues": 197,
+      "n": 4728,
+      "MAE_kW": 0.4985957115059221,
+      "RMSE_kW": 0.7152163498482201,
+      "ME_kW": -0.1440100038071066,
+      "MAPE_pct": 51.00083387283184,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.16587251622427346
+    },
+    {
+      "model": "hour_of_week_profile",
+      "issues": 197,
+      "n": 4728,
+      "MAE_kW": 0.5051474551607446,
+      "RMSE_kW": 0.7059282520694325,
+      "ME_kW": -0.15460726099830793,
+      "MAPE_pct": 54.56364975652834,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.15491175317913097
+    },
+    {
+      "model": "same_hour_mean_7d",
+      "issues": 197,
+      "n": 4728,
+      "MAE_kW": 0.5069167045262267,
+      "RMSE_kW": 0.714265997682535,
+      "ME_kW": 0.005334875,
+      "MAPE_pct": 62.470581108411096,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.1519518811077405
+    },
+    {
+      "model": "seasonal_naive_168h",
+      "issues": 197,
+      "n": 4728,
+      "MAE_kW": 0.5977452142554992,
+      "RMSE_kW": 0.8768605410163082,
+      "ME_kW": 0.004602655033840945,
+      "MAPE_pct": 65.35930248753296,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.0
+    },
+    {
+      "model": "seasonal_naive_24h",
+      "issues": 197,
+      "n": 4728,
+      "MAE_kW": 0.667208111252115,
+      "RMSE_kW": 0.9605266464100966,
+      "ME_kW": 0.006025014382402707,
+      "MAPE_pct": 76.38383967403016,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": -0.11620820265894194
+    },
+    {
+      "model": "persistence",
+      "issues": 197,
+      "n": 4728,
+      "MAE_kW": 0.8343503155668359,
+      "RMSE_kW": 1.1169259274510361,
+      "ME_kW": -0.3611574268189509,
+      "MAPE_pct": 85.65565752359353,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": -0.3958293528222254
+    }
+  ],
+  "comparison_secondary": [
+    {
+      "model": "lstm_B_ensemble",
+      "issues": 4693,
+      "n": 112632,
+      "MAE_kW": 0.4817444147489168,
+      "RMSE_kW": 0.6917275102942093,
+      "ME_kW": -0.14538239056396052,
+      "MAPE_pct": 49.47165018931719,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.19446317699283322
+    },
+    {
+      "model": "ridge",
+      "issues": 4693,
+      "n": 112632,
+      "MAE_kW": 0.4826196924941403,
+      "RMSE_kW": 0.6637274372275359,
+      "ME_kW": -0.019501291222743095,
+      "MAPE_pct": 58.75422741481179,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.1929996032957647
+    },
+    {
+      "model": "lstm_B_s17",
+      "issues": 4693,
+      "n": 112632,
+      "MAE_kW": 0.48478202022515804,
+      "RMSE_kW": 0.6963198590033967,
+      "ME_kW": -0.14480236089210882,
+      "MAPE_pct": 49.77914326027993,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.18938392129216075
+    },
+    {
+      "model": "lstm_B_s43",
+      "issues": 4693,
+      "n": 112632,
+      "MAE_kW": 0.4903270545049364,
+      "RMSE_kW": 0.701556718018336,
+      "ME_kW": -0.1263680087808083,
+      "MAPE_pct": 51.44785905065121,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.18011193149747573
+    },
+    {
+      "model": "lstm_B_s29",
+      "issues": 4693,
+      "n": 112632,
+      "MAE_kW": 0.493984132777541,
+      "RMSE_kW": 0.7077727864518807,
+      "ME_kW": -0.16497680253391575,
+      "MAPE_pct": 49.97632662129786,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.1739968399198435
+    },
+    {
+      "model": "sarima",
+      "issues": 4693,
+      "n": 112632,
+      "MAE_kW": 0.4950661927604944,
+      "RMSE_kW": 0.6912001495771648,
+      "ME_kW": 0.0027553607589317387,
+      "MAPE_pct": 61.91790537320811,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.17218750049776477
+    },
+    {
+      "model": "hour_of_week_profile",
+      "issues": 4693,
+      "n": 112632,
+      "MAE_kW": 0.5055464392801335,
+      "RMSE_kW": 0.7068000235755749,
+      "ME_kW": -0.1561524595585624,
+      "MAPE_pct": 54.459205225349784,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.15466321951536444
+    },
+    {
+      "model": "same_hour_mean_7d",
+      "issues": 4693,
+      "n": 112632,
+      "MAE_kW": 0.506476611460331,
+      "RMSE_kW": 0.7140571601724701,
+      "ME_kW": 0.004462337719298244,
+      "MAPE_pct": 62.33629777960793,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.15310785546765382
+    },
+    {
+      "model": "seasonal_naive_168h",
+      "issues": 4693,
+      "n": 112632,
+      "MAE_kW": 0.5980414563179203,
+      "RMSE_kW": 0.8777312084977591,
+      "ME_kW": 0.004997390350877194,
+      "MAPE_pct": 65.32597302590577,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": 0.0
+    },
+    {
+      "model": "seasonal_naive_24h",
+      "issues": 4693,
+      "n": 112632,
+      "MAE_kW": 0.6679980390919099,
+      "RMSE_kW": 0.9620418294405928,
+      "ME_kW": 0.00564063716350593,
+      "MAPE_pct": 76.43762182341946,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": -0.11697614276559531
+    },
+    {
+      "model": "persistence",
+      "issues": 4693,
+      "n": 112632,
+      "MAE_kW": 0.9295896967114141,
+      "RMSE_kW": 1.2164318595320573,
+      "ME_kW": 0.0032177480112223896,
+      "MAPE_pct": 122.65372269784443,
+      "MAPE_excluded_hours": 0,
+      "MAE_skill_vs_ref": -0.554390062579946
+    }
+  ],
+  "bootstrap": [
+    {
+      "model_a": "lstm_B_ensemble",
+      "model_b": "ridge",
+      "days": 197,
+      "mean_MAE_diff_kW": -0.0007722428087986448,
+      "ci95_low_kW": -0.012808519310490691,
+      "ci95_high_kW": 0.011299546208756337,
+      "share_days_a_better": 0.5177664974619289,
+      "significant": false
+    },
+    {
+      "model_a": "lstm_B_ensemble",
+      "model_b": "sarima",
+      "days": 197,
+      "mean_MAE_diff_kW": -0.011572712140439926,
+      "ci95_low_kW": -0.027498484760998292,
+      "ci95_high_kW": 0.004667885913705573,
+      "share_days_a_better": 0.583756345177665,
+      "significant": false
+    },
+    {
+      "model_a": "lstm_B_ensemble",
+      "model_b": "seasonal_naive_168h",
+      "days": 197,
+      "mean_MAE_diff_kW": -0.11415645368020305,
+      "ci95_low_kW": -0.14015465297694585,
+      "ci95_high_kW": -0.08868808134517767,
+      "share_days_a_better": 0.7157360406091371,
+      "significant": true
+    }
+  ],
+  "statement": "The LSTM-B ensemble (0.4836 kW) beats the strongest baseline, ridge (0.4844 kW), on the primary validation set; the difference is NOT statistically significant (95% CI [-0.0128, +0.0113] kW).",
+  "horizon_mae": {
+    "1": {
+      "lstm_B_ensemble": 0.230164,
+      "seasonal_naive_168h": 0.381259,
+      "ridge": 0.233028,
+      "sarima": 0.231535
+    },
+    "2": {
+      "lstm_B_ensemble": 0.202161,
+      "seasonal_naive_168h": 0.286298,
+      "ridge": 0.245926,
+      "sarima": 0.222523
+    },
+    "3": {
+      "lstm_B_ensemble": 0.173208,
+      "seasonal_naive_168h": 0.235887,
+      "ridge": 0.232845,
+      "sarima": 0.197363
+    },
+    "4": {
+      "lstm_B_ensemble": 0.150115,
+      "seasonal_naive_168h": 0.180859,
+      "ridge": 0.204837,
+      "sarima": 0.165454
+    },
+    "5": {
+      "lstm_B_ensemble": 0.156724,
+      "seasonal_naive_168h": 0.179526,
+      "ridge": 0.206096,
+      "sarima": 0.157731
+    },
+    "6": {
+      "lstm_B_ensemble": 0.198975,
+      "seasonal_naive_168h": 0.196808,
+      "ridge": 0.235954,
+      "sarima": 0.176278
+    },
+    "7": {
+      "lstm_B_ensemble": 0.315323,
+      "seasonal_naive_168h": 0.389015,
+      "ridge": 0.334126,
+      "sarima": 0.367559
+    },
+    "8": {
+      "lstm_B_ensemble": 0.711011,
+      "seasonal_naive_168h": 0.664405,
+      "ridge": 0.663483,
+      "sarima": 0.75709
+    },
+    "9": {
+      "lstm_B_ensemble": 0.432259,
+      "seasonal_naive_168h": 0.58906,
+      "ridge": 0.435803,
+      "sarima": 0.529088
+    },
+    "10": {
+      "lstm_B_ensemble": 0.357645,
+      "seasonal_naive_168h": 0.507157,
+      "ridge": 0.381704,
+      "sarima": 0.421452
+    },
+    "11": {
+      "lstm_B_ensemble": 0.397367,
+      "seasonal_naive_168h": 0.515793,
+      "ridge": 0.40333,
+      "sarima": 0.400022
+    },
+    "12": {
+      "lstm_B_ensemble": 0.538253,
+      "seasonal_naive_168h": 0.633084,
+      "ridge": 0.504987,
+      "sarima": 0.494957
+    },
+    "13": {
+      "lstm_B_ensemble": 0.63312,
+      "seasonal_naive_168h": 0.782222,
+      "ridge": 0.603184,
+      "sarima": 0.596504
+    },
+    "14": {
+      "lstm_B_ensemble": 0.626841,
+      "seasonal_naive_168h": 0.731475,
+      "ridge": 0.612575,
+      "sarima": 0.610538
+    },
+    "15": {
+      "lstm_B_ensemble": 0.637359,
+      "seasonal_naive_168h": 0.748552,
+      "ridge": 0.620393,
+      "sarima": 0.630262
+    },
+    "16": {
+      "lstm_B_ensemble": 0.627373,
+      "seasonal_naive_168h": 0.799041,
+      "ridge": 0.628253,
+      "sarima": 0.65126
+    },
+    "17": {
+      "lstm_B_ensemble": 0.598109,
+      "seasonal_naive_168h": 0.699478,
+      "ridge": 0.599184,
+      "sarima": 0.629293
+    },
+    "18": {
+      "lstm_B_ensemble": 0.646255,
+      "seasonal_naive_168h": 0.826713,
+      "ridge": 0.636339,
+      "sarima": 0.69846
+    },
+    "19": {
+      "lstm_B_ensemble": 0.675474,
+      "seasonal_naive_168h": 0.899754,
+      "ridge": 0.673248,
+      "sarima": 0.740059
+    },
+    "20": {
+      "lstm_B_ensemble": 0.730078,
+      "seasonal_naive_168h": 0.938145,
+      "ridge": 0.691869,
+      "sarima": 0.703247
+    },
+    "21": {
+      "lstm_B_ensemble": 0.77298,
+      "seasonal_naive_168h": 1.015557,
+      "ridge": 0.736748,
+      "sarima": 0.733239
+    },
+    "22": {
+      "lstm_B_ensemble": 0.704477,
+      "seasonal_naive_168h": 0.853389,
+      "ridge": 0.651197,
+      "sarima": 0.681886
+    },
+    "23": {
+      "lstm_B_ensemble": 0.635375,
+      "seasonal_naive_168h": 0.730558,
+      "ridge": 0.620448,
+      "sarima": 0.632283
+    },
+    "24": {
+      "lstm_B_ensemble": 0.455487,
+      "seasonal_naive_168h": 0.561849,
+      "ridge": 0.469105,
+      "sarima": 0.455794
+    }
+  },
+  "hour_of_day_mae": {
+    "0": {
+      "lstm_B_ensemble": 0.293676,
+      "seasonal_naive_168h": 0.370314,
+      "ridge": 0.333082,
+      "sarima": 0.316953
+    },
+    "1": {
+      "lstm_B_ensemble": 0.216419,
+      "seasonal_naive_168h": 0.274634,
+      "ridge": 0.273335,
+      "sarima": 0.250232
+    },
+    "2": {
+      "lstm_B_ensemble": 0.181056,
+      "seasonal_naive_168h": 0.232625,
+      "ridge": 0.233646,
+      "sarima": 0.204307
+    },
+    "3": {
+      "lstm_B_ensemble": 0.14757,
+      "seasonal_naive_168h": 0.181819,
+      "ridge": 0.187841,
+      "sarima": 0.162033
+    },
+    "4": {
+      "lstm_B_ensemble": 0.150168,
+      "seasonal_naive_168h": 0.179463,
+      "ridge": 0.188373,
+      "sarima": 0.156418
+    },
+    "5": {
+      "lstm_B_ensemble": 0.209484,
+      "seasonal_naive_168h": 0.197086,
+      "ridge": 0.222776,
+      "sarima": 0.174447
+    },
+    "6": {
+      "lstm_B_ensemble": 0.309852,
+      "seasonal_naive_168h": 0.388855,
+      "ridge": 0.325756,
+      "sarima": 0.365247
+    },
+    "7": {
+      "lstm_B_ensemble": 0.728092,
+      "seasonal_naive_168h": 0.664119,
+      "ridge": 0.661319,
+      "sarima": 0.752027
+    },
+    "8": {
+      "lstm_B_ensemble": 0.42902,
+      "seasonal_naive_168h": 0.59257,
+      "ridge": 0.435576,
+      "sarima": 0.523402
+    },
+    "9": {
+      "lstm_B_ensemble": 0.356861,
+      "seasonal_naive_168h": 0.506576,
+      "ridge": 0.379129,
+      "sarima": 0.417771
+    },
+    "10": {
+      "lstm_B_ensemble": 0.397374,
+      "seasonal_naive_168h": 0.517603,
+      "ridge": 0.400226,
+      "sarima": 0.397361
+    },
+    "11": {
+      "lstm_B_ensemble": 0.526233,
+      "seasonal_naive_168h": 0.634508,
+      "ridge": 0.502916,
+      "sarima": 0.494137
+    },
+    "12": {
+      "lstm_B_ensemble": 0.614057,
+      "seasonal_naive_168h": 0.786003,
+      "ridge": 0.596163,
+      "sarima": 0.592953
+    },
+    "13": {
+      "lstm_B_ensemble": 0.605443,
+      "seasonal_naive_168h": 0.734827,
+      "ridge": 0.599995,
+      "sarima": 0.603
+    },
+    "14": {
+      "lstm_B_ensemble": 0.613287,
+      "seasonal_naive_168h": 0.74984,
+      "ridge": 0.607652,
+      "sarima": 0.620563
+    },
+    "15": {
+      "lstm_B_ensemble": 0.613501,
+      "seasonal_naive_168h": 0.802752,
+      "ridge": 0.62003,
+      "sarima": 0.642713
+    },
+    "16": {
+      "lstm_B_ensemble": 0.577214,
+      "seasonal_naive_168h": 0.697469,
+      "ridge": 0.586742,
+      "sarima": 0.616934
+    },
+    "17": {
+      "lstm_B_ensemble": 0.628017,
+      "seasonal_naive_168h": 0.828701,
+      "ridge": 0.627446,
+      "sarima": 0.687711
+    },
+    "18": {
+      "lstm_B_ensemble": 0.68464,
+      "seasonal_naive_168h": 0.900911,
+      "ridge": 0.667431,
+      "sarima": 0.72752
+    },
+    "19": {
+      "lstm_B_ensemble": 0.73923,
+      "seasonal_naive_168h": 0.938461,
+      "ridge": 0.687077,
+      "sarima": 0.700445
+    },
+    "20": {
+      "lstm_B_ensemble": 0.762002,
+      "seasonal_naive_168h": 1.018826,
+      "ridge": 0.732641,
+      "sarima": 0.730969
+    },
+    "21": {
+      "lstm_B_ensemble": 0.676456,
+      "seasonal_naive_168h": 0.855956,
+      "ridge": 0.638949,
+      "sarima": 0.668578
+    },
+    "22": {
+      "lstm_B_ensemble": 0.631412,
+      "seasonal_naive_168h": 0.735275,
+      "ridge": 0.608177,
+      "sarima": 0.623512
+    },
+    "23": {
+      "lstm_B_ensemble": 0.4708,
+      "seasonal_naive_168h": 0.563804,
+      "ridge": 0.466594,
+      "sarima": 0.452358
+    }
+  },
+  "validity_checks": [
+    {
+      "id": "V1",
+      "check": "LSTM and baselines forecast exactly the same primary hours (same y_true)",
+      "passed": true,
+      "detail": "4,728 predictions per model"
+    },
+    {
+      "id": "V2",
+      "check": "LSTM and baselines forecast exactly the same secondary hours (same y_true)",
+      "passed": true,
+      "detail": "112,632 predictions per model"
+    },
+    {
+      "id": "V3",
+      "check": "reloaded frozen checkpoints reproduce the saved ensemble forecasts",
+      "passed": true,
+      "detail": "max diff 0.00e+00 kW (tolerance 1e-05 kW)"
+    },
+    {
+      "id": "V4",
+      "check": "lstm_B_s17 reloads and reproduces its forecasts",
+      "passed": true,
+      "detail": "max diff 0.00e+00 kW"
+    },
+    {
+      "id": "V5",
+      "check": "lstm_B_s29 reloads and reproduces its forecasts",
+      "passed": true,
+      "detail": "max diff 0.00e+00 kW"
+    },
+    {
+      "id": "V6",
+      "check": "lstm_B_s43 reloads and reproduces its forecasts",
+      "passed": true,
+      "detail": "max diff 0.00e+00 kW"
+    },
+    {
+      "id": "V7",
+      "check": "validation never used during training (hold-out inside training split)",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "frozen": {
+    "frozen_utc": "2026-12-23T14:59:15+00:00",
+    "selected_config": "B",
+    "hyperparameters": {
+      "size": "medium",
+      "lstm_layers": 2,
+      "hidden": 64,
+      "dense": 64,
+      "lstm_dropout": 0.1,
+      "head_dropout": 0.2
+    },
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "final_model": "Equal-weight mean of the forecasts of the selected configuration's three seed models (3-seed ensemble). The ensemble and each seed are reported separately. All three checkpoints are frozen before Step 6.",
+    "ensemble_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "checkpoints": {
+      "lstm_B_s17.pt": "54ecff44d8e833c21866612196dbc74173019fc6ddd421123c83f4193a133010",
+      "lstm_B_s29.pt": "f4ae08b2fe33b604f2a40f2131ca929f41cc6480395caa423689532da25faadb",
+      "lstm_B_s43.pt": "16bd68a7f93ee3b22fbe6a0156f11c4139c5180b006087bc9ffd16f6a35b27c5"
+    },
+    "inputs": {
+      "scaler.json": "9d4991070dad759e318943342524ef5ed9104d043ae71ee37903b33663ed7a91",
+      "hourly_features.csv": "d76df114b0cac05d683554d6cc3d573a9a61b1816011833cd5544c55cf9b3943",
+      "samples.csv": "4a021fc4a154a2996dbd65d627dde727ac9721112bd530985c484b482126bfbe",
+      "config/dataset.json": "d9fef8b394110c03369ecf9d6a3b0bacfc76b4a9975b2ac5eea97fd6a79d4716",
+      "config/lstm.json": "919fae3cc6942e8ab4dcc8cea240724a0abc1b37aa78db45575f36747c82ce0f",
+      "config/baselines.json": "4ff403067a13aa386bc2f74b9dc2fc64c17dad9fdb4d16f88e8337092e5cdc88"
+    },
+    "evaluation_settings": {
+      "near_zero_kw": 0.05,
+      "reference_model": "seasonal_naive_168h",
+      "metrics": [
+        "MAE_kW",
+        "RMSE_kW",
+        "MAPE_pct",
+        "ME_kW"
+      ],
+      "test_issue_hour": 0
+    },
+    "validation_primary_MAE_kW": {
+      "ensemble": 0.4835887605752961,
+      "seed_17": 0.485557,
+      "seed_29": 0.498596,
+      "seed_43": 0.489178
+    },
+    "rule": "Step 6 must verify these hashes before reading the test split; any change to the model or settings after this point invalidates the test result."
+  },
+  "frozen_sha256": "2ffbcbf8d051e1b4acc1e2169b44c152b81944ffaa88390b2ce1672030420605",
+  "figures": [
+    "training_curves.png",
+    "horizon_mae_primary.png",
+    "hour_of_day_mae_secondary.png"
+  ],
+  "outputs": {
+    "predictions/lstm_val_daily.csv": "d6f844f085591d0c5ba67b94aee356237dd58e2d11c03405fa97a23e302448e6",
+    "predictions/lstm_val_hourly.csv.gz": "4c9aaf6ce1942f33feb68fab5f180021c274bc8dd0b5cd158a23c2afe38802a0",
+    "artifacts/lstm/lstm_A_s17.pt": "42ac8b7078cd10083c554e797ebf5a9e287dff65771e1c6fc06eeb35a6551160",
+    "artifacts/lstm/lstm_A_s29.pt": "0fcbe1cf24f2a1dc28774175300d8585564193d95b444463bc48d2c5d2e8cee8",
+    "artifacts/lstm/lstm_A_s43.pt": "18a1de3c73b6a121e268ad6c911ed543898adbb19d44c4f0938a0c6a08feceb2",
+    "artifacts/lstm/lstm_B_s17.pt": "54ecff44d8e833c21866612196dbc74173019fc6ddd421123c83f4193a133010",
+    "artifacts/lstm/lstm_B_s29.pt": "f4ae08b2fe33b604f2a40f2131ca929f41cc6480395caa423689532da25faadb",
+    "artifacts/lstm/lstm_B_s43.pt": "16bd68a7f93ee3b22fbe6a0156f11c4139c5180b006087bc9ffd16f6a35b27c5",
+    "artifacts/lstm/lstm_C_s17.pt": "f9da9aec8c04c08c59fc4d24944fd804e5009d295e0f1a41aeb490b7cdf1143f",
+    "artifacts/lstm/lstm_C_s29.pt": "19a761bffd92c342c83e4e97af1501b307e477ef9a6c2b5056a31a375fc5a646",
+    "artifacts/lstm/lstm_C_s43.pt": "46d2573180bbb86bb9333704b35c3baa222c0d570a28aa85a4b904cfb1ee04a4",
+    "artifacts/lstm/frozen.json": "2ffbcbf8d051e1b4acc1e2169b44c152b81944ffaa88390b2ce1672030420605"
+  }
+}
