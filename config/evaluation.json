@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "protocol": "docs/selection_amendment.md section 8 (pre-registered); this file is its machine-readable form and must be committed before the test split is read",
+  "test_set": {"split": "test", "primary": "forecasts issued at 00:00", "expected_primary_issues": 192,
+               "secondary": "all hourly issues, LSTM and baselines only, EXPLORATORY", "expected_secondary_issues": 4571},
+  "models": {
+    "final": "catboost_ensemble",
+    "catboost_members": ["catboost_s17", "catboost_s29", "catboost_s43"],
+    "comparators": ["lstm_B_ensemble", "lstm_B_s17", "lstm_B_s29", "lstm_B_s43", "histgb_s17",
+                    "persistence", "seasonal_naive_24h", "seasonal_naive_168h", "same_hour_mean_7d",
+                    "hour_of_week_profile", "ridge", "sarima"]
+  },
+  "near_zero_kw": 0.05,
+  "reference_model": "seasonal_naive_168h",
+  "primary_comparisons": [["catboost_ensemble", "ridge"], ["catboost_ensemble", "lstm_B_ensemble"]],
+  "secondary_comparisons": [["catboost_ensemble", "histgb_s17"], ["catboost_ensemble", "sarima"],
+                            ["catboost_ensemble", "seasonal_naive_168h"]],
+  "bootstrap": {"method": "circular block bootstrap over calendar days, gaps kept", "block_days": 7,
+                "resamples": 10000, "seed": 20261223, "alpha": 0.05, "adjustment_primary": "Holm",
+                "adjustment_secondary": "none (exploratory)"},
+  "negative_forecasts": "kept raw for scoring and flagged; counts reported per model",
+  "replay_tolerance_kw": {"trees": 1e-09, "baselines": 1e-06, "lstm": 0.0001},
+  "frozen_sha256_prefix": {"trees": "004116c63500ddab", "lstm": "2ffbcbf8d051e1b4"},
+  "once_only": "the first successful run writes artifacts/test_lock.json; later runs must use --replay and reproduce the same prediction files byte for byte"
+}

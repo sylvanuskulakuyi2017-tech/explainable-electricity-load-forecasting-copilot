@@ -37,7 +37,8 @@ def recompute(df: pd.DataFrame, near_zero: float) -> dict:
         out[model] = {"n": n, "MAE_kW": sum(abs(x) for x in e) / n,
                       "RMSE_kW": math.sqrt(sum(x * x for x in e) / n), "ME_kW": sum(e) / n,
                       "MAPE_pct": 100 * sum(ape) / len(ape) if ape else None,
-                      "MAPE_excluded_hours": n - len(ape)}
+                      "MAPE_excluded_hours": n - len(ape),
+                      "WAPE_pct": 100 * sum(abs(x) for x in e) / sum(abs(v) for v in y)}
     return out
 
 
@@ -71,7 +72,8 @@ def main() -> int:
             if m is None:
                 print(f"{rep['model']:<22} missing from predictions"); ok = False; continue
             agree = m["n"] == rep["n"] and m["MAPE_excluded_hours"] == rep["MAPE_excluded_hours"] and all(
-                abs(m[k] - rep[k]) <= TOL for k in ("MAE_kW", "RMSE_kW", "ME_kW", "MAPE_pct") if rep[k] is not None)
+                abs(m[k] - rep[k]) <= TOL for k in ("MAE_kW", "RMSE_kW", "ME_kW", "MAPE_pct", "WAPE_pct")
+                if rep.get(k) is not None)
             ok &= agree
             print(f"{rep['model']:<22}{rep['MAE_kW']:>10.6f}{m['MAE_kW']:>10.6f}{m['RMSE_kW']:>10.6f}"
                   f"{m['MAPE_pct']:>10.4f}{m['n']:>8}  {'OK' if agree else 'MISMATCH'}")

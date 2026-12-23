@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "decided": "2026-12-23 by the student, after the Step 5D freeze and before Step 6",
+  "primary_model": "catboost_ensemble",
+  "seeds": [17, 29, 43],
+  "ensemble": "equal-weight mean of the three seed forecasts",
+  "historical_window_hours": 168,
+  "forecast_horizon_hours": 24,
+  "issue_hour": 0,
+  "metrics": {
+    "primary": "MAE_kW",
+    "required_secondary": "MAPE_pct",
+    "additional": ["RMSE_kW", "WAPE_pct"],
+    "also_reported": ["ME_kW (bias)", "negative-forecast count"],
+    "mape_rule": "hours with actual load below 0.05 kW are excluded from MAPE and the count is reported"
+  },
+  "explainability": {"method": "SHAP", "step": 7,
+                     "note": "CatBoost per-forecast SHAP values; ensemble attribution = mean of the three members; model sensitivity, not real-world causes"},
+  "explanation_generation": {"method": "Claude API", "steps": [9, 10, 11]},
+  "publication_control": {"method": "human approval", "step": 14,
+                          "note": "approval bound to a SHA-256 hash of the exact report text"},
+  "frozen_models": {
+    "catboost": {"frozen_json": "artifacts/trees/frozen.json", "sha256_prefix": "004116c63500ddab"},
+    "lstm_b": {"frozen_json": "artifacts/lstm/frozen.json", "sha256_prefix": "2ffbcbf8d051e1b4"}
+  }
+}
