@@ -45,7 +45,10 @@ def main() -> int:
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     res = json.loads(Path(sys.argv[1]).read_text())
-    near_zero = res["config"]["near_zero_kw"]
+    cfg = res["config"]
+    near_zero = res.get("near_zero_kw", cfg.get("near_zero_kw", cfg.get("evaluation", {}).get("near_zero_kw")))
+    if near_zero is None:
+        sys.exit("near_zero_kw not found in the results file")
     obs = pd.read_csv(res.get("observed_load_file", "data/processed/hourly_load.csv"),
                       keep_default_na=False, na_values=[""], usecols=["timestamp", "load_kw"])
     obs = obs.set_index("timestamp")["load_kw"]

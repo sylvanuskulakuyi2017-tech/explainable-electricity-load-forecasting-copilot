@@ -207,6 +207,17 @@ def arrays_for_split(ft: pd.DataFrame, samples: pd.DataFrame, split: str, scaler
     return a
 
 
+def holdout_split(issue_time: np.ndarray, target_end: np.ndarray, fraction: float):
+    """Hold-out block at the END of the training split (used by Ridge in Step 4 and
+    by LSTM early stopping in Step 5). Hold-out = the last `fraction` of issue
+    times; fit = samples whose 24 targets all end before the hold-out starts,
+    so no fit target lies inside the hold-out block."""
+    issue_time, target_end = np.asarray(issue_time), np.asarray(target_end)
+    order = np.argsort(issue_time)
+    cutoff = issue_time[order[int(len(order) * (1 - fraction))]]
+    return cutoff, target_end < cutoff, issue_time >= cutoff
+
+
 def load_built(features_dir: Path = Path("data/features")) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """Load the committed Step 3 outputs. Steps 5-7 build their arrays from
     these files, so every step uses exactly the same inputs."""

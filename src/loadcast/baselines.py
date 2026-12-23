@@ -104,11 +104,9 @@ class RidgeDirect:
 
     def fit(self, a_train: dict, issue_time: np.ndarray, target_end: np.ndarray, scaler: dict,
             alphas: list[float], holdout_fraction: float):
+        from .dataset import holdout_split
         X, Y = flatten(a_train), a_train["y_z"].astype(np.float64)
-        order = np.argsort(issue_time)
-        cutoff = issue_time[order[int(len(order) * (1 - holdout_fraction))]]
-        fit_m = target_end < cutoff          # no fit target reaches into the hold-out block
-        hold_m = issue_time >= cutoff
+        cutoff, fit_m, hold_m = holdout_split(issue_time, target_end, holdout_fraction)
         self.selection = []
         for al in alphas:
             p = self._solve(X[fit_m], Y[fit_m], al)

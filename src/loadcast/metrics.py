@@ -44,3 +44,27 @@ def by_horizon(pred: pd.DataFrame) -> pd.DataFrame:
     """MAE (kW) per model (columns) and horizon 1..24 (rows)."""
     g = pred.assign(ae=(pred["y_pred"] - pred["y_true"]).abs())
     return g.pivot_table(index="horizon", columns="model", values="ae", aggfunc="mean", sort=False)
+
+
+def by_hour_of_day(pred: pd.DataFrame) -> pd.DataFrame:
+    """MAE (kW) per model (columns) and clock hour of the TARGET (rows 0..23)."""
+    g = pred.assign(ae=(pred["y_pred"] - pred["y_true"]).abs(),
+                    hour=pd.to_datetime(pred["target_time"]).dt.hour)
+    return g.pivot_table(index="hour", columns="model", values="ae", aggfunc="mean", sort=False)
+
+
+def paired_day_bootstrap(pred: pd.DataFrame, model_a: str, model_b: str,
+                         n_boot: int = 10000, seed: int = 0) -> dict:
+    """Paired comparison on the same forecasts: one value per issue (day) =
+    daily MAE(a) - daily MAE(b); days are resampled with replacement.
+    Negative difference = model_a better. CI is the 2.5-97.5 percentile range."""
+    ae = pred.assign(ae=(pred["y_pred"] - pred["y_true"]).abs())
+    day = ae.pivot_table(index="issue_time", columns="model", values="ae", aggfunc="mean")
+    d = (day[model_a] - day[model_b]).dropna().to_numpy()
+    rng = np.random.default_rng(seed)
+    boot = d[rng.integers(0, len(d), (n_boot, len(d)))].mean(axis=1)
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    return {"model_a": model_a, "model_b": model_b, "days": int(len(d)),
+            "mean_MAE_diff_kW": float(d.mean()), "ci95_low_kW": float(lo), "ci95_high_kW": float(hi),
+            "share_days_a_better": float((d < 0).mean()),
+            "significant": bool(hi < 0 or lo > 0)}

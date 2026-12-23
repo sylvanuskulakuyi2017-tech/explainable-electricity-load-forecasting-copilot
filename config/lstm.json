@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "decided": "2026-12-23, before any LSTM training",
+  "expected": {
+    "train_samples": 22927,
+    "val_samples": 4693,
+    "primary_val_issues": 197,
+    "input_hours": 168,
+    "horizon_hours": 24,
+    "scaler_mean": 1.086295,
+    "scaler_std": 0.928461,
+    "primary_predictions_per_model": 4728,
+    "secondary_predictions_per_model": 112632
+  },
+  "configs": {
+    "A": {"size": "small",  "lstm_layers": 1, "hidden": 32,  "dense": 32,  "lstm_dropout": 0.0, "head_dropout": 0.10},
+    "B": {"size": "medium", "lstm_layers": 2, "hidden": 64,  "dense": 64,  "lstm_dropout": 0.1, "head_dropout": 0.20},
+    "C": {"size": "large",  "lstm_layers": 2, "hidden": 128, "dense": 128, "lstm_dropout": 0.2, "head_dropout": 0.30}
+  },
+  "seeds": [17, 29, 43],
+  "training": {
+    "framework": "PyTorch",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "loss": "L1 (MAE) on z-scaled targets",
+    "batch_size": 64,
+    "shuffle_training_batches": true,
+    "max_epochs": 50,
+    "gradient_clip_norm": 1.0,
+    "scheduler": {"name": "ReduceLROnPlateau", "patience": 3, "factor": 0.5},
+    "early_stopping": {
+      "monitor": "MAE (kW) on the training-tail hold-out (the same block Ridge used in Step 4)",
+      "holdout_fraction": 0.10,
+      "patience": 7,
+      "min_delta_kw": 0.0001,
+      "restore_best_weights": true
+    },
+    "precision": "fp32",
+    "device": "cuda",
+    "cudnn_deterministic": true
+  },
+  "selection": {
+    "rule": "Select the configuration with the lowest mean MAE (kW) over seeds 17, 29 and 43 on the primary validation set (00:00 issues). Validation data are not used for training, early stopping or learning-rate scheduling.",
+    "final_model": "Equal-weight mean of the forecasts of the selected configuration's three seed models (3-seed ensemble). The ensemble and each seed are reported separately. All three checkpoints are frozen before Step 6."
+  },
+  "evaluation": {
+    "near_zero_kw": 0.05,
+    "reference_model": "seasonal_naive_168h",
+    "bootstrap": {"resamples": 10000, "compare_with": ["ridge", "sarima", "seasonal_naive_168h"], "seed": 20261223}
+  },
+  "reload_tolerance_kw": 1e-05
+}

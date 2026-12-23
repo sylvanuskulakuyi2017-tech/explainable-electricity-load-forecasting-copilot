@@ -63,7 +63,7 @@ def main() -> int:
             name = torch.cuda.get_device_name(0)
             cap = torch.cuda.get_device_capability(0)
             arch = f"sm_{cap[0]}{cap[1]}"
-            supported = arch in torch.cuda.get_arch_list()
+            supported = any(kernel.startswith("sm_") and kernel[3:].isdigit() and int(kernel[3:]) // 10 == cap[0] and int(kernel[3:]) % 10 <= cap[1] for kernel in torch.cuda.get_arch_list())
             check("GPU kernels for this card", supported,
                   f"{name}, {arch}; wheel supports {' '.join(torch.cuda.get_arch_list())}")
             try:
