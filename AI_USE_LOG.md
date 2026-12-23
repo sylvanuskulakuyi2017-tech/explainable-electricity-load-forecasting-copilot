@@ -205,3 +205,78 @@ was asked, what was accepted and what was changed.
   - Ridge is stronger on RMSE; the LSTM is better on MAPE
   - the configurations are indistinguishable within seed noise
 - **Accepted / changed by me:** _()_
+  
+### ChatGPT GPT-6.3 Astra Medium 
+### Working sessions — 23 December 2026
+
+#### 5B.1 — First boosting trial
+
+- **Asked** — Try a different model to see whether it could improve on LSTM-B.
+- **AI contribution** — Proposed histogram gradient boosting, wrote a CPU training script and tested it with synthetic inputs.
+- **Accepted** — The student ran scripts/try_boosting.py locally. The reported MAE was 0.463637 kW on 197 midnight forecasts.
+- **Changed** — Added an exploratory track with 23 inputs and 958 midnight training windows. Preserved the original LSTM selection and artifacts.
+- **Evidence** — reports/exploratory_boosting/metrics.json and validation.csv.
+
+#### 5B.2 — CatBoost comparison
+
+- **Asked** — Try the recommended CatBoost experiment.
+- **AI contribution** — Wrote scripts/try_catboost.py, reused the tree features, treated hour, weekday and month as categories, and checked matching timestamps and actual values.
+- **Accepted** — The student ran the seed-17 model. It achieved MAE 0.457784 kW, RMSE 0.667248 kW and MAPE 47.37%.
+- **Changed** — Added a direct comparison against saved histogram predictions before deciding whether to expand the experiment.
+- **Evidence** — reports/exploratory_catboost/metrics.json and validation.csv.
+
+#### 5B.3 — UCI verification and seed stability
+
+- **Asked** — Verify leakage prevention, three seeds, paired confidence intervals and LSTM preservation locally before GitHub or documentation decisions.
+- **AI contribution** — Generated scripts/verify_step5b.py with feature reconstruction, future perturbations, refitting, timestamp alignment, file hashes and 10,000 paired block-bootstrap draws.
+- **Accepted** — The student ran the verifier. All checks passed. The three-seed CatBoost ensemble achieved 0.455904 kW MAE versus 0.483589 for LSTM-B. Twenty LSTM files remained unchanged during verification.
+- **Changed** — Expanded CatBoost to seeds 17, 29 and 43 and distinguished the seed mean from the error of averaged predictions. The run saved predictions and metrics. Freezing UCI CatBoost weights remained pending.
+- **Evidence** — reports/verification_5b/20261223_182050_941454/verification.json and validation.csv.
+
+#### 5C.1a — External dataset choice
+
+- **Asked** — Check whether the advantage persisted on an independent dataset and identify which archive to download.
+- **AI contribution** — Consulted the London Datastore and proposed Low Carbon London, ten standard-tariff households, fixed seed 17 and chronological evaluation.
+- **Accepted** — The student downloaded Partitioned LCL Data.zip into data/external/london/raw/ and supplied a screenshot.
+- **Changed** — Added a separate London experiment with household-specific retraining. The UCI dataset remained the primary assignment dataset.
+- **Source** — https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d
+
+#### 5C.1b — Initial audit and corrective run
+
+- **Asked** — Diagnose the audit stopping after all 168 CSV members were scanned.
+- **AI contribution** — Wrote scripts/audit_london.py and then scripts/audit_london_v2.py. The revision separated off-grid times and blank identifiers, recorded rejected rows and checked the prior checksum, counts and eligible IDs.
+- **Accepted** — The student ran both versions and supplied the audit output. The second scan identified 5,560 off-grid rows across 5,560 IDs and zero blank IDs. It reproduced 3,289 eligible households and selected ten.
+- **Changed** — Excluded off-grid observations without rounding, retained zeros and kept the raw ZIP unchanged. Selection required at least 98% complete hours over the study window.
+- **Evidence** — reports/london_audit/20261223_185625_674254/ and reports/london_audit/20261223_190425_268087/. Archive SHA-256 was 149a6a9c43c622fd0a14b7d11be055665317d3018d9fb7e1043bd51420bfaea5.
+
+#### 5C.2 — Hourly preparation
+
+- **Asked** — Review the successful audit and prepare the London series for comparison.
+- **AI contribution** — Created scripts/prepare_london.py and synthetic checks for missing values and legitimate zeros.
+- **Accepted** — The supplied summary.csv confirmed 3,603 eligible midnight training windows, 778 validation windows and 797 reserved test windows across all ten homes.
+- **Changed** — Paired half-hour kWh measurements at :00 and :30 and required both to compute hourly average kW. Retained the recorded timestamps, allowed two hours of causal input filling and never filled missing targets. Interval start/end labeling remains unresolved.
+- **Evidence** — reports/london_preparation/ run outputs including summary.csv, issues.csv and hand_check.csv.
+
+#### 5C.3 — Model training in London
+
+- **Asked** — Reuse the existing project implementations and settings for independent household training.
+- **AI contribution** — Reviewed model.py, dataset.py, baselines.py, train_lstm.py, lstm.json and baselines.json. Generated scripts/train_london.py and ran shortened synthetic CPU checks. The assistant used a placeholder for the unused metrics import in the isolated smoke test.
+- **Accepted** — The student ran the full local training workflow and supplied the terminal output and prediction archive. The run completed 80 fits and 18,672 validation targets per model.
+- **Changed** — Preserved hourly training windows for LSTM-B and Ridge and midnight training for both tree pipelines. Fixed Ridge at the UCI-selected alpha of 1,000. Saved three-seed CatBoost and LSTM-B checkpoints for each home. Evaluated all pipelines at the same midnight origins.
+- **Evidence** — reports/london_training/b3960addb1158da7/protocol.json, household_metrics.csv, validation_summary.csv and household subfolders.
+
+#### 5C.4 — Independent statistical checks
+
+- **Asked** — Verify errors, household winners, seed stability and uncertainty using the supplied London predictions.
+- **AI contribution** — Wrote and executed verify_london.py on london_verification.zip. Recalculated 110 household-model rows, checked ensemble arithmetic and obtained paired percentile intervals with 10,000 draws, resampling households and shared calendar blocks of 7 days, with 3- and 14-day sensitivity checks.
+- **Accepted** — The student provided the archive for analysis. Independent checks reproduced the saved metrics. Final model approval remains open.
+- **Changed** — Qualified the earlier superiority claim. Histogram boosting ranked first on average London MAE. CatBoost and histogram boosting split their direct comparisons five each. The interval for their difference included zero. Ridge produced 67 negative predictions and CatBoost seed 43 produced 14. Both ensembles produced none.
+- **Evidence** — London_Step5C4.zip, including verify_london.py and london_checks/. The input archive SHA-256 was 04cfe53021527093efd7b7f96ba8ae91c9142e4faa261c442a391b4c326fa710.
+
+#### Documentation and decision review
+
+- **Asked** — Produce a Word record from the first new model experiments through the conclusion, plus a separate AI use log.
+- **AI contribution** — Drafted the experimental record and this supplement using the supplied outputs, code and verification tables. Distinguished validation evidence from future test evaluation.
+- **Accepted** — Pending student review of both documents and the proposed model-selection amendment.
+- **Changed** — Recorded CatBoost as a candidate. The original LSTM selection remains in the historical record. No GitHub upload, model freeze or held-out scoring was performed as part of this documentation task.
+- **Evidence** — Load_Forecasting_Experimental_Record.docx and AI_USE_LOG_Steps_5B_5C.md.
