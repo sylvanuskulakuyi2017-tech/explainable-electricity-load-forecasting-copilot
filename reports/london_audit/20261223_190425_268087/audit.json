@@ -1,0 +1,53 @@
+{
+  "sha256": "149a6a9c43c622fd0a14b7d11be055665317d3018d9fb7e1043bd51420bfaea5",
+  "csv_files": 168,
+  "counts": {
+    "rows": 167932474,
+    "unparsed_dates": 0,
+    "off_grid_or_blank_id": 5560,
+    "window_rows": 138040269,
+    "invalid_energy": 0,
+    "negative": 0,
+    "zeros": 1655298
+  },
+  "tariff_rows": {
+    "std": 110068492,
+    "tou": 27971777
+  },
+  "start": "2012-07-01 00:00:00",
+  "end_exclusive": "2014-01-01 00:00:00",
+  "eligible": 3289,
+  "seed": 17,
+  "rule": "Std throughout observed window, at least 98% complete hours. Retain zero, exclude negative, duplicate or missing slots.",
+  "timestamp_policy": "As recorded, timezone naive. No interval start/end shift applied.",
+  "exclusions": {
+    "off_grid_only": 5560,
+    "blank_id_only": 0,
+    "both": 0,
+    "excluded_total": 5560,
+    "most_common_excluded_timestamps": {
+      "2012-12-18 15:13:41.0000000": 10,
+      "2012-12-18 15:13:43.0000000": 10,
+      "2012-12-18 15:15:12.0000000": 10,
+      "2012-12-18 15:15:22.0000000": 10,
+      "2012-12-18 15:15:29.0000000": 10
+    },
+    "affected_known_ids": 5560
+  },
+  "eligible_list_matches": true,
+  "original_counts_match": true,
+  "treatment": "Exclude off-grid or unidentified records before aggregation. Never round or shift. Preserve raw ZIP.",
+  "selected": [
+    "MAC001035",
+    "MAC001695",
+    "MAC001775",
+    "MAC002129",
+    "MAC002406",
+    "MAC003053",
+    "MAC003948",
+    "MAC004983",
+    "MAC004987",
+    "MAC005348"
+  ],
+  "selected_rows_per_household": 26352
+}
