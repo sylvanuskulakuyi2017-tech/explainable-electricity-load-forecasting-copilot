@@ -1,0 +1,223 @@
+{
+  "data_sha256": "5d5e4cd9a8aa324c8b4dd702cd8009db55dbe6665877a02c2450577323daa470",
+  "device": "cuda",
+  "versions": [
+    "3.14.4",
+    "2.14.0+cu126",
+    "1.2.10",
+    "1.10.0",
+    "2.5.5",
+    "3.1.2"
+  ],
+  "code": {
+    "train_london.py": "3e53f27244cf583425e7d7a33ab508f69f252adecbb1ce21ac335d290058189b",
+    "dataset.py": "6f7d04032c0b5564e7441292e174cf0979935a2687479356a0bc42b10af86e81",
+    "model.py": "b98bef704234cdbe112b7a66ac794305f734e1016aada4693b2f241ac1c9eccb",
+    "baselines.py": "0baa7d29b123dcf43d3bf180969cc5eb267323dcc042425ef97574d55d94ad4f",
+    "train_lstm.py": "93b18dd93efeed43899759519ecdacec660daff59df767ac93d131ed50cc5682",
+    "try_catboost.py": "68e52bbc86c5dd42c1955eaedada36aabb0a1292971d08633efc94767195c94a",
+    "try_boosting.py": "cc51bd344f50ad5248fb94035c0aa859676ea47d309862f9bfe171652d9c2045"
+  },
+  "lstm": {
+    "version": "1.0.0",
+    "decided": "2026-12-23, before any LSTM training",
+    "expected": {
+      "train_samples": 22927,
+      "val_samples": 4693,
+      "primary_val_issues": 197,
+      "input_hours": 168,
+      "horizon_hours": 24,
+      "scaler_mean": 1.086295,
+      "scaler_std": 0.928461,
+      "primary_predictions_per_model": 4728,
+      "secondary_predictions_per_model": 112632
+    },
+    "configs": {
+      "A": {
+        "size": "small",
+        "lstm_layers": 1,
+        "hidden": 32,
+        "dense": 32,
+        "lstm_dropout": 0.0,
+        "head_dropout": 0.1
+      },
+      "B": {
+        "size": "medium",
+        "lstm_layers": 2,
+        "hidden": 64,
+        "dense": 64,
+        "lstm_dropout": 0.1,
+        "head_dropout": 0.2
+      },
+      "C": {
+        "size": "large",
+        "lstm_layers": 2,
+        "hidden": 128,
+        "dense": 128,
+        "lstm_dropout": 0.2,
+        "head_dropout": 0.3
+      }
+    },
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "training": {
+      "framework": "PyTorch",
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "loss": "L1 (MAE) on z-scaled targets",
+      "batch_size": 64,
+      "shuffle_training_batches": true,
+      "max_epochs": 50,
+      "gradient_clip_norm": 1.0,
+      "scheduler": {
+        "name": "ReduceLROnPlateau",
+        "patience": 3,
+        "factor": 0.5
+      },
+      "early_stopping": {
+        "monitor": "MAE (kW) on the training-tail hold-out (the same block Ridge used in Step 4)",
+        "holdout_fraction": 0.1,
+        "patience": 7,
+        "min_delta_kw": 0.0001,
+        "restore_best_weights": true
+      },
+      "precision": "fp32",
+      "device": "cuda",
+      "cudnn_deterministic": true
+    },
+    "selection": {
+      "rule": "Select the configuration with the lowest mean MAE (kW) over seeds 17, 29 and 43 on the primary validation set (00:00 issues). Validation data are not used for training, early stopping or learning-rate scheduling.",
+      "final_model": "Equal-weight mean of the forecasts of the selected configuration's three seed models (3-seed ensemble). The ensemble and each seed are reported separately. All three checkpoints are frozen before Step 6."
+    },
+    "evaluation": {
+      "near_zero_kw": 0.05,
+      "reference_model": "seasonal_naive_168h",
+      "bootstrap": {
+        "resamples": 10000,
+        "compare_with": [
+          "ridge",
+          "sarima",
+          "seasonal_naive_168h"
+        ],
+        "seed": 20261223
+      }
+    },
+    "reload_tolerance_kw": 1e-05
+  },
+  "baseline_config": {
+    "version": "1.0.0",
+    "evaluation": {
+      "split": "val",
+      "primary": "validation forecasts issued at 00:00 (daily_issue = 1)",
+      "secondary": "all hourly validation forecasts",
+      "test_split_used": false
+    },
+    "near_zero_kw": 0.05,
+    "reference_model": "seasonal_naive_168h",
+    "models": [
+      "persistence",
+      "seasonal_naive_24h",
+      "seasonal_naive_168h",
+      "same_hour_mean_7d",
+      "hour_of_week_profile",
+      "ridge",
+      "sarima"
+    ],
+    "same_hour_mean_days": 7,
+    "ridge": {
+      "alphas": [
+        1,
+        10,
+        100,
+        1000,
+        10000,
+        100000
+      ],
+      "holdout_fraction": 0.1
+    },
+    "sarima": {
+      "fit_on": "last fit_window_days of the training split; parameters then fixed",
+      "fit_window_days": 84,
+      "p": [
+        1,
+        2
+      ],
+      "d": 0,
+      "q": [
+        0,
+        1
+      ],
+      "P": [
+        0,
+        1
+      ],
+      "D": 1,
+      "Q": [
+        0,
+        1
+      ],
+      "s": 24,
+      "weekly_fourier_k": 2,
+      "maxiter": 200
+    },
+    "checks": {
+      "perturbation_origins_per_model": 8,
+      "sarima_crosscheck_origins": 4,
+      "hand_check_origins": 20
+    },
+    "selection_rule": "Step 5 selects the LSTM configuration with the lowest mean MAE (kW) over 3 seeds on the primary validation set (00:00 issues). The LSTM is reported as better than a baseline only if its mean validation MAE is lower on exactly the same forecasts. Baselines are reference points and are never selected as the project model. The test split is used only in Step 6, after the model and evaluation settings are frozen.",
+    "random_seed": 20261222
+  },
+  "cat": {
+    "loss_function": "MAE",
+    "iterations": 600,
+    "learning_rate": 0.05,
+    "depth": 6,
+    "l2_leaf_reg": 4,
+    "random_seed": 17,
+    "task_type": "CPU",
+    "thread_count": 4,
+    "allow_writing_files": false,
+    "verbose": 100
+  },
+  "hist": {
+    "loss": "absolute_error",
+    "max_iter": 180,
+    "learning_rate": 0.055,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 40,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 17
+  },
+  "ridge_alpha": 1000,
+  "window": {
+    "target": "load_kw",
+    "missing": {
+      "max_input_fill_hours": 2
+    },
+    "window": {
+      "input_hours": 168,
+      "horizon_hours": 24,
+      "issue_stride_hours": 1,
+      "daily_issue_hour": 0
+    }
+  },
+  "evaluation": "London validation only. No test scoring.",
+  "households": [
+    "MAC001035",
+    "MAC001695",
+    "MAC001775",
+    "MAC002129",
+    "MAC002406",
+    "MAC003053",
+    "MAC003948",
+    "MAC004983",
+    "MAC004987",
+    "MAC005348"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "scaler": {
+    "method": "zscore",
+    "variable": "load_kw",
+    "unit": "kW",
+    "mean": 0.5836040268126307,
+    "std": 0.3837243761742308,
+    "n_hours": 9089,
+    "fit_start": "2012-07-05 11:00",
+    "fit_end": "2013-07-19 23:00",
+    "fit_rows": "train split, observed hours only (filled and missing hours excluded)"
+  },
+  "train_hourly": 8362,
+  "train_midnight": 349,
+  "validation_midnight": 79,
+  "holdout_start": "2013-06-11T04:00:00.000000",
+  "fit": 7502,
+  "holdout": 837,
+  "lstm": {
+    "lstm_B_17": {
+      "best_epoch": 3,
+      "epochs_run": 10,
+      "holdout_MAE_kW": 0.1871623120811934,
+      "train_seconds": 15.9,
+      "n_params": 68568
+    },
+    "lstm_B_29": {
+      "best_epoch": 3,
+      "epochs_run": 10,
+      "holdout_MAE_kW": 0.18694344448372896,
+      "train_seconds": 15.7,
+      "n_params": 68568
+    },
+    "lstm_B_43": {
+      "best_epoch": 1,
+      "epochs_run": 8,
+      "holdout_MAE_kW": 0.18766484502107864,
+      "train_seconds": 12.6,
+      "n_params": 68568
+    }
+  }
+}
