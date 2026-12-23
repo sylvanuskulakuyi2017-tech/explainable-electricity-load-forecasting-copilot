@@ -7,10 +7,10 @@ was asked, what was accepted and what was changed.
 
 ## Tools used so far
 
-| Provider | Product | Exact model | Period | Use |
-|---|---|---|---|---|
-| OpenAI | chatGPT (chatgpt.com web app) | `GPT-6.3 Astra Medium` | from 2026-12-19 | planning, workflow design, |
-| Anthropic | Claude (claude.ai web app) | `claude-opus-5-5` | from 2026-12-19 | re-planning, re-workflow design, code generation for setup files |
+| Provider | Product | Exact model |
+|---|---|---|
+| OpenAI | chatGPT (chatgpt.com web app) | `GPT-6.3 Astra Medium` |
+| Anthropic | Claude (claude.ai web app) | `claude-opus-5-5` |
 
 ---
 
