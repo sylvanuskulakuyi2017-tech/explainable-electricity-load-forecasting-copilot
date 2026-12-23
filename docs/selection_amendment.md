@@ -146,6 +146,6 @@ The CatBoost pipeline uses its own 23 midnight features, so it forecasts **from 
 
 ## Approval
 
-Approved by: `__________________` (student)  Date: `__________`
+Approved by: `Kulakunyi Sylvanus` (student)  Date: `23/12/2026`
 
 Commit this file, then freeze (#7), then run Step 6.
