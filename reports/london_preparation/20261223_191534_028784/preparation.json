@@ -1,0 +1,26 @@
+{
+  "source": "reports/london_audit/20261223_190425_268087/selected_half_hourly.csv.gz",
+  "sha256": "055b8672aea0051d1fb3243fd4dbebea458f2e24bdba8d6b1c8c8147a41ac25c",
+  "label_policy": "Pair :00 and :30 as recorded, label by :00. No timezone shift.",
+  "aggregation": "Sum two kWh readings divided by one hour. Both required. Zeros retained.",
+  "history": "168 hours, causal forward fill up to two hours for input eligibility only",
+  "targets": "24 observed hours. No target filling.",
+  "days": {
+    "train": 384,
+    "val": 82,
+    "test": 83
+  },
+  "hours_per_household": 13176,
+  "selected": [
+    "MAC001035",
+    "MAC001695",
+    "MAC001775",
+    "MAC002129",
+    "MAC002406",
+    "MAC003053",
+    "MAC003948",
+    "MAC004983",
+    "MAC004987",
+    "MAC005348"
+  ]
+}
