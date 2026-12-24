@@ -78,6 +78,9 @@ def test_forecast_band_and_residual_windows(built):
     for rec in recs.values():
         hrs = rec["forecast"]["hourly"]
         assert len(hrs) == 24 and all(h["band_p10_kw"] <= h["band_p90_kw"] for h in hrs)
+        assert all(h["band_p10_kw"] >= 0 for h in hrs)                                   # clipped at 0 kW (v1.1)
+        assert bool(rec["forecast"]["band_clipped_hours"]) == ("BAND_CLIPPED_AT_ZERO" in rec["flags"])
+        assert "BAND_BELOW_ZERO" not in rec["flags"]
         assert rec["forecast"]["peak_kw"] == max(h["load_kw"] for h in hrs)
         for w in cfg["residual_windows_days"]:
             blk = rec["historical_residuals"][f"last_{w}_days"]
@@ -114,7 +117,8 @@ def test_error_band_from_validation_only(built):
     band = evm.error_band(val, cfg["error_band"]["quantiles"])
     rec = recs[sorted(recs)[0]]
     h0 = rec["forecast"]["hourly"][0]
-    assert abs((h0["band_p10_kw"] - h0["load_kw"]) - round(band.loc[0, 0.1], 3)) <= 0.0015
+    raw_lo = h0["load_kw"] + round(band.loc[0, 0.1], 3)
+    assert abs(h0["band_p10_kw"] - max(raw_lo, 0.0)) <= 0.0015
 
 
 def test_stops_if_committed_test_forecasts_changed(built, tmp_path):
@@ -130,3 +134,23 @@ def test_stops_if_committed_test_forecasts_changed(built, tmp_path):
     (c / "artifacts/test_lock.json").write_text(json.dumps(lock))
     r = build(c, c / "config/evidence.json")
     assert r.returncode == 1 and not (c / "evidence").exists()
+
+
+def test_band_clipping_is_applied_and_flagged(built):
+    b, cfg, _, recs = built
+    import catboost
+    fz = json.loads((b / "artifacts/trees/frozen.json").read_text())
+    models = []
+    for f in fz["members"]:
+        m = catboost.CatBoostRegressor()
+        m.load_model(str(b / "artifacts/trees" / f))
+        models.append(m)
+    ft, samples, _ = ds.load_built(b / "features")
+    day = tr.issue_days(samples, "test")[0]
+    band = pd.DataFrame({0.1: [-50.0] * 24, 0.9: [0.5] * 24}, index=range(24))   # forces a negative lower edge
+    past = pd.DataFrame(columns=["issue_time", "target_time", "y_true", "y_pred"])
+    meta = {"model": {}, "caveats": [], "sources": {}}
+    rec, _, _ = evm.build_record(day, ft["load_input_kw"], ft["input_filled"], models, past, band, cfg, meta)
+    assert all(h["band_p10_kw"] == 0.0 for h in rec["forecast"]["hourly"])
+    assert len(rec["forecast"]["band_clipped_hours"]) == 24 and "BAND_CLIPPED_AT_ZERO" in rec["flags"]
+    assert rec["forecast"]["hours_outside_own_band"] == []        # judged on the unclipped band

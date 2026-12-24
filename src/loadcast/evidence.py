@@ -65,9 +65,13 @@ def build_record(day: pd.Timestamp, x_input: pd.Series, filled: pd.Series, model
     neg = [ts(hours[i]) for i in np.where(f < 0)[0]]
     if neg:
         flags.append("NEGATIVE_FORECAST")
-    if (lo < 0).any():
-        flags.append("BAND_BELOW_ZERO")
-    outside = [ts(hours[i]) for i in np.where((f < lo) | (f > hi))[0]]
+    outside = [ts(hours[i]) for i in np.where((f < lo) | (f > hi))[0]]   # judged on the unclipped band
+    floor = cfg["error_band"].get("clip_lower_at_kw")
+    clipped = []
+    if floor is not None and (lo < floor).any():
+        clipped = [ts(hours[i]) for i in np.where(lo < floor)[0]]
+        lo = np.maximum(lo, floor)
+        flags.append("BAND_CLIPPED_AT_ZERO")
     if outside:  # validation errors at that hour were mostly one-sided (systematic bias)
         flags.append("FORECAST_OUTSIDE_OWN_BAND")
     forecast = {
@@ -77,8 +81,10 @@ def build_record(day: pd.Timestamp, x_input: pd.Series, filled: pd.Series, model
         "peak_kw": kw(f[pk]), "peak_time": ts(hours[pk]), "sum_of_hourly_forecasts_kwh": r(f.sum(), rd["kwh"]),
         "negative_hours": neg, "member_spread_max_kw": kw(np.max(members.max(0) - members.min(0))),
         "hours_outside_own_band": outside,
+        "band_clipped_hours": clipped,
         "band_note": "the band is forecast + validation error percentiles; if the model was biased at an hour, "
-                     "the forecast can lie outside its own band (listed in hours_outside_own_band)",
+                     "the forecast can lie outside its own band (listed in hours_outside_own_band); "
+                     "the lower edge is clipped at 0 kW, the physical minimum (hours listed in band_clipped_hours)",
     }
 
     # recent load (input window, causal values; filled hours flagged)

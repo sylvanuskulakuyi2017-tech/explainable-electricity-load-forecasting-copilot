@@ -1,14 +1,16 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "decided": "2026-12-24 by the student",
-  "record_version": "1.0",
+  "record_version": "1.1",
+  "changes": {"1.1": "2026-12-24, decided by the student after the v1.0 run: lower band edge clipped at 0 kW (physical minimum), flag BAND_CLIPPED_AT_ZERO replaces BAND_BELOW_ZERO; the model and all forecasts are unchanged"},
   "days": "the 192 test-split forecasts issued at 00:00",
   "expected_days": 192,
   "include_actual_outcomes": false,
   "actuals_file": "evidence/actuals_test.csv (separate; for evaluation only, never part of a record)",
   "residual_windows_days": [7, 28],
   "error_band": {"source": "validation residuals of the frozen catboost_ensemble (00:00 issues), per target hour",
-                 "quantiles": [0.10, 0.90], "nominal_coverage_pct": 80},
+                 "quantiles": [0.10, 0.90], "nominal_coverage_pct": 80,
+                 "clip_lower_at_kw": 0.0},
   "shap": {"method": "CatBoost TreeSHAP (ShapValues), mean over the three ensemble members; base value + contributions = forecast",
            "top_k": 5, "peak_hour_top_k": 3},
   "feature_groups": {
@@ -24,7 +26,7 @@
   "rounding": {"kw": 3, "kwh": 3, "pct": 1, "shap_detail_kw": 6},
   "caveats": [
     "SHAP values describe how the model used its inputs (model sensitivity); they are not real-world causes.",
-    "The error band is an empirical 10-90% range of validation errors per hour; it is not a guarantee.",
+    "The error band is an empirical 10-90% range of validation errors per hour, with its lower edge clipped at 0 kW (the physical minimum); it is not a guarantee.",
     "The model was trained to minimise absolute error, so it forecasts typical (median-like) hours; the sum of hourly forecasts tends to underestimate daily energy.",
     "The forecast uses only measurements up to the information cutoff; no information about the forecast day itself.",
     "Historical simulation on 2010 data from one household."

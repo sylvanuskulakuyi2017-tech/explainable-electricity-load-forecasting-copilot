@@ -1,16 +1,19 @@
 {
   "meta": {
     "script_version": "1.0.0",
-    "run_utc": "2026-12-24T19:13:47+00:00",
+    "run_utc": "2026-12-24T19:54:20+00:00",
     "python": "3.14.4",
     "catboost": "1.2.10",
-    "config_sha256": "e253a63e2f25461d20dbe1e813d1620fb9cdfd71ee4fe14d0d425af924fad458",
-    "runtime_s": 71.2
+    "config_sha256": "a244c33f518bc136b2703b04f3e5a4cb9ec11b87814c99640293b70db397095a",
+    "runtime_s": 70.9
   },
   "config": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "decided": "2026-12-24 by the student",
-    "record_version": "1.0",
+    "record_version": "1.1",
+    "changes": {
+      "1.1": "2026-12-24, decided by the student after the v1.0 run: lower band edge clipped at 0 kW (physical minimum), flag BAND_CLIPPED_AT_ZERO replaces BAND_BELOW_ZERO; the model and all forecasts are unchanged"
+    },
     "days": "the 192 test-split forecasts issued at 00:00",
     "expected_days": 192,
     "include_actual_outcomes": false,
@@ -25,7 +28,8 @@
         0.1,
         0.9
       ],
-      "nominal_coverage_pct": 80
+      "nominal_coverage_pct": 80,
+      "clip_lower_at_kw": 0.0
     },
     "shap": {
       "method": "CatBoost TreeSHAP (ShapValues), mean over the three ensemble members; base value + contributions = forecast",
@@ -79,7 +83,7 @@
     },
     "caveats": [
       "SHAP values describe how the model used its inputs (model sensitivity); they are not real-world causes.",
-      "The error band is an empirical 10-90% range of validation errors per hour; it is not a guarantee.",
+      "The error band is an empirical 10-90% range of validation errors per hour, with its lower edge clipped at 0 kW (the physical minimum); it is not a guarantee.",
       "The model was trained to minimise absolute error, so it forecasts typical (median-like) hours; the sum of hourly forecasts tends to underestimate daily energy.",
       "The forecast uses only measurements up to the information cutoff; no information about the forecast day itself.",
       "Historical simulation on 2010 data from one household."
@@ -180,7 +184,7 @@
   ],
   "records": 192,
   "flags": {
-    "BAND_BELOW_ZERO": 141,
+    "BAND_CLIPPED_AT_ZERO": 141,
     "RESIDUAL_WINDOW_28D_INCOMPLETE": 56,
     "RESIDUAL_WINDOW_7D_INCOMPLETE": 14,
     "MISSING_FIELD": 2,
@@ -435,5 +439,5 @@
   "figures": [
     "shap_global.png"
   ],
-  "manifest_sha256": "cc7dd7df51cbead22a6524fd6d0243a19ccec175cf810641ed238f308b78889a"
+  "manifest_sha256": "8f1bd6e4ef308e6120f0640ade44b77669ba336d0e3d8b48d1600f188ed24d05"
 }

@@ -1,5 +1,5 @@
 {
- "record_version": "1.0",
+ "record_version": "1.1",
  "forecast_id": "catboost_ensemble_2010-07-26",
  "forecast_day": "2010-07-26",
  "issue_time": "2010-07-26 00:00",
@@ -69,13 +69,13 @@
    {
     "time": "2010-07-26 07:00",
     "load_kw": 0.772,
-    "band_p10_kw": -0.066,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.605
    },
    {
     "time": "2010-07-26 08:00",
     "load_kw": 0.735,
-    "band_p10_kw": -0.008,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.438
    },
    {
@@ -93,73 +93,73 @@
    {
     "time": "2010-07-26 11:00",
     "load_kw": 0.512,
-    "band_p10_kw": -0.271,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.348
    },
    {
     "time": "2010-07-26 12:00",
     "load_kw": 0.329,
-    "band_p10_kw": -0.359,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.418
    },
    {
     "time": "2010-07-26 13:00",
     "load_kw": 0.443,
-    "band_p10_kw": -0.332,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.525
    },
    {
     "time": "2010-07-26 14:00",
     "load_kw": 0.295,
-    "band_p10_kw": -0.276,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.441
    },
    {
     "time": "2010-07-26 15:00",
     "load_kw": 0.315,
-    "band_p10_kw": -0.289,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.446
    },
    {
     "time": "2010-07-26 16:00",
     "load_kw": 0.293,
-    "band_p10_kw": -0.226,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.476
    },
    {
     "time": "2010-07-26 17:00",
     "load_kw": 0.368,
-    "band_p10_kw": -0.128,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.917
    },
    {
     "time": "2010-07-26 18:00",
     "load_kw": 0.487,
-    "band_p10_kw": -0.212,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 2.056
    },
    {
     "time": "2010-07-26 19:00",
     "load_kw": 0.92,
-    "band_p10_kw": -0.047,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 2.071
    },
    {
     "time": "2010-07-26 20:00",
     "load_kw": 0.8,
-    "band_p10_kw": -0.247,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.883
    },
    {
     "time": "2010-07-26 21:00",
     "load_kw": 0.87,
-    "band_p10_kw": -0.238,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.893
    },
    {
     "time": "2010-07-26 22:00",
     "load_kw": 0.931,
-    "band_p10_kw": -0.108,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.831
    },
    {
@@ -178,7 +178,23 @@
   "negative_hours": [],
   "member_spread_max_kw": 0.171,
   "hours_outside_own_band": [],
-  "band_note": "the band is forecast + validation error percentiles; if the model was biased at an hour, the forecast can lie outside its own band (listed in hours_outside_own_band)"
+  "band_clipped_hours": [
+   "2010-07-26 07:00",
+   "2010-07-26 08:00",
+   "2010-07-26 11:00",
+   "2010-07-26 12:00",
+   "2010-07-26 13:00",
+   "2010-07-26 14:00",
+   "2010-07-26 15:00",
+   "2010-07-26 16:00",
+   "2010-07-26 17:00",
+   "2010-07-26 18:00",
+   "2010-07-26 19:00",
+   "2010-07-26 20:00",
+   "2010-07-26 21:00",
+   "2010-07-26 22:00"
+  ],
+  "band_note": "the band is forecast + validation error percentiles; if the model was biased at an hour, the forecast can lie outside its own band (listed in hours_outside_own_band); the lower edge is clipped at 0 kW, the physical minimum (hours listed in band_clipped_hours)"
  },
  "recent_load": {
   "window_start": "2010-07-19 00:00",
@@ -1056,11 +1072,11 @@
   "limits": "Shows how the frozen model responds to its own inputs. It is not evidence of a real-world cause, and the substituted day is itself a real but different observation."
  },
  "flags": [
-  "BAND_BELOW_ZERO"
+  "BAND_CLIPPED_AT_ZERO"
  ],
  "caveats": [
   "SHAP values describe how the model used its inputs (model sensitivity); they are not real-world causes.",
-  "The error band is an empirical 10-90% range of validation errors per hour; it is not a guarantee.",
+  "The error band is an empirical 10-90% range of validation errors per hour, with its lower edge clipped at 0 kW (the physical minimum); it is not a guarantee.",
   "The model was trained to minimise absolute error, so it forecasts typical (median-like) hours; the sum of hourly forecasts tends to underestimate daily energy.",
   "The forecast uses only measurements up to the information cutoff; no information about the forecast day itself.",
   "Historical simulation on 2010 data from one household.",
@@ -1071,6 +1087,6 @@
   "data/features/hourly_features.csv": "d76df114b0cac05d683554d6cc3d573a9a61b1816011833cd5544c55cf9b3943",
   "predictions/trees_val_daily.csv": "f797a75f36d10be2c2721518977814b6a3c2d4732651412c4142ddad09601cd5",
   "predictions/test_daily.csv": "535897cb05d62decd4421a557060b42b24b451288e5af912942b81198016042a",
-  "config/evidence.json": "e253a63e2f25461d20dbe1e813d1620fb9cdfd71ee4fe14d0d425af924fad458"
+  "config/evidence.json": "a244c33f518bc136b2703b04f3e5a4cb9ec11b87814c99640293b70db397095a"
  }
 }

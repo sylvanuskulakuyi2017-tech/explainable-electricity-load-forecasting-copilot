@@ -1,5 +1,5 @@
 {
- "record_version": "1.0",
+ "record_version": "1.1",
  "forecast_id": "catboost_ensemble_2010-07-22",
  "forecast_day": "2010-07-22",
  "issue_time": "2010-07-22 00:00",
@@ -93,73 +93,73 @@
    {
     "time": "2010-07-22 11:00",
     "load_kw": 0.449,
-    "band_p10_kw": -0.333,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.286
    },
    {
     "time": "2010-07-22 12:00",
     "load_kw": 0.307,
-    "band_p10_kw": -0.381,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.396
    },
    {
     "time": "2010-07-22 13:00",
     "load_kw": 0.365,
-    "band_p10_kw": -0.41,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.447
    },
    {
     "time": "2010-07-22 14:00",
     "load_kw": 0.405,
-    "band_p10_kw": -0.166,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.551
    },
    {
     "time": "2010-07-22 15:00",
     "load_kw": 0.584,
-    "band_p10_kw": -0.019,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.716
    },
    {
     "time": "2010-07-22 16:00",
     "load_kw": 0.498,
-    "band_p10_kw": -0.021,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.68
    },
    {
     "time": "2010-07-22 17:00",
     "load_kw": 0.401,
-    "band_p10_kw": -0.096,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.949
    },
    {
     "time": "2010-07-22 18:00",
     "load_kw": 0.49,
-    "band_p10_kw": -0.209,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 2.059
    },
    {
     "time": "2010-07-22 19:00",
     "load_kw": 0.818,
-    "band_p10_kw": -0.15,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.969
    },
    {
     "time": "2010-07-22 20:00",
     "load_kw": 0.889,
-    "band_p10_kw": -0.157,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.973
    },
    {
     "time": "2010-07-22 21:00",
     "load_kw": 0.884,
-    "band_p10_kw": -0.224,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.907
    },
    {
     "time": "2010-07-22 22:00",
     "load_kw": 1.021,
-    "band_p10_kw": -0.017,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.921
    },
    {
@@ -178,7 +178,21 @@
   "negative_hours": [],
   "member_spread_max_kw": 0.185,
   "hours_outside_own_band": [],
-  "band_note": "the band is forecast + validation error percentiles; if the model was biased at an hour, the forecast can lie outside its own band (listed in hours_outside_own_band)"
+  "band_clipped_hours": [
+   "2010-07-22 11:00",
+   "2010-07-22 12:00",
+   "2010-07-22 13:00",
+   "2010-07-22 14:00",
+   "2010-07-22 15:00",
+   "2010-07-22 16:00",
+   "2010-07-22 17:00",
+   "2010-07-22 18:00",
+   "2010-07-22 19:00",
+   "2010-07-22 20:00",
+   "2010-07-22 21:00",
+   "2010-07-22 22:00"
+  ],
+  "band_note": "the band is forecast + validation error percentiles; if the model was biased at an hour, the forecast can lie outside its own band (listed in hours_outside_own_band); the lower edge is clipped at 0 kW, the physical minimum (hours listed in band_clipped_hours)"
  },
  "recent_load": {
   "window_start": "2010-07-15 00:00",
@@ -1056,11 +1070,11 @@
   "limits": "Shows how the frozen model responds to its own inputs. It is not evidence of a real-world cause, and the substituted day is itself a real but different observation."
  },
  "flags": [
-  "BAND_BELOW_ZERO"
+  "BAND_CLIPPED_AT_ZERO"
  ],
  "caveats": [
   "SHAP values describe how the model used its inputs (model sensitivity); they are not real-world causes.",
-  "The error band is an empirical 10-90% range of validation errors per hour; it is not a guarantee.",
+  "The error band is an empirical 10-90% range of validation errors per hour, with its lower edge clipped at 0 kW (the physical minimum); it is not a guarantee.",
   "The model was trained to minimise absolute error, so it forecasts typical (median-like) hours; the sum of hourly forecasts tends to underestimate daily energy.",
   "The forecast uses only measurements up to the information cutoff; no information about the forecast day itself.",
   "Historical simulation on 2010 data from one household.",
@@ -1071,6 +1085,6 @@
   "data/features/hourly_features.csv": "d76df114b0cac05d683554d6cc3d573a9a61b1816011833cd5544c55cf9b3943",
   "predictions/trees_val_daily.csv": "f797a75f36d10be2c2721518977814b6a3c2d4732651412c4142ddad09601cd5",
   "predictions/test_daily.csv": "535897cb05d62decd4421a557060b42b24b451288e5af912942b81198016042a",
-  "config/evidence.json": "e253a63e2f25461d20dbe1e813d1620fb9cdfd71ee4fe14d0d425af924fad458"
+  "config/evidence.json": "a244c33f518bc136b2703b04f3e5a4cb9ec11b87814c99640293b70db397095a"
  }
 }

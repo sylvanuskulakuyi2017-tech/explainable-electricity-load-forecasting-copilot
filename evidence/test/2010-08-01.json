@@ -1,5 +1,5 @@
 {
- "record_version": "1.0",
+ "record_version": "1.1",
  "forecast_id": "catboost_ensemble_2010-08-01",
  "forecast_day": "2010-08-01",
  "issue_time": "2010-08-01 00:00",
@@ -63,109 +63,109 @@
    {
     "time": "2010-08-01 06:00",
     "load_kw": 0.287,
-    "band_p10_kw": -0.071,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 0.832
    },
    {
     "time": "2010-08-01 07:00",
     "load_kw": 0.249,
-    "band_p10_kw": -0.589,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.082
    },
    {
     "time": "2010-08-01 08:00",
     "load_kw": 0.32,
-    "band_p10_kw": -0.424,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.023
    },
    {
     "time": "2010-08-01 09:00",
     "load_kw": 0.301,
-    "band_p10_kw": -0.232,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 0.883
    },
    {
     "time": "2010-08-01 10:00",
     "load_kw": 0.28,
-    "band_p10_kw": -0.385,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 0.993
    },
    {
     "time": "2010-08-01 11:00",
     "load_kw": 0.304,
-    "band_p10_kw": -0.479,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.14
    },
    {
     "time": "2010-08-01 12:00",
     "load_kw": 0.323,
-    "band_p10_kw": -0.365,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.412
    },
    {
     "time": "2010-08-01 13:00",
     "load_kw": 0.35,
-    "band_p10_kw": -0.425,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.432
    },
    {
     "time": "2010-08-01 14:00",
     "load_kw": 0.31,
-    "band_p10_kw": -0.261,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.456
    },
    {
     "time": "2010-08-01 15:00",
     "load_kw": 0.328,
-    "band_p10_kw": -0.276,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.459
    },
    {
     "time": "2010-08-01 16:00",
     "load_kw": 0.414,
-    "band_p10_kw": -0.105,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.597
    },
    {
     "time": "2010-08-01 17:00",
     "load_kw": 0.441,
-    "band_p10_kw": -0.055,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.99
    },
    {
     "time": "2010-08-01 18:00",
     "load_kw": 0.319,
-    "band_p10_kw": -0.38,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.888
    },
    {
     "time": "2010-08-01 19:00",
     "load_kw": 0.339,
-    "band_p10_kw": -0.629,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.49
    },
    {
     "time": "2010-08-01 20:00",
     "load_kw": 0.323,
-    "band_p10_kw": -0.723,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.407
    },
    {
     "time": "2010-08-01 21:00",
     "load_kw": 0.287,
-    "band_p10_kw": -0.822,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.31
    },
    {
     "time": "2010-08-01 22:00",
     "load_kw": 0.358,
-    "band_p10_kw": -0.681,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.258
    },
    {
     "time": "2010-08-01 23:00",
     "load_kw": 0.388,
-    "band_p10_kw": -0.107,
+    "band_p10_kw": 0.0,
     "band_p90_kw": 1.215
    }
   ],
@@ -178,7 +178,27 @@
   "negative_hours": [],
   "member_spread_max_kw": 0.1,
   "hours_outside_own_band": [],
-  "band_note": "the band is forecast + validation error percentiles; if the model was biased at an hour, the forecast can lie outside its own band (listed in hours_outside_own_band)"
+  "band_clipped_hours": [
+   "2010-08-01 06:00",
+   "2010-08-01 07:00",
+   "2010-08-01 08:00",
+   "2010-08-01 09:00",
+   "2010-08-01 10:00",
+   "2010-08-01 11:00",
+   "2010-08-01 12:00",
+   "2010-08-01 13:00",
+   "2010-08-01 14:00",
+   "2010-08-01 15:00",
+   "2010-08-01 16:00",
+   "2010-08-01 17:00",
+   "2010-08-01 18:00",
+   "2010-08-01 19:00",
+   "2010-08-01 20:00",
+   "2010-08-01 21:00",
+   "2010-08-01 22:00",
+   "2010-08-01 23:00"
+  ],
+  "band_note": "the band is forecast + validation error percentiles; if the model was biased at an hour, the forecast can lie outside its own band (listed in hours_outside_own_band); the lower edge is clipped at 0 kW, the physical minimum (hours listed in band_clipped_hours)"
  },
  "recent_load": {
   "window_start": "2010-07-25 00:00",
@@ -1056,11 +1076,11 @@
   "limits": "Shows how the frozen model responds to its own inputs. It is not evidence of a real-world cause, and the substituted day is itself a real but different observation."
  },
  "flags": [
-  "BAND_BELOW_ZERO"
+  "BAND_CLIPPED_AT_ZERO"
  ],
  "caveats": [
   "SHAP values describe how the model used its inputs (model sensitivity); they are not real-world causes.",
-  "The error band is an empirical 10-90% range of validation errors per hour; it is not a guarantee.",
+  "The error band is an empirical 10-90% range of validation errors per hour, with its lower edge clipped at 0 kW (the physical minimum); it is not a guarantee.",
   "The model was trained to minimise absolute error, so it forecasts typical (median-like) hours; the sum of hourly forecasts tends to underestimate daily energy.",
   "The forecast uses only measurements up to the information cutoff; no information about the forecast day itself.",
   "Historical simulation on 2010 data from one household.",
@@ -1071,6 +1091,6 @@
   "data/features/hourly_features.csv": "d76df114b0cac05d683554d6cc3d573a9a61b1816011833cd5544c55cf9b3943",
   "predictions/trees_val_daily.csv": "f797a75f36d10be2c2721518977814b6a3c2d4732651412c4142ddad09601cd5",
   "predictions/test_daily.csv": "535897cb05d62decd4421a557060b42b24b451288e5af912942b81198016042a",
-  "config/evidence.json": "e253a63e2f25461d20dbe1e813d1620fb9cdfd71ee4fe14d0d425af924fad458"
+  "config/evidence.json": "a244c33f518bc136b2703b04f3e5a4cb9ec11b87814c99640293b70db397095a"
  }
 }

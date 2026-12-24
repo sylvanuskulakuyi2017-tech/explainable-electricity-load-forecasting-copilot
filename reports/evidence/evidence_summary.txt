@@ -1,12 +1,12 @@
 ==============================================================================
-EVIDENCE  2026-12-24T19:13:47+00:00  (script 1.0.0, record v1.0)
+EVIDENCE  2026-12-24T19:54:20+00:00  (script 1.0.0, record v1.1)
 ==============================================================================
 Checks            integrity 8/8, validity 6/6
 Records           192 (evidence/test/), actuals kept separately (evidence/actuals_test.csv)
 SHAP additivity   max error 2.2e-15 kW;  reproduction of test forecasts 0.0e+00 kW
 Error band        nominal 80%, observed coverage on test 84.2% (evaluation only)
-Flags             {'BAND_BELOW_ZERO': 141, 'RESIDUAL_WINDOW_28D_INCOMPLETE': 56, 'RESIDUAL_WINDOW_7D_INCOMPLETE': 14, 'MISSING_FIELD': 2, 'SENSITIVITY_UNAVAILABLE': 2}
+Flags             {'BAND_CLIPPED_AT_ZERO': 141, 'RESIDUAL_WINDOW_28D_INCOMPLETE': 56, 'RESIDUAL_WINDOW_7D_INCOMPLETE': 14, 'MISSING_FIELD': 2, 'SENSITIVITY_UNAVAILABLE': 2}
 SHAP groups       same hour on earlier days 0.087, recent level 0.081, calendar 0.077, weekly level 0.026, evening pattern 0.005
 Top features      mean_3h 0.052, month 0.050, hour_mean 0.045, weekend 0.036, hour_median 0.027
-Manifest          evidence/manifest.json  sha256 cc7dd7df51cbead2..
+Manifest          evidence/manifest.json  sha256 8f1bd6e4ef308e61..
 ==============================================================================

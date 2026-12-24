@@ -1,9 +1,9 @@
 {
-  "record_version": "1.0",
-  "built_utc": "2026-12-24T19:13:47+00:00",
+  "record_version": "1.1",
+  "built_utc": "2026-12-24T19:54:20+00:00",
   "script": "1.0.0",
   "records": 192,
-  "index_sha256": "39a53d4b2151f4147a0bfe96812ee4128658c26186d8cf5e0de22f24e3319455",
+  "index_sha256": "0c8bcbf3a2705450601dd7bfdacf9388f2bc57356be4a71a8887b83a050e4e37",
   "actuals_file": "actuals_test.csv (evaluation only; not part of any record)",
   "actuals_sha256": "736d34d1ac4dc0652cc8e52abf365d3c45aa1fb3fc5584f9d10b46a44ab881b7",
   "model": {
@@ -23,6 +23,6 @@
     "data/features/hourly_features.csv": "d76df114b0cac05d683554d6cc3d573a9a61b1816011833cd5544c55cf9b3943",
     "predictions/trees_val_daily.csv": "f797a75f36d10be2c2721518977814b6a3c2d4732651412c4142ddad09601cd5",
     "predictions/test_daily.csv": "535897cb05d62decd4421a557060b42b24b451288e5af912942b81198016042a",
-    "config/evidence.json": "e253a63e2f25461d20dbe1e813d1620fb9cdfd71ee4fe14d0d425af924fad458"
+    "config/evidence.json": "a244c33f518bc136b2703b04f3e5a4cb9ec11b87814c99640293b70db397095a"
   }
 }
