@@ -316,3 +316,76 @@ was asked, what was accepted and what was changed.
   - all MAE-trained models under-forecast by about 0.1 kW (median vs. mean of a skewed load)
   - SARIMA ties CatBoost on RMSE
 - **Accepted / changed by me:** _()_
+
+## Step 7 — Evidence records (SHAP, residuals, error band)
+**Date:** 2026-12-23 – 2026-12-24
+**Tool:** Claude (Anthropic), chat
+**Task:** Build one machine-readable evidence record for each test forecast, issued at 00:00,
+for the explainer (Steps 9–11) to use: the forecast, recent load, historical residuals, error band,
+SHAP attribution, sensitivity test, flags, caveats and sources.
+**My decisions:**
+- Use the 192 test days that have a forecast; days with an incomplete input or target window get no record.
+- Keep actual outcomes out of the records (stored separately in evidence/actuals_test.csv, for evaluation only).
+- Residual windows: last 7 days and last 28 days, using only outcomes observed before the forecast's issue time.
+- Include an empirical error band.
+- v1.1 (option A): clip the band's lower edge at 0 kW, because load cannot be negative.
+**AI contribution:**
+- Proposed the record structure, the five SHAP feature groups and the sensitivity test.
+- Proposed the error band: validation residual 10th–90th percentiles per hour.
+- Wrote config/evidence.json, src/loadcast/evidence.py, scripts/build_evidence.py and tests/test_evidence.py (8 tests).
+- Added integrity checks E1–E6 plus a day count, validity checks C1–C6, atomic writes, and a manifest with a SHA-256 checksum.
+- SHAP is CatBoost TreeSHAP averaged over the 3 seed members, so base value + contributions = forecast.
+- The bias caveat in the records quotes the validation bias, not the test bias, so no test information enters a record.
+- Tested on synthetic data only, in Claude's sandbox.
+**AI errors or corrections:**
+- Rewrote check C4 as a structural key check.
+- Claude predicted that the FORECAST_OUTSIDE_OWN_BAND flag would be common; on the real data it occurred 0 times.
+- The v1.0 band could go below 0 kW; corrected in v1.1 by clipping the lower edge at 0 kW.
+**Checks / results (my run, v1.1):**
+- Integrity 8/8, validity 6/6.
+- SHAP additivity error 2.2e-15; test forecast reproduction difference 0.0.
+- Band coverage 84.2%.
+- Flags: BAND_CLIPPED_AT_ZERO 141, RESIDUAL_WINDOW_28D_INCOMPLETE 56,
+  RESIDUAL_WINDOW_7D_INCOMPLETE 14, MISSING_FIELD 2, SENSITIVITY_UNAVAILABLE 2.
+- SHAP groups (mean |contribution|, kW): same hour on earlier days 0.087, recent level 0.081, calendar 0.077,
+  weekly 0.026, evening 0.005.
+- Top features: mean_3h 0.052, month 0.050, hour_mean 0.045, weekend 0.036, hour_median 0.027.
+- Manifest SHA-256 8f1bd6e4…
+**Git note:** The first push was rejected because AI_USE_LOG.md had been edited on GitHub.
+Resolved with fetch, inspect, `git pull --rebase` and push (no force-push).
+**Accepted / changed by me:** *()*
+**Commits:** v1.0 670dfbc *(confirm)*; v1.1 65c751e
+
+## Step 8 — Project MCP server
+**Date:** 2026-12-24
+**Tool:** Claude (Anthropic), chat
+**Task:** Build the project's own MCP server (stdio, MCP Python SDK v1 / FastMCP), read-only,
+to give the copilot access to the forecasts and their evidence.
+**My decisions:**
+- Serve the verified Step 7 evidence records instead of recomputing forecasts (one source of truth).
+- Return the full 24 × 23 SHAP table only on request (include_detail=true).
+**AI contribution:**
+- Proposed the interface:
+  - tools forecast, get_residuals and get_feature_summaries
+  - resources model://card and forecasts://available
+  - prompt forecast_report
+  - no publish, write or retrain tool
+- Made the model card show validation metrics only, because test metrics would be future information.
+- Added start-up integrity checks: manifest against its checksum, index against the manifest,
+  every record against the index, and the frozen-model hash prefix from config/project.json.
+  The server refuses to start if anything changed.
+- Added a traceability field in every result: forecast_id, plus the source file and its SHA-256.
+- Added clear errors for: a value that is not a date, an invalid calendar date, a non-midnight issue time,
+  a date outside the test period, a day without a forecast, and a horizon other than 24 h.
+- Wrote src/loadcast/serving.py, mcp_server/server.py, tests/test_mcp_server.py (14 tests, including a real
+  stdio MCP client) and docs/mcp_server.md.
+- Tested on synthetic evidence only, in Claude's sandbox (full suite there: 109 passed).
+**Checks / results (my run):**
+- 14/14 tests passed.
+- 192 forecast days served (2010-04-24 to 2010-11-25); 24 days without a forecast (192 + 24 = 216 test days).
+- First record: catboost_ensemble_2010-04-24, peak 1.18 kW, flags BAND_CLIPPED_AT_ZERO and
+  RESIDUAL_WINDOW_28D_INCOMPLETE, source SHA-256 61da7b79e070…
+- 86 Pandas4Warning messages (dayofweek deprecated). They do not change results. trees.py is not edited,
+  because it is part of the frozen pipeline; pin pandas<4 at Step 16 and record this as a known limitation.
+**Accepted / changed by me:** *()*
+**Commits:** *(confirm)*
