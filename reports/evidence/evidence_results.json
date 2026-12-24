@@ -1,0 +1,439 @@
+{
+  "meta": {
+    "script_version": "1.0.0",
+    "run_utc": "2026-12-24T19:13:47+00:00",
+    "python": "3.14.4",
+    "catboost": "1.2.10",
+    "config_sha256": "e253a63e2f25461d20dbe1e813d1620fb9cdfd71ee4fe14d0d425af924fad458",
+    "runtime_s": 71.2
+  },
+  "config": {
+    "version": "1.0.0",
+    "decided": "2026-12-24 by the student",
+    "record_version": "1.0",
+    "days": "the 192 test-split forecasts issued at 00:00",
+    "expected_days": 192,
+    "include_actual_outcomes": false,
+    "actuals_file": "evidence/actuals_test.csv (separate; for evaluation only, never part of a record)",
+    "residual_windows_days": [
+      7,
+      28
+    ],
+    "error_band": {
+      "source": "validation residuals of the frozen catboost_ensemble (00:00 issues), per target hour",
+      "quantiles": [
+        0.1,
+        0.9
+      ],
+      "nominal_coverage_pct": 80
+    },
+    "shap": {
+      "method": "CatBoost TreeSHAP (ShapValues), mean over the three ensemble members; base value + contributions = forecast",
+      "top_k": 5,
+      "peak_hour_top_k": 3
+    },
+    "feature_groups": {
+      "same hour on earlier days": [
+        "lag_7d",
+        "lag_6d",
+        "lag_5d",
+        "lag_4d",
+        "lag_3d",
+        "lag_2d",
+        "lag_1d",
+        "hour_mean",
+        "hour_median",
+        "hour_std",
+        "hour_mean_3d"
+      ],
+      "recent level": [
+        "last",
+        "mean_3h",
+        "mean_24h",
+        "max_24h"
+      ],
+      "weekly level": [
+        "mean_week",
+        "std_week",
+        "median_week"
+      ],
+      "evening pattern": [
+        "evening_mean"
+      ],
+      "calendar": [
+        "hour",
+        "weekday",
+        "weekend",
+        "month"
+      ]
+    },
+    "sensitivity_test": {
+      "method": "replace the last 24 input hours (yesterday) with the same clock hours one week earlier (8 days before the forecast day) and forecast again",
+      "limits": "Shows how the frozen model responds to its own inputs. It is not evidence of a real-world cause, and the substituted day is itself a real but different observation."
+    },
+    "rounding": {
+      "kw": 3,
+      "kwh": 3,
+      "pct": 1,
+      "shap_detail_kw": 6
+    },
+    "caveats": [
+      "SHAP values describe how the model used its inputs (model sensitivity); they are not real-world causes.",
+      "The error band is an empirical 10-90% range of validation errors per hour; it is not a guarantee.",
+      "The model was trained to minimise absolute error, so it forecasts typical (median-like) hours; the sum of hourly forecasts tends to underestimate daily energy.",
+      "The forecast uses only measurements up to the information cutoff; no information about the forecast day itself.",
+      "Historical simulation on 2010 data from one household."
+    ],
+    "checks": {
+      "perturbation_days": 6,
+      "hand_check_days": 3,
+      "shap_additivity_tolerance_kw": 1e-05
+    }
+  },
+  "integrity_checks": [
+    {
+      "id": "E1",
+      "check": "hourly_features.csv matches its Step 3 checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E2",
+      "check": "samples.csv matches its Step 3 checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E3",
+      "check": "scaler.json matches its Step 3 checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E4",
+      "check": "tree freeze unchanged",
+      "passed": true,
+      "detail": "004116c63500ddab"
+    },
+    {
+      "id": "E5",
+      "check": "CatBoost member files match frozen hashes",
+      "passed": true,
+      "detail": "catboost_s17.cbm, catboost_s29.cbm, catboost_s43.cbm"
+    },
+    {
+      "id": "E6",
+      "check": "Step 6 completed and test forecasts unchanged (test_lock.json)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E7",
+      "check": "validation forecasts of the trees unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "E8",
+      "check": "number of test forecast days",
+      "passed": true,
+      "detail": 192
+    }
+  ],
+  "validity_checks": [
+    {
+      "id": "C1",
+      "check": "frozen models reproduce the committed test forecasts",
+      "passed": true,
+      "detail": "max diff 0.0e+00 kW"
+    },
+    {
+      "id": "C2",
+      "check": "SHAP additivity: base + contributions = forecast (every hour)",
+      "passed": true,
+      "detail": "max error 2.2e-15 kW"
+    },
+    {
+      "id": "C3",
+      "check": "changing every value from the forecast day on leaves the record unchanged",
+      "passed": true,
+      "detail": "6 days perturbed, 0 records changed"
+    },
+    {
+      "id": "C4",
+      "check": "records contain no actual load of the forecast day (actuals in a separate file)",
+      "passed": true,
+      "detail": "no actual-outcome field in any record"
+    },
+    {
+      "id": "C5",
+      "check": "every missing field is flagged",
+      "passed": true,
+      "detail": "no unflagged gaps"
+    },
+    {
+      "id": "C6",
+      "check": "independent hand check of selected records from the raw files",
+      "passed": true,
+      "detail": "30 values on 3 days"
+    }
+  ],
+  "records": 192,
+  "flags": {
+    "BAND_BELOW_ZERO": 141,
+    "RESIDUAL_WINDOW_28D_INCOMPLETE": 56,
+    "RESIDUAL_WINDOW_7D_INCOMPLETE": 14,
+    "MISSING_FIELD": 2,
+    "SENSITIVITY_UNAVAILABLE": 2
+  },
+  "band_coverage_test_pct": 84.2,
+  "shap_group_mean_abs_kw": {
+    "same hour on earlier days": 0.0871,
+    "recent level": 0.0806,
+    "weekly level": 0.0258,
+    "evening pattern": 0.0053,
+    "calendar": 0.0774
+  },
+  "shap_feature_mean_abs_kw": {
+    "mean_3h": 0.0525,
+    "month": 0.0501,
+    "hour_mean": 0.045,
+    "weekend": 0.0359,
+    "hour_median": 0.0266,
+    "mean_24h": 0.0243,
+    "lag_7d": 0.0226,
+    "weekday": 0.0204,
+    "std_week": 0.0174,
+    "last": 0.0143,
+    "max_24h": 0.014,
+    "hour": 0.0128,
+    "mean_week": 0.01,
+    "lag_1d": 0.0099,
+    "hour_mean_3d": 0.0071,
+    "evening_mean": 0.0053,
+    "median_week": 0.0048,
+    "lag_3d": 0.0036,
+    "lag_2d": 0.0035,
+    "lag_5d": 0.0029,
+    "hour_std": 0.0024,
+    "lag_6d": 0.002,
+    "lag_4d": 0.0019
+  },
+  "hand_check": [
+    {
+      "day": "2010-04-24",
+      "field": "recent_load.yesterday_mean_kw",
+      "recomputed": 0.82,
+      "record": 0.82,
+      "match": true
+    },
+    {
+      "day": "2010-04-24",
+      "field": "recent_load.yesterday_peak_kw",
+      "recomputed": 1.722,
+      "record": 1.722,
+      "match": true
+    },
+    {
+      "day": "2010-04-24",
+      "field": "recent_load.week_mean_kw",
+      "recomputed": 1.071,
+      "record": 1.071,
+      "match": true
+    },
+    {
+      "day": "2010-04-24",
+      "field": "forecast.mean_kw",
+      "recomputed": 0.779,
+      "record": 0.779,
+      "match": true
+    },
+    {
+      "day": "2010-04-24",
+      "field": "forecast.peak_kw",
+      "recomputed": 1.18,
+      "record": 1.18,
+      "match": true
+    },
+    {
+      "day": "2010-04-24",
+      "field": "forecast.sum_of_hourly_forecasts_kwh",
+      "recomputed": 18.706,
+      "record": 18.706,
+      "match": true
+    },
+    {
+      "day": "2010-04-24",
+      "field": "historical_residuals.last_7_days.mean_kw",
+      "recomputed": 0.104,
+      "record": 0.104,
+      "match": true
+    },
+    {
+      "day": "2010-04-24",
+      "field": "historical_residuals.last_7_days.mae_kw",
+      "recomputed": 0.419,
+      "record": 0.419,
+      "match": true
+    },
+    {
+      "day": "2010-04-24",
+      "field": "historical_residuals.last_28_days.mean_kw",
+      "recomputed": 0.107,
+      "record": 0.107,
+      "match": true
+    },
+    {
+      "day": "2010-04-24",
+      "field": "historical_residuals.last_28_days.mae_kw",
+      "recomputed": 0.386,
+      "record": 0.386,
+      "match": true
+    },
+    {
+      "day": "2010-07-29",
+      "field": "recent_load.yesterday_mean_kw",
+      "recomputed": 0.599,
+      "record": 0.599,
+      "match": true
+    },
+    {
+      "day": "2010-07-29",
+      "field": "recent_load.yesterday_peak_kw",
+      "recomputed": 1.69,
+      "record": 1.69,
+      "match": true
+    },
+    {
+      "day": "2010-07-29",
+      "field": "recent_load.week_mean_kw",
+      "recomputed": 0.704,
+      "record": 0.704,
+      "match": true
+    },
+    {
+      "day": "2010-07-29",
+      "field": "forecast.mean_kw",
+      "recomputed": 0.377,
+      "record": 0.377,
+      "match": true
+    },
+    {
+      "day": "2010-07-29",
+      "field": "forecast.peak_kw",
+      "recomputed": 0.633,
+      "record": 0.633,
+      "match": true
+    },
+    {
+      "day": "2010-07-29",
+      "field": "forecast.sum_of_hourly_forecasts_kwh",
+      "recomputed": 9.049,
+      "record": 9.049,
+      "match": true
+    },
+    {
+      "day": "2010-07-29",
+      "field": "historical_residuals.last_7_days.mean_kw",
+      "recomputed": 0.107,
+      "record": 0.107,
+      "match": true
+    },
+    {
+      "day": "2010-07-29",
+      "field": "historical_residuals.last_7_days.mae_kw",
+      "recomputed": 0.354,
+      "record": 0.354,
+      "match": true
+    },
+    {
+      "day": "2010-07-29",
+      "field": "historical_residuals.last_28_days.mean_kw",
+      "recomputed": 0.103,
+      "record": 0.103,
+      "match": true
+    },
+    {
+      "day": "2010-07-29",
+      "field": "historical_residuals.last_28_days.mae_kw",
+      "recomputed": 0.379,
+      "record": 0.379,
+      "match": true
+    },
+    {
+      "day": "2010-11-25",
+      "field": "recent_load.yesterday_mean_kw",
+      "recomputed": 1.247,
+      "record": 1.247,
+      "match": true
+    },
+    {
+      "day": "2010-11-25",
+      "field": "recent_load.yesterday_peak_kw",
+      "recomputed": 2.85,
+      "record": 2.85,
+      "match": true
+    },
+    {
+      "day": "2010-11-25",
+      "field": "recent_load.week_mean_kw",
+      "recomputed": 1.164,
+      "record": 1.164,
+      "match": true
+    },
+    {
+      "day": "2010-11-25",
+      "field": "forecast.mean_kw",
+      "recomputed": 1.038,
+      "record": 1.038,
+      "match": true
+    },
+    {
+      "day": "2010-11-25",
+      "field": "forecast.peak_kw",
+      "recomputed": 2.378,
+      "record": 2.378,
+      "match": true
+    },
+    {
+      "day": "2010-11-25",
+      "field": "forecast.sum_of_hourly_forecasts_kwh",
+      "recomputed": 24.92,
+      "record": 24.92,
+      "match": true
+    },
+    {
+      "day": "2010-11-25",
+      "field": "historical_residuals.last_7_days.mean_kw",
+      "recomputed": -0.003,
+      "record": -0.003,
+      "match": true
+    },
+    {
+      "day": "2010-11-25",
+      "field": "historical_residuals.last_7_days.mae_kw",
+      "recomputed": 0.465,
+      "record": 0.465,
+      "match": true
+    },
+    {
+      "day": "2010-11-25",
+      "field": "historical_residuals.last_28_days.mean_kw",
+      "recomputed": 0.08,
+      "record": 0.08,
+      "match": true
+    },
+    {
+      "day": "2010-11-25",
+      "field": "historical_residuals.last_28_days.mae_kw",
+      "recomputed": 0.503,
+      "record": 0.503,
+      "match": true
+    }
+  ],
+  "example_record": "evidence/test/2010-04-24.json",
+  "figures": [
+    "shap_global.png"
+  ],
+  "manifest_sha256": "cc7dd7df51cbead22a6524fd6d0243a19ccec175cf810641ed238f308b78889a"
+}

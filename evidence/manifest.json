@@ -1,0 +1,28 @@
+{
+  "record_version": "1.0",
+  "built_utc": "2026-12-24T19:13:47+00:00",
+  "script": "1.0.0",
+  "records": 192,
+  "index_sha256": "39a53d4b2151f4147a0bfe96812ee4128658c26186d8cf5e0de22f24e3319455",
+  "actuals_file": "actuals_test.csv (evaluation only; not part of any record)",
+  "actuals_sha256": "736d34d1ac4dc0652cc8e52abf365d3c45aa1fb3fc5584f9d10b46a44ab881b7",
+  "model": {
+    "name": "catboost_ensemble",
+    "definition": "catboost_ensemble: equal-weight mean of the forecasts of seeds 17, 29, 43",
+    "members": [
+      "catboost_s17.cbm",
+      "catboost_s29.cbm",
+      "catboost_s43.cbm"
+    ],
+    "frozen_json_sha256": "004116c63500ddab4c664326d90b14895b24f856b17369f8ecbe0dbb8724e1cc",
+    "training_period": "2006-12-17 to 2009-09-19 (958 forecasts issued at 00:00)",
+    "validation_mae_kw": 0.456
+  },
+  "sources": {
+    "artifacts/trees/frozen.json": "004116c63500ddab4c664326d90b14895b24f856b17369f8ecbe0dbb8724e1cc",
+    "data/features/hourly_features.csv": "d76df114b0cac05d683554d6cc3d573a9a61b1816011833cd5544c55cf9b3943",
+    "predictions/trees_val_daily.csv": "f797a75f36d10be2c2721518977814b6a3c2d4732651412c4142ddad09601cd5",
+    "predictions/test_daily.csv": "535897cb05d62decd4421a557060b42b24b451288e5af912942b81198016042a",
+    "config/evidence.json": "e253a63e2f25461d20dbe1e813d1620fb9cdfd71ee4fe14d0d425af924fad458"
+  }
+}

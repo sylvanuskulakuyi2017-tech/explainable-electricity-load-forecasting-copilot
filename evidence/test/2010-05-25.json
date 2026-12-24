@@ -1,0 +1,1076 @@
+{
+ "record_version": "1.0",
+ "forecast_id": "catboost_ensemble_2010-05-25",
+ "forecast_day": "2010-05-25",
+ "issue_time": "2010-05-25 00:00",
+ "information_cutoff": "2010-05-24 23:00",
+ "horizon_hours": 24,
+ "model": {
+  "name": "catboost_ensemble",
+  "definition": "catboost_ensemble: equal-weight mean of the forecasts of seeds 17, 29, 43",
+  "members": [
+   "catboost_s17.cbm",
+   "catboost_s29.cbm",
+   "catboost_s43.cbm"
+  ],
+  "frozen_json_sha256": "004116c63500ddab4c664326d90b14895b24f856b17369f8ecbe0dbb8724e1cc",
+  "training_period": "2006-12-17 to 2009-09-19 (958 forecasts issued at 00:00)",
+  "validation_mae_kw": 0.456
+ },
+ "units": {
+  "load": "kW (hourly mean)",
+  "energy": "kWh",
+  "time": "naive local clock, no summer-time shift"
+ },
+ "forecast": {
+  "hourly": [
+   {
+    "time": "2010-05-25 00:00",
+    "load_kw": 0.381,
+    "band_p10_kw": 0.265,
+    "band_p90_kw": 1.081
+   },
+   {
+    "time": "2010-05-25 01:00",
+    "load_kw": 0.382,
+    "band_p10_kw": 0.313,
+    "band_p90_kw": 1.072
+   },
+   {
+    "time": "2010-05-25 02:00",
+    "load_kw": 0.376,
+    "band_p10_kw": 0.302,
+    "band_p90_kw": 0.94
+   },
+   {
+    "time": "2010-05-25 03:00",
+    "load_kw": 0.381,
+    "band_p10_kw": 0.292,
+    "band_p90_kw": 0.732
+   },
+   {
+    "time": "2010-05-25 04:00",
+    "load_kw": 0.371,
+    "band_p10_kw": 0.26,
+    "band_p90_kw": 0.69
+   },
+   {
+    "time": "2010-05-25 05:00",
+    "load_kw": 0.383,
+    "band_p10_kw": 0.266,
+    "band_p90_kw": 0.787
+   },
+   {
+    "time": "2010-05-25 06:00",
+    "load_kw": 0.699,
+    "band_p10_kw": 0.34,
+    "band_p90_kw": 1.243
+   },
+   {
+    "time": "2010-05-25 07:00",
+    "load_kw": 1.54,
+    "band_p10_kw": 0.702,
+    "band_p90_kw": 2.373
+   },
+   {
+    "time": "2010-05-25 08:00",
+    "load_kw": 1.591,
+    "band_p10_kw": 0.847,
+    "band_p90_kw": 2.294
+   },
+   {
+    "time": "2010-05-25 09:00",
+    "load_kw": 1.534,
+    "band_p10_kw": 1.001,
+    "band_p90_kw": 2.116
+   },
+   {
+    "time": "2010-05-25 10:00",
+    "load_kw": 1.4,
+    "band_p10_kw": 0.735,
+    "band_p90_kw": 2.112
+   },
+   {
+    "time": "2010-05-25 11:00",
+    "load_kw": 1.298,
+    "band_p10_kw": 0.516,
+    "band_p90_kw": 2.135
+   },
+   {
+    "time": "2010-05-25 12:00",
+    "load_kw": 1.141,
+    "band_p10_kw": 0.453,
+    "band_p90_kw": 2.229
+   },
+   {
+    "time": "2010-05-25 13:00",
+    "load_kw": 0.892,
+    "band_p10_kw": 0.117,
+    "band_p90_kw": 1.974
+   },
+   {
+    "time": "2010-05-25 14:00",
+    "load_kw": 0.82,
+    "band_p10_kw": 0.248,
+    "band_p90_kw": 1.966
+   },
+   {
+    "time": "2010-05-25 15:00",
+    "load_kw": 0.723,
+    "band_p10_kw": 0.119,
+    "band_p90_kw": 1.854
+   },
+   {
+    "time": "2010-05-25 16:00",
+    "load_kw": 0.569,
+    "band_p10_kw": 0.05,
+    "band_p90_kw": 1.751
+   },
+   {
+    "time": "2010-05-25 17:00",
+    "load_kw": 0.545,
+    "band_p10_kw": 0.048,
+    "band_p90_kw": 2.093
+   },
+   {
+    "time": "2010-05-25 18:00",
+    "load_kw": 0.682,
+    "band_p10_kw": -0.017,
+    "band_p90_kw": 2.251
+   },
+   {
+    "time": "2010-05-25 19:00",
+    "load_kw": 1.287,
+    "band_p10_kw": 0.319,
+    "band_p90_kw": 2.438
+   },
+   {
+    "time": "2010-05-25 20:00",
+    "load_kw": 1.759,
+    "band_p10_kw": 0.712,
+    "band_p90_kw": 2.842
+   },
+   {
+    "time": "2010-05-25 21:00",
+    "load_kw": 1.567,
+    "band_p10_kw": 0.459,
+    "band_p90_kw": 2.59
+   },
+   {
+    "time": "2010-05-25 22:00",
+    "load_kw": 1.268,
+    "band_p10_kw": 0.229,
+    "band_p90_kw": 2.168
+   },
+   {
+    "time": "2010-05-25 23:00",
+    "load_kw": 0.531,
+    "band_p10_kw": 0.036,
+    "band_p90_kw": 1.359
+   }
+  ],
+  "mean_kw": 0.922,
+  "min_kw": 0.371,
+  "min_time": "2010-05-25 04:00",
+  "peak_kw": 1.759,
+  "peak_time": "2010-05-25 20:00",
+  "sum_of_hourly_forecasts_kwh": 22.119,
+  "negative_hours": [],
+  "member_spread_max_kw": 0.151,
+  "hours_outside_own_band": [],
+  "band_note": "the band is forecast + validation error percentiles; if the model was biased at an hour, the forecast can lie outside its own band (listed in hours_outside_own_band)"
+ },
+ "recent_load": {
+  "window_start": "2010-05-18 00:00",
+  "window_end": "2010-05-24 23:00",
+  "yesterday_mean_kw": 0.931,
+  "yesterday_peak_kw": 2.447,
+  "yesterday_peak_time": "2010-05-24 21:00",
+  "yesterday_min_kw": 0.377,
+  "yesterday_min_time": "2010-05-24 23:00",
+  "week_mean_kw": 1.014,
+  "week_peak_kw": 2.978,
+  "week_peak_time": "2010-05-22 11:00",
+  "same_hours_yesterday_vs_week_mean_kw": -0.082,
+  "filled_input_hours": 0,
+  "filled_input_times": []
+ },
+ "historical_residuals": {
+  "definition": "actual minus predicted (kW); positive = the model under-forecast",
+  "last_7_days": {
+   "days_available": 7,
+   "hours": 168,
+   "mean_kw": 0.041,
+   "mae_kw": 0.342,
+   "max_abs_kw": 1.637,
+   "max_abs_time": "2010-05-22 11:00",
+   "share_under_forecast_pct": 60.7
+  },
+  "last_28_days": {
+   "days_available": 28,
+   "hours": 672,
+   "mean_kw": 0.154,
+   "mae_kw": 0.432,
+   "max_abs_kw": 3.001,
+   "max_abs_time": "2010-05-15 23:00",
+   "share_under_forecast_pct": 56.1
+  }
+ },
+ "error_band": {
+  "method": "forecast + per-hour 10th and 90th percentiles of validation residuals",
+  "source": "validation residuals of the frozen catboost_ensemble (00:00 issues), per target hour",
+  "nominal_coverage_pct": 80
+ },
+ "shap": {
+  "method": "CatBoost TreeSHAP (ShapValues), mean over the three ensemble members; base value + contributions = forecast",
+  "base_value_kw": 0.966,
+  "identity": "mean_kw = base_value_kw + sum of daily_mean_contributions (up to rounding)",
+  "daily_mean_contributions": [
+   {
+    "feature": "hour",
+    "contribution_kw": 0.005
+   },
+   {
+    "feature": "lag_7d",
+    "contribution_kw": 0.002
+   },
+   {
+    "feature": "lag_6d",
+    "contribution_kw": 0.003
+   },
+   {
+    "feature": "lag_5d",
+    "contribution_kw": 0.003
+   },
+   {
+    "feature": "lag_4d",
+    "contribution_kw": 0.002
+   },
+   {
+    "feature": "lag_3d",
+    "contribution_kw": 0.005
+   },
+   {
+    "feature": "lag_2d",
+    "contribution_kw": 0.004
+   },
+   {
+    "feature": "lag_1d",
+    "contribution_kw": 0.012
+   },
+   {
+    "feature": "hour_mean",
+    "contribution_kw": -0.045
+   },
+   {
+    "feature": "hour_median",
+    "contribution_kw": 0.004
+   },
+   {
+    "feature": "hour_std",
+    "contribution_kw": -0.001
+   },
+   {
+    "feature": "hour_mean_3d",
+    "contribution_kw": 0.002
+   },
+   {
+    "feature": "weekday",
+    "contribution_kw": 0.009
+   },
+   {
+    "feature": "weekend",
+    "contribution_kw": -0.027
+   },
+   {
+    "feature": "month",
+    "contribution_kw": -0.031
+   },
+   {
+    "feature": "last",
+    "contribution_kw": 0.011
+   },
+   {
+    "feature": "mean_3h",
+    "contribution_kw": 0.027
+   },
+   {
+    "feature": "mean_24h",
+    "contribution_kw": 0.009
+   },
+   {
+    "feature": "max_24h",
+    "contribution_kw": -0.004
+   },
+   {
+    "feature": "mean_week",
+    "contribution_kw": -0.009
+   },
+   {
+    "feature": "std_week",
+    "contribution_kw": -0.029
+   },
+   {
+    "feature": "median_week",
+    "contribution_kw": 0.004
+   },
+   {
+    "feature": "evening_mean",
+    "contribution_kw": -0.003
+   }
+  ],
+  "top_features": [
+   {
+    "feature": "hour_mean",
+    "contribution_kw": -0.045,
+    "direction": "lowers"
+   },
+   {
+    "feature": "month",
+    "contribution_kw": -0.031,
+    "direction": "lowers"
+   },
+   {
+    "feature": "std_week",
+    "contribution_kw": -0.029,
+    "direction": "lowers"
+   },
+   {
+    "feature": "mean_3h",
+    "contribution_kw": 0.027,
+    "direction": "raises"
+   },
+   {
+    "feature": "weekend",
+    "contribution_kw": -0.027,
+    "direction": "lowers"
+   }
+  ],
+  "groups": [
+   {
+    "group": "same hour on earlier days",
+    "contribution_kw": -0.007
+   },
+   {
+    "group": "recent level",
+    "contribution_kw": 0.043
+   },
+   {
+    "group": "weekly level",
+    "contribution_kw": -0.035
+   },
+   {
+    "group": "evening pattern",
+    "contribution_kw": -0.003
+   },
+   {
+    "group": "calendar",
+    "contribution_kw": -0.043
+   }
+  ],
+  "peak_hour": {
+   "time": "2010-05-25 20:00",
+   "forecast_kw": 1.759,
+   "base_value_kw": 0.966,
+   "top_contributions": [
+    {
+     "feature": "hour",
+     "contribution_kw": 0.329,
+     "feature_value": 20.0
+    },
+    {
+     "feature": "hour_median",
+     "contribution_kw": 0.148,
+     "feature_value": 1.986
+    },
+    {
+     "feature": "lag_7d",
+     "contribution_kw": 0.098,
+     "feature_value": 1.986
+    }
+   ]
+  },
+  "detail": {
+   "features": [
+    "hour",
+    "lag_7d",
+    "lag_6d",
+    "lag_5d",
+    "lag_4d",
+    "lag_3d",
+    "lag_2d",
+    "lag_1d",
+    "hour_mean",
+    "hour_median",
+    "hour_std",
+    "hour_mean_3d",
+    "weekday",
+    "weekend",
+    "month",
+    "last",
+    "mean_3h",
+    "mean_24h",
+    "max_24h",
+    "mean_week",
+    "std_week",
+    "median_week",
+    "evening_mean"
+   ],
+   "hourly_contributions_kw": [
+    [
+     -0.271258,
+     -0.062091,
+     -0.00066,
+     0.007501,
+     0.00454,
+     -0.001721,
+     0.001889,
+     0.011666,
+     -0.09813,
+     -0.032664,
+     -0.007724,
+     -0.012538,
+     -0.051839,
+     -0.019762,
+     -0.022122,
+     -0.013326,
+     0.00723,
+     0.003212,
+     -0.006188,
+     -0.007673,
+     -0.02138,
+     0.00305,
+     0.004576
+    ],
+    [
+     -0.331441,
+     -0.049442,
+     0.001218,
+     0.008373,
+     0.002731,
+     -0.002245,
+     0.004635,
+     0.011398,
+     -0.07289,
+     -0.032831,
+     -0.003694,
+     -0.013772,
+     -0.05104,
+     -0.015147,
+     -0.022409,
+     -0.004677,
+     0.005928,
+     0.004985,
+     -0.006495,
+     -0.006929,
+     -0.019676,
+     0.004555,
+     0.004756
+    ],
+    [
+     -0.324328,
+     -0.057898,
+     -0.001013,
+     0.007986,
+     0.003082,
+     -0.002166,
+     0.005143,
+     0.009365,
+     -0.074374,
+     -0.036023,
+     -0.005761,
+     -0.007255,
+     -0.050733,
+     -0.015498,
+     -0.021837,
+     -0.003881,
+     0.007216,
+     0.002745,
+     -0.006161,
+     -0.00744,
+     -0.021181,
+     0.004324,
+     0.00589
+    ],
+    [
+     -0.311223,
+     -0.04583,
+     -0.000678,
+     0.007497,
+     0.003609,
+     -0.001989,
+     0.004787,
+     0.00989,
+     -0.084427,
+     -0.039245,
+     -0.008048,
+     -0.014774,
+     -0.049838,
+     -0.016879,
+     -0.021385,
+     -0.003103,
+     0.00632,
+     0.003246,
+     -0.006107,
+     -0.006628,
+     -0.019495,
+     0.004089,
+     0.004719
+    ],
+    [
+     -0.333773,
+     -0.002196,
+     0.000549,
+     0.007614,
+     0.000922,
+     -0.001639,
+     0.004485,
+     0.009998,
+     -0.090981,
+     -0.055495,
+     -0.003773,
+     -0.019172,
+     -0.054899,
+     -0.018239,
+     -0.021569,
+     -0.002836,
+     0.006519,
+     0.002814,
+     -0.005387,
+     -0.007375,
+     -0.019042,
+     0.004306,
+     0.003857
+    ],
+    [
+     -0.319012,
+     -0.049261,
+     -0.000417,
+     0.007212,
+     0.004008,
+     -0.00054,
+     0.00328,
+     0.009846,
+     -0.085761,
+     -0.034998,
+     -0.004988,
+     -0.005615,
+     -0.049253,
+     -0.016703,
+     -0.021596,
+     -0.003069,
+     0.006071,
+     0.003152,
+     -0.006147,
+     -0.007307,
+     -0.019989,
+     0.003299,
+     0.004634
+    ],
+    [
+     -0.047665,
+     -0.029125,
+     -0.002716,
+     0.009036,
+     0.003881,
+     -0.005054,
+     0.005506,
+     0.018792,
+     -0.081327,
+     -0.07141,
+     -0.003855,
+     0.001977,
+     0.006011,
+     -0.040082,
+     -0.034176,
+     0.012601,
+     0.021825,
+     0.007973,
+     -0.005339,
+     -0.010812,
+     -0.027737,
+     0.004247,
+     -0.000141
+    ],
+    [
+     0.323424,
+     0.096139,
+     0.00137,
+     -0.011196,
+     0.000439,
+     0.007861,
+     0.002367,
+     0.006312,
+     -0.025481,
+     0.077529,
+     0.002305,
+     0.012619,
+     0.097631,
+     -0.016974,
+     -0.034182,
+     0.016739,
+     0.050939,
+     0.017004,
+     -0.003169,
+     -0.008238,
+     -0.031608,
+     0.002876,
+     -0.010533
+    ],
+    [
+     0.308919,
+     0.06736,
+     0.01662,
+     -0.010164,
+     -0.001282,
+     0.038011,
+     0.000971,
+     0.012186,
+     0.005335,
+     0.09897,
+     0.003181,
+     0.01544,
+     0.088208,
+     -0.020724,
+     -0.033313,
+     0.017513,
+     0.048977,
+     0.016014,
+     -0.00299,
+     -0.007756,
+     -0.030829,
+     0.004252,
+     -0.010228
+    ],
+    [
+     0.263414,
+     0.064559,
+     0.017057,
+     -0.01136,
+     -0.003125,
+     0.016344,
+     0.007458,
+     0.011444,
+     0.050675,
+     0.1028,
+     0.003893,
+     0.004312,
+     0.060948,
+     -0.018011,
+     -0.033617,
+     0.020043,
+     0.045027,
+     0.012618,
+     -0.001129,
+     -0.00757,
+     -0.032972,
+     0.004978,
+     -0.009959
+    ],
+    [
+     0.21071,
+     0.076665,
+     0.010543,
+     -0.008618,
+     -0.000898,
+     0.024882,
+     0.007599,
+     0.012684,
+     0.019043,
+     0.078783,
+     -0.011709,
+     0.00109,
+     0.038424,
+     -0.019138,
+     -0.033944,
+     0.018296,
+     0.042419,
+     0.017293,
+     -0.001806,
+     -0.007001,
+     -0.034893,
+     0.004317,
+     -0.010994
+    ],
+    [
+     0.106962,
+     0.089431,
+     0.018991,
+     -0.008967,
+     -0.000431,
+     0.032814,
+     0.010583,
+     0.011052,
+     0.037066,
+     0.079983,
+     -0.000653,
+     0.001131,
+     0.009559,
+     -0.034371,
+     -0.036079,
+     0.016889,
+     0.037378,
+     0.016715,
+     -0.004132,
+     -0.007447,
+     -0.035615,
+     0.004369,
+     -0.013486
+    ],
+    [
+     0.023852,
+     0.090586,
+     0.01394,
+     -0.009176,
+     0.004732,
+     0.025205,
+     -0.000977,
+     0.008714,
+     0.013395,
+     0.090631,
+     -0.002362,
+     0.00413,
+     0.008854,
+     -0.049006,
+     -0.043334,
+     0.012681,
+     0.029353,
+     0.013827,
+     -0.004614,
+     -0.009348,
+     -0.035755,
+     0.002153,
+     -0.01267
+    ],
+    [
+     0.01524,
+     0.089449,
+     -0.009611,
+     0.004226,
+     0.00472,
+     -0.006646,
+     0.004959,
+     0.014184,
+     -0.10313,
+     -0.011605,
+     0.001364,
+     0.01083,
+     -0.000812,
+     -0.041741,
+     -0.038147,
+     0.01321,
+     0.027737,
+     0.00864,
+     -0.004409,
+     -0.012484,
+     -0.034428,
+     0.002591,
+     -0.008591
+    ],
+    [
+     -0.070547,
+     0.022741,
+     -0.000895,
+     0.007357,
+     0.003823,
+     -6.1e-05,
+     0.004844,
+     0.005494,
+     -0.04779,
+     0.016655,
+     0.000577,
+     0.010919,
+     -0.01438,
+     -0.040269,
+     -0.038666,
+     0.011755,
+     0.022979,
+     0.007899,
+     -0.001717,
+     -0.01365,
+     -0.033378,
+     0.003198,
+     -0.003467
+    ],
+    [
+     -0.112261,
+     -0.048879,
+     0.001504,
+     0.01066,
+     0.000977,
+     -0.000463,
+     0.004928,
+     0.006331,
+     -0.045551,
+     0.032384,
+     0.000803,
+     0.01076,
+     -0.029901,
+     -0.039075,
+     -0.037268,
+     0.012143,
+     0.021407,
+     0.007496,
+     -0.001893,
+     -0.011053,
+     -0.030634,
+     0.004253,
+     5.3e-05
+    ],
+    [
+     -0.113802,
+     -0.036167,
+     -0.008731,
+     0.008639,
+     0.003701,
+     -0.003587,
+     0.004888,
+     0.017257,
+     -0.07962,
+     -0.081016,
+     0.000976,
+     0.004305,
+     -0.030301,
+     -0.039907,
+     -0.037586,
+     0.011743,
+     0.019928,
+     0.005112,
+     -0.002665,
+     -0.012105,
+     -0.030049,
+     0.003254,
+     -0.00193
+    ],
+    [
+     -0.114277,
+     -0.051644,
+     -0.008207,
+     0.008868,
+     0.000776,
+     -0.00772,
+     0.002827,
+     0.006293,
+     -0.073351,
+     -0.082792,
+     0.002422,
+     0.008239,
+     -0.028269,
+     -0.039326,
+     -0.0373,
+     0.011572,
+     0.019691,
+     0.007159,
+     -0.004348,
+     -0.011926,
+     -0.032675,
+     0.002776,
+     -0.000523
+    ],
+    [
+     0.01207,
+     -0.055305,
+     -0.004677,
+     -0.011381,
+     0.005029,
+     -0.002612,
+     0.001802,
+     0.010002,
+     -0.088673,
+     -0.087073,
+     0.00164,
+     0.008665,
+     0.010025,
+     -0.041415,
+     -0.038997,
+     0.013409,
+     0.023341,
+     0.008307,
+     -0.006627,
+     -0.013975,
+     -0.029744,
+     0.002509,
+     -0.000635
+    ],
+    [
+     0.324,
+     -0.043393,
+     0.003089,
+     0.007045,
+     0.003006,
+     -0.0036,
+     -0.000273,
+     0.015763,
+     -0.057097,
+     -0.011559,
+     -0.003453,
+     0.014923,
+     0.083629,
+     -0.009933,
+     -0.031751,
+     0.020712,
+     0.0419,
+     0.011757,
+     -0.005262,
+     -0.011715,
+     -0.03274,
+     0.004189,
+     0.001565
+    ],
+    [
+     0.329301,
+     0.098267,
+     0.015925,
+     0.008262,
+     0.000124,
+     0.03325,
+     -0.001398,
+     0.025814,
+     0.065018,
+     0.147719,
+     0.003062,
+     0.005658,
+     0.085513,
+     -0.024896,
+     -0.031964,
+     0.020903,
+     0.052132,
+     0.018232,
+     -0.007714,
+     -0.005091,
+     -0.034692,
+     0.003463,
+     -0.014519
+    ],
+    [
+     0.386243,
+     0.006277,
+     0.005696,
+     0.015753,
+     0.005959,
+     0.001235,
+     0.012486,
+     0.033247,
+     -0.009503,
+     0.00508,
+     0.004863,
+     0.015243,
+     0.094403,
+     -0.017018,
+     -0.001831,
+     0.027797,
+     0.047904,
+     0.012313,
+     0.000123,
+     -0.011614,
+     -0.035105,
+     0.003964,
+     -0.002839
+    ],
+    [
+     0.293478,
+     -0.03838,
+     -0.004853,
+     0.011379,
+     0.003853,
+     -0.004329,
+     0.00839,
+     0.016323,
+     -0.068534,
+     0.003896,
+     0.001843,
+     0.011188,
+     0.0788,
+     -0.012869,
+     -0.028028,
+     0.018481,
+     0.041566,
+     0.011117,
+     -0.0007,
+     -0.01024,
+     -0.03478,
+     0.004185,
+     -0.000398
+    ],
+    [
+     -0.11951,
+     -0.076013,
+     0.002993,
+     0.008902,
+     0.003476,
+     -0.003535,
+     0.002627,
+     0.002662,
+     -0.075744,
+     -0.063563,
+     -0.002074,
+     -0.011942,
+     -0.045359,
+     -0.032251,
+     -0.032666,
+     0.010538,
+     0.017223,
+     0.008071,
+     -0.00542,
+     -0.005502,
+     -0.023542,
+     0.003006,
+     0.002284
+    ]
+   ],
+   "hourly_base_kw": [
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292,
+    0.966292
+   ]
+  }
+ },
+ "sensitivity_test": {
+  "method": "replace the last 24 input hours (yesterday) with the same clock hours one week earlier (8 days before the forecast day) and forecast again",
+  "substituted_hours": "2010-05-17 00:00 .. 2010-05-17 23:00",
+  "mean_change_kw": 0.011,
+  "peak_change_kw": -0.093,
+  "max_abs_hourly_change_kw": 0.101,
+  "max_change_time": "2010-05-25 13:00",
+  "limits": "Shows how the frozen model responds to its own inputs. It is not evidence of a real-world cause, and the substituted day is itself a real but different observation."
+ },
+ "flags": [
+  "BAND_BELOW_ZERO"
+ ],
+ "caveats": [
+  "SHAP values describe how the model used its inputs (model sensitivity); they are not real-world causes.",
+  "The error band is an empirical 10-90% range of validation errors per hour; it is not a guarantee.",
+  "The model was trained to minimise absolute error, so it forecasts typical (median-like) hours; the sum of hourly forecasts tends to underestimate daily energy.",
+  "The forecast uses only measurements up to the information cutoff; no information about the forecast day itself.",
+  "Historical simulation on 2010 data from one household.",
+  "On validation (2009-09-20 to 2010-04-23) the model's hourly forecasts were on average 0.107 kW below the actual load (validation MAE 0.456 kW)."
+ ],
+ "sources": {
+  "artifacts/trees/frozen.json": "004116c63500ddab4c664326d90b14895b24f856b17369f8ecbe0dbb8724e1cc",
+  "data/features/hourly_features.csv": "d76df114b0cac05d683554d6cc3d573a9a61b1816011833cd5544c55cf9b3943",
+  "predictions/trees_val_daily.csv": "f797a75f36d10be2c2721518977814b6a3c2d4732651412c4142ddad09601cd5",
+  "predictions/test_daily.csv": "535897cb05d62decd4421a557060b42b24b451288e5af912942b81198016042a",
+  "config/evidence.json": "e253a63e2f25461d20dbe1e813d1620fb9cdfd71ee4fe14d0d425af924fad458"
+ }
+}

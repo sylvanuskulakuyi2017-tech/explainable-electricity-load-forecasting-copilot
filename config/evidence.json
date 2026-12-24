@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "decided": "2026-12-24 by the student",
+  "record_version": "1.0",
+  "days": "the 192 test-split forecasts issued at 00:00",
+  "expected_days": 192,
+  "include_actual_outcomes": false,
+  "actuals_file": "evidence/actuals_test.csv (separate; for evaluation only, never part of a record)",
+  "residual_windows_days": [7, 28],
+  "error_band": {"source": "validation residuals of the frozen catboost_ensemble (00:00 issues), per target hour",
+                 "quantiles": [0.10, 0.90], "nominal_coverage_pct": 80},
+  "shap": {"method": "CatBoost TreeSHAP (ShapValues), mean over the three ensemble members; base value + contributions = forecast",
+           "top_k": 5, "peak_hour_top_k": 3},
+  "feature_groups": {
+    "same hour on earlier days": ["lag_7d", "lag_6d", "lag_5d", "lag_4d", "lag_3d", "lag_2d", "lag_1d",
+                                  "hour_mean", "hour_median", "hour_std", "hour_mean_3d"],
+    "recent level": ["last", "mean_3h", "mean_24h", "max_24h"],
+    "weekly level": ["mean_week", "std_week", "median_week"],
+    "evening pattern": ["evening_mean"],
+    "calendar": ["hour", "weekday", "weekend", "month"]
+  },
+  "sensitivity_test": {"method": "replace the last 24 input hours (yesterday) with the same clock hours one week earlier (8 days before the forecast day) and forecast again",
+                       "limits": "Shows how the frozen model responds to its own inputs. It is not evidence of a real-world cause, and the substituted day is itself a real but different observation."},
+  "rounding": {"kw": 3, "kwh": 3, "pct": 1, "shap_detail_kw": 6},
+  "caveats": [
+    "SHAP values describe how the model used its inputs (model sensitivity); they are not real-world causes.",
+    "The error band is an empirical 10-90% range of validation errors per hour; it is not a guarantee.",
+    "The model was trained to minimise absolute error, so it forecasts typical (median-like) hours; the sum of hourly forecasts tends to underestimate daily energy.",
+    "The forecast uses only measurements up to the information cutoff; no information about the forecast day itself.",
+    "Historical simulation on 2010 data from one household."
+  ],
+  "checks": {"perturbation_days": 6, "hand_check_days": 3, "shap_additivity_tolerance_kw": 1e-05}
+}
