@@ -22,6 +22,7 @@ from pathlib import Path
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from .skill import Skill, load_skill, system_prompt
 from .llm import (BudgetGuard, LLMConfigError, ResponseCache, UsageLedger, call_cost, canonical, load_config, now,
                   sha256_text, usage_dict)
 
@@ -34,9 +35,14 @@ def _block(b) -> dict:
         return {"type": "text", "text": g("text")}
     if t == "tool_use":
         return {"type": "tool_use", "id": g("id"), "name": g("name"), "input": g("input")}
+    if t == "thinking":  # kept whole (with its signature) so it can be sent back in a tool loop
+        return {"type": "thinking", "thinking": g("thinking") or "", "signature": g("signature")}
+    if t == "redacted_thinking":
+        return {"type": "redacted_thinking", "data": g("data")}
     return {"type": t}
 
 
+REPO = Path(__file__).resolve().parents[2]
 PLACEHOLDERS = {"", "your-key-here"}
 
 
@@ -67,7 +73,8 @@ def _live_client(root: Path, dotenv_path: Path | None):
 
 async def run_copilot_async(question: str, root: Path = Path("."), *, purpose: str = "dev", cache_mode: str | None = None,
                             client=None, ledger_path: Path | None = None, cache_dir: Path | None = None,
-                            dotenv_path: Path | None = None, config: dict | None = None) -> dict:
+                            dotenv_path: Path | None = None, config: dict | None = None,
+                            skill: Skill | Path | None | bool = True) -> dict:
     root = Path(root).resolve()
     cfg = config or load_config(root)
     ledger = UsageLedger(ledger_path or root / cfg["ledger"])
@@ -76,17 +83,23 @@ async def run_copilot_async(question: str, root: Path = Path("."), *, purpose: s
     model = cfg["model"]
     if model not in cfg["pricing"]["models"]:
         raise LLMConfigError(f"no price for model '{model}' in config/llm.json")
+    if skill is True:
+        skill = load_skill(REPO / cfg["skill"]) if cfg.get("skill") else None  # the skill is application code
+    elif isinstance(skill, (str, Path)):
+        skill = load_skill(Path(skill))
+    elif skill is False:
+        skill = None
     manifest_sha = (root / "evidence" / "manifest.json.sha256").read_text().split()[0]
     run_id = f"{now().replace(':', '').replace('-', '')[:15]}_{uuid.uuid4().hex[:6]}"
 
     params = StdioServerParameters(command=sys.executable,
-                                   args=[str(Path(__file__).resolve().parents[2] / "mcp_server" / "server.py"), "--root", str(root)])
+                                   args=[str(REPO / "mcp_server" / "server.py"), "--root", str(root)])
     out = {"run_id": run_id, "purpose": purpose, "question": question, "model": model,
-           "evidence_manifest_sha256": manifest_sha, "tool_calls": [], "evidence": [], "api_calls": 0, "cache_hits": 0,
+           "evidence_manifest_sha256": manifest_sha, "skill": skill.info() if skill else None, "tool_calls": [], "evidence": [], "usage": {}, "api_calls": 0, "cache_hits": 0,
            "cost_usd": 0.0}
     try:
         await _session_loop(params, cfg, out, cache, guard, ledger, client, root, dotenv_path, model, manifest_sha,
-                            run_id, purpose, question)
+                            run_id, purpose, question, system_prompt(cfg["system_prompt"], skill))
     except BaseExceptionGroup as eg:  # anyio wraps errors raised inside the MCP client's task group
         raise _leaf(eg) from None
     srcs = {(e["result"]["source"]["file"], e["result"]["source"]["sha256"])
@@ -102,19 +115,21 @@ def _leaf(eg: BaseException) -> BaseException:
 
 
 async def _session_loop(params, cfg, out, cache, guard, ledger, client, root, dotenv_path, model, manifest_sha,
-                        run_id, purpose, question):
+                        run_id, purpose, question, base_system):
     async with stdio_client(params) as (r, w):
         async with ClientSession(r, w) as session:
             await session.initialize()
             tools = sorted(({"name": t.name, "description": t.description or "", "input_schema": t.inputSchema}
                             for t in (await session.list_tools()).tools), key=lambda t: t["name"])
-            system = cfg["system_prompt"]
+            system = base_system
             if cfg.get("prompt_caching"):
                 system = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
             messages = [{"role": "user", "content": question}]
             rounds, text, stop = 0, "", None
             while True:
                 req = {"model": model, "max_tokens": cfg["max_tokens"], "system": system, "tools": tools, "messages": messages}
+                if cfg.get("thinking") is not None:
+                    req["thinking"] = cfg["thinking"]
                 if cfg.get("temperature") is not None:
                     req["temperature"] = cfg["temperature"]
                 key = sha256_text(canonical({"request": req, "evidence_manifest_sha256": manifest_sha}))
@@ -134,6 +149,8 @@ async def _session_loop(params, cfg, out, cache, guard, ledger, client, root, do
                     cost = call_cost(model, resp["usage"], cfg["pricing"])
                     cache.put(key, resp, {"model": model, "purpose": purpose})
                     out["api_calls"] += 1
+                    for k, v in resp["usage"].items():
+                        out["usage"][k] = out["usage"].get(k, 0) + v
                     out["cost_usd"] = round(out["cost_usd"] + cost, 8)
                 entry = ledger.append({"time": now(), "run_id": run_id, "purpose": purpose, "round": rounds,
                                        "model": model, "request_sha256": key, "cache": status,

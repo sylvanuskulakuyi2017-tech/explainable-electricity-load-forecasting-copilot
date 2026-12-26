@@ -41,6 +41,9 @@ def usage_dict(usage) -> dict:
         out["cache_write_1h_tokens"] = int(g("ephemeral_1h_input_tokens") or 0)
     else:
         out["cache_write_1h_tokens"] = 0
+    det = get("output_tokens_details")
+    th = (det.get("thinking_tokens") if isinstance(det, dict) else getattr(det, "thinking_tokens", None)) if det is not None else None
+    out["thinking_tokens"] = int(th or 0)  # part of output_tokens (billed as output)
     return out
 
 
@@ -85,8 +88,8 @@ class UsageLedger:
     def summary(self) -> dict:
         es = self.entries()
         api = [e for e in es if e["cache"] != "hit"]
-        tok = {k: sum(e["usage"][k] for e in api) for k in
-               ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")}
+        tok = {k: sum(e["usage"].get(k, 0) for e in api) for k in
+               ("input_tokens", "output_tokens", "thinking_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")}
         by = lambda key: {v: {"api_calls": sum(1 for e in api if e[key] == v),
                               "cost_usd": round(sum(e["cost_usd"] for e in api if e[key] == v), 8)}
                           for v in sorted({e[key] for e in es})}

@@ -30,8 +30,8 @@ def main() -> int:
         return 0
     t = s["tokens"]
     print(f"requests {s['requests']} | API calls {s['api_calls']} | cache hits {s['cache_hits']}")
-    print(f"tokens: input {t['input_tokens']:,} | output {t['output_tokens']:,} | "
-          f"cache write {t['cache_creation_input_tokens']:,} | cache read {t['cache_read_input_tokens']:,}")
+    print(f"tokens: input {t['input_tokens']:,} | output {t['output_tokens']:,} (of which thinking "
+          f"{t['thinking_tokens']:,}) | cache write {t['cache_creation_input_tokens']:,} | cache read {t['cache_read_input_tokens']:,}")
     print(f"cumulative cost US${s['cost_usd']:.6f} | warn at US${b['warn_usd']:.2f} | stop at US${b['stop_usd']:.2f} | "
           f"instructor contact before US${b['instructor_contact_usd']:.2f}")
     for k in ("by_model", "by_purpose"):

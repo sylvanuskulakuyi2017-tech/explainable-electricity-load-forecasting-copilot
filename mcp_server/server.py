@@ -12,7 +12,7 @@ Resources
   model://card                                        model metadata (validation-period facts only)
   forecasts://available                               the 192 forecast days and the days without one
 Prompt
-  forecast_report(forecast_day)                       report request in the Agent Skill format (Step 10)
+  forecast_report(forecast_day)                       report request in the forecast-report Agent Skill format
 
 Every response carries the record's source file and SHA-256, so an explanation can be
 traced back to the exact evidence it used. Invalid requests return clear errors.
@@ -88,7 +88,7 @@ def build_server(evidence_dir: Path, project_config: Path) -> FastMCP:
         return (f"Write a forecast explanation report for the forecast issued at 00:00 on {forecast_day}.\n"
                 "1. Call forecast, get_residuals and get_feature_summaries for this day.\n"
                 "2. Use only numbers, times and statements contained in the tool results; copy numbers exactly.\n"
-                "3. Follow the report format of the project's Agent Skill (Step 10).\n"
+                "3. Follow the report format of the forecast-report Agent Skill (skills/forecast-report/SKILL.md).\n"
                 "4. Describe SHAP values as how the model used its inputs, not as real-world causes.\n"
                 "5. State every flag and the relevant caveats; if evidence is missing, say so.\n"
                 "6. Mark the report as a DRAFT awaiting human approval; do not publish it.")

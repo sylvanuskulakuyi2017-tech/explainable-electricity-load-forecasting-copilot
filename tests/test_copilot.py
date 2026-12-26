@@ -93,7 +93,7 @@ def test_tool_requests_go_through_mcp_and_evidence_is_returned(env, tmp_path):
     r0, r2 = fake.requests[0], fake.requests[2]
     assert [t["name"] for t in r0["tools"]] == ["forecast", "get_feature_summaries", "get_residuals"]
     assert all("input_schema" in t for t in r0["tools"]) and r0["model"] == "claude-haiku-5-5"
-    assert "temperature" not in r0
+    assert "temperature" not in r0 and r0["thinking"] == {"type": "disabled"}
     sent = {m["tool_use_id"]: json.loads(m["content"]) for m in r2["messages"][-1]["content"]}
     assert sent["tu_2"] == st.residuals(day) and sent["tu_3"] == st.feature_summaries(day)
     assert r2["messages"][1]["content"][0] == {"type": "text", "text": "Fetching the forecast."}
@@ -253,3 +253,12 @@ def test_api_error_propagates_and_is_not_billed(env, tmp_path):
     with pytest.raises(anthropic.APIConnectionError):
         run(b, tmp_path, Refusing())
     assert not (tmp_path / "ledger.jsonl").exists() and not (tmp_path / "cache").exists()
+
+
+def test_thinking_blocks_and_tokens_are_kept():
+    from loadcast.copilot import _block
+    b = _block(NS(type="thinking", thinking="", signature="sig123"))
+    assert b == {"type": "thinking", "thinking": "", "signature": "sig123"}
+    assert _block(NS(type="redacted_thinking", data="xyz")) == {"type": "redacted_thinking", "data": "xyz"}
+    u = usage_dict({**USAGE, "output_tokens_details": {"thinking_tokens": 250}})
+    assert u["thinking_tokens"] == 250 and usage_dict(USAGE)["thinking_tokens"] == 0

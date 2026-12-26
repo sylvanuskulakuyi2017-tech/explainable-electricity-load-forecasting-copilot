@@ -81,7 +81,8 @@ class EvidenceStore:
     def _header(self, rec: dict, day: str) -> dict:
         row = self.index[self.index["forecast_day"] == day].iloc[0]
         return {"forecast_id": rec["forecast_id"], "forecast_day": rec["forecast_day"], "issue_time": rec["issue_time"],
-                "information_cutoff": rec["information_cutoff"], "model": rec["model"]["name"],
+                "information_cutoff": rec["information_cutoff"], "horizon_hours": rec["horizon_hours"],
+                "model": rec["model"]["name"], "model_definition": rec["model"]["definition"],
                 "record_version": rec["record_version"], "units": rec["units"],
                 "source": {"file": f"evidence/{row.file}", "sha256": row.sha256}}
 
