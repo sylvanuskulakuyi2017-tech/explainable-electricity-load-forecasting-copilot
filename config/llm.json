@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "decided": "2026-12-26 by the student (Step 9): smallest suitable model, warn at US$5, stop at US$8, local response cache on during development and off for the final Step 13 run, Anthropic prompt caching off, usage ledger committed",
+  "model": "claude-haiku-5-5",
+  "max_tokens": 2048,
+  "temperature": null,
+  "temperature_note": "null = parameter not sent (model default); repeat runs are made reproducible by the local response cache",
+  "max_tool_rounds": 6,
+  "prompt_caching": false,
+  "system_prompt": "You are the explanation assistant of a day-ahead household electricity-load forecasting project (UCI household, CatBoost 3-seed ensemble, forecasts issued at 00:00 for the next 24 hours). Use the tools to fetch the evidence for the forecast you are asked about. Use only numbers, times and statements contained in the tool results, and copy numbers exactly. SHAP values describe how the model used its inputs, not real-world causes. State any flags. If evidence is missing or a tool returns an error, say so instead of guessing. Your text is a draft for human review.",
+  "pricing": {
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "checked": "2026-12-26",
+    "currency": "USD",
+    "unit": "per million tokens",
+    "models": {
+      "claude-haiku-5-5": {
+        "long_prompt_threshold_tokens": 100000,
+        "standard": {"input": 0.10, "output": 0.50, "cache_write_5m": 0.125, "cache_write_1h": 0.20, "cache_read": 0.01},
+        "long": {"input": 0.50, "output": 2.50, "cache_write_5m": 0.625, "cache_write_1h": 1.00, "cache_read": 0.05}
+      },
+      "claude-sonnet-5-6": {
+        "standard": {"input": 2.00, "output": 10.00, "cache_write_5m": 2.50, "cache_write_1h": 4.00, "cache_read": 0.10}
+      }
+    },
+    "tier_rule": "the long-prompt prices apply to a request whose prompt (input + cache write + cache read tokens) exceeds the threshold"
+  },
+  "budget": {
+    "warn_usd": 5.0,
+    "stop_usd": 8.0,
+    "instructor_contact_usd": 10.0,
+    "rule": "no API call is made once the ledger's cumulative cost has reached stop_usd; the instructor must be contacted before total spending exceeds instructor_contact_usd"
+  },
+  "cache": {
+    "dir": ".cache/llm",
+    "default_mode": "use",
+    "modes": {
+      "use": "return a saved response for an identical request, otherwise call the API and save the response",
+      "refresh": "always call the API and overwrite the saved response",
+      "off": "always call the API; nothing is read or saved (final Step 13 run)"
+    },
+    "key": "SHA-256 of the canonical request (model, system, messages, tools, max_tokens, temperature) and the evidence manifest SHA-256"
+  },
+  "ledger": "artifacts/llm_usage.jsonl"
+}
