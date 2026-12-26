@@ -439,3 +439,58 @@ and track cumulative token use and cost.
 
 **Accepted / changed by me:** *(fill in)*
 **Commit:** cd1d92b
+
+## Step 10 — Agent Skill (forecast-report)
+
+**Date:** 2026-12-26
+**Tool:** Claude (Anthropic), chat
+
+**Task:** Write a domain-specific SKILL.md (S1–S10): a fixed report format with nine sections, the evidence
+each section needs, units, rounding, limitations, handling of missing inputs, no unsupported claims,
+human oversight, and an application that really loads and uses the skill.
+
+**My decisions:**
+- My requirements S1–S10 and the nine report sections.
+- I adopted Claude's corrections and recommendations:
+  - "sum of hourly forecasts" instead of "energy", with the under-forecast caveat in the same sentence;
+  - one residual sign convention (actual − forecast);
+  - the band described as the empirical 10–90% validation band (nominal 80%), with no test-period coverage;
+  - a closed list R1–R4 of recommendations;
+  - a provenance block added by the application;
+  - the skill loaded into the system prompt;
+  - an evidence tag after every number;
+  - about 500 words;
+  - output written by scripts/explain_forecast.py.
+
+**AI contribution:**
+- Wrote skills/forecast-report/SKILL.md (v1.0.0), src/loadcast/skill.py (loading and checking the skill,
+  the system prompt, the structure check, the provenance block), scripts/explain_forecast.py,
+  tests/test_skill.py and docs/agent_skill.md.
+- Wired the skill into copilot.py: the skill's name, version and SHA-256 are recorded in every result,
+  and a changed skill changes the cache key.
+- Added horizon_hours and model_definition to the MCP tool header; the MCP prompt now points to the skill.
+- Tested on synthetic evidence with a fake client (151 tests in total).
+
+**Failure and correction:**
+- First live run: all 3 reports stopped at max_tokens (205, 23 and 0 words).
+  Cause: Haiku 5.5 thinks adaptively when the thinking field is omitted; the thinking is hidden and counts
+  toward max_tokens.
+  Fix (config/llm.json 1.2.0): thinking disabled, max_tokens 4000, thinking tokens recorded in the ledger.
+  Evidence: reports/failure_cases/step10_thinking_budget/ (commit 5c83db2).
+- A tag error for {caveats[2]} came from Claude's checker bug: caveats were checked against a subset list.
+  Fixed: flags and caveats are checked against the forecast tool's full lists.
+
+**Checks / results (my run):**
+- 42/42 Step 9–10 tests passed; the full suite (149) passed before the fix.
+- Second live run, days 2010-04-24, 2010-11-25 and 2010-08-30 (the first day with MISSING_FIELD):
+  all 3 structure checks passed, thinking 0, US$0.009782.
+- Cumulative API cost: US$0.021146 (14 API calls).
+
+**Failure cases found in the passing drafts (for R8, to fix in skill v1.1):**
+- Malformed tags "{forecast_kw, peak_time}" and "{forecast_day: 2010-11-25}" were not detected.
+- R2′ was wrongly skipped for a 7-day mean residual of −0.003 kW ("not negative under a strict reading").
+- Garbled wording ("80% nominal coverage%"), an unsupported judgement ("so uncertainty is wide"),
+  and lengths of 665–690 words against the guide of about 500.
+
+**Accepted / changed by me:** *(fill in)*
+**Commits:** 5c83db2 (failure case), 3258d04 (Step 10)
