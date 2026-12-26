@@ -388,4 +388,54 @@ to give the copilot access to the forecasts and their evidence.
 - 86 Pandas4Warning messages (dayofweek deprecated). They do not change results. trees.py is not edited,
   because it is part of the frozen pipeline; pin pandas<4 at Step 16 and record this as a known limitation.
 **Accepted / changed by me:** *()*
-**Commits:** *(confirm)*
+## Step 9 — Claude API connection
+
+**Date:** 2026-12-26
+**Tool:** Claude (Anthropic), chat
+
+**Task:** Call Claude from the project's Python code, route its tool requests through the MCP client
+and return the structured evidence; use the smallest suitable model, cache development responses,
+and track cumulative token use and cost.
+
+**My decisions:**
+- Model claude-haiku-5-5, the smallest current model.
+- Budget guard: warning at US$5; no API call once US$8 is reached, so there is a margin before the US$10 point where I must contact the instructor.
+- Local response cache on during development, off for the final Step 13 run; cache folder not committed.
+- Anthropic prompt caching off.
+- Usage ledger committed as cost evidence.
+
+**AI contribution:**
+- Checked the current models and prices in the Anthropic docs (2026-12-26) and proposed the five settings above.
+- Wrote config/llm.json, src/loadcast/llm.py, src/loadcast/copilot.py, scripts/ask_claude.py, scripts/llm_usage.py,
+  tests/test_copilot.py and docs/claude_api.md, and updated .env.example.
+- How it works:
+  - copilot.py starts the MCP server and gives its 3 tools to Claude.
+  - Each tool request goes through the MCP client; results go back as JSON, tool errors as errors.
+  - At most 6 rounds of tool calls.
+  - It returns the text, the structured evidence exactly as served, and the record's SHA-256.
+- Cost is worked out from each response's token counts using the price table, including the long-prompt
+  price tier above 100k tokens.
+- Cache key: SHA-256 of the full request plus the evidence manifest hash, so a changed prompt or changed evidence makes a new call.
+- The ledger holds token counts and costs only; no prompts, responses or key.
+- 14 tests with a scripted fake Claude client (no key, no cost) and the real MCP server, on synthetic evidence.
+
+**AI errors or corrections:**
+- Exceptions raised inside the MCP client came out wrapped in an ExceptionGroup; they are now unwrapped.
+- If the shell had an empty ANTHROPIC_API_KEY, the key in .env was ignored. Fixed, with clearer key error messages.
+- An API refusal printed a long traceback; it now stops with a short message (exit code 3).
+
+**Checks / results (my run):**
+- 14/14 tests passed.
+- First live attempt refused (HTTP 400, low credit balance): not billed, not in the ledger. Credit added.
+- Live smoke test, 2010-04-24: Claude asked for all 3 tools in one round; evidence source
+  evidence/test/2010-04-24.json, SHA-256 61da7b79e070…; 2 API calls, 8,221 input and 1,705 output tokens,
+  US$0.001675.
+- Repeat runs fully from the cache (2 hits, US$0).
+- Draft headline numbers match the record (peak 1.18 kW at 10:00, BAND_CLIPPED_AT_ZERO,
+  28-day window incomplete with 26 days).
+- Wording problems found, to be fixed by the Step 10 Agent Skill:
+  - residuals (actual − predicted) and the validation bias are given with opposite signs in one sentence;
+  - the sum of hourly forecasts is shown among the headline numbers as "Energy".
+
+**Accepted / changed by me:** *(fill in)*
+**Commit:** cd1d92b
