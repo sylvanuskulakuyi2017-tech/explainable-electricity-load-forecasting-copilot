@@ -492,5 +492,91 @@ human oversight, and an application that really loads and uses the skill.
 - Garbled wording ("80% nominal coverage%"), an unsupported judgement ("so uncertainty is wide"),
   and lengths of 665–690 words against the guide of about 500.
 
-**Accepted / changed by me:** *(fill in)*
+**Accepted / changed by me:** *()*
 **Commits:** 5c83db2 (failure case), 3258d04 (Step 10)
+
+## 2026-12-27: Step 11, explainer and reviewer agents (R4) (Claude, `claude-opus-5-5`)
+
+**Task:** Implement R4 (Course 9) from my document LoadCast_AI_Step_11_Requirements.docx: two separately
+traceable Claude calls with distinct instructions (explainer and reviewer), preserved originals,
+structured findings, no publishing by either agent, acceptance tests T01–T15.
+
+**Models called by the system in this step:**
+- `claude-haiku-5-5`: explainer, and reviewer in the first three runs.
+- `claude-sonnet-5-6`: reviewer in the comparison runs.
+
+**My decisions:**
+- My requirements document (roles, workflow, statuses, endpoints, tests T01–T15).
+- Adopted Claude's corrections:
+  - "energy" → "sum of hourly forecasts";
+  - no "residual coverage";
+  - forecast_id is catboost_ensemble_<day>;
+  - human_approval_required / published are set by the application;
+  - BLOCKED for a failed review is decided by the application;
+  - the reviewer gets the stored evidence and no tools;
+  - an application-level injection scan.
+- Tested option 1 (each finding must name a rule), then compared Haiku and Sonnet as reviewer.
+- Keep both reviewer models (to confirm: the default reviewer, and running both in Step 13).
+- Step 11B (dashboard, /api/chat) moved to after Step 14.
+
+**AI contribution:**
+- Wrote:
+  - src/loadcast/agents/ (schemas, store, explainer, reviewer, orchestrator, controlled);
+  - prompts/explainer.md and prompts/reviewer.md;
+  - config/agents.json;
+  - scripts/run_agents.py;
+  - tests/test_agents.py;
+  - docs/agents.md.
+- Refactored copilot.py into a shared CallContext (cache, budget guard, ledger with a role field).
+- Versioned write-once store:
+  - original v1 read-only;
+  - each review bound to the draft and evidence SHA-256;
+  - per-call trace without prompts or key;
+  - publish() always denied and the attempt recorded.
+- Reviewer output as structured JSON (output_config.format), validated again by the application.
+- Controlled examples generated from the evidence (T01 clean, T04–T11 injected errors).
+- Skill 1.1.0 → 1.3.0:
+  - malformed tags and tags naming whole lists refused;
+  - exact sign rule (−0.003 is negative);
+  - no judgement words;
+  - at most 600 words;
+  - a copied caveat needs one tag.
+- `--cache replay` with the archived skill 1.0.0 and settings, to replay the Step 10 failure at US$0.
+- Per-model settings (Sonnet 5.6 needs adaptive thinking with effort low).
+- 192 tests on synthetic data with a fake client.
+
+**Failure cases found (for R8):**
+1. Reviewer false positives: the first run listed confirmations as findings ("No change required"),
+   11 findings on the correct draft T01. Fix: checks_passed field, non-findings, and each finding must name a rule.
+2. Reviewer cut off: T11 stopped at max_tokens 3000 → BLOCKED (the application had already flagged the
+   injection). Fix: max_tokens 6000 and shorter output.
+3. Wrong model setting: all 9 Sonnet 5.6 calls refused (HTTP 400, thinking disabled not supported);
+   not billed; the system failed closed (all BLOCKED). Fix: model_settings.
+4. Explainer tags naming whole lists ({caveats}, {flags}, one tag for 5 hours), accepted by the
+   Step 10 check. Fix: the check refuses them.
+5. Explainer draft 2010-11-25: judgement wording ("by a negligible amount"), and R2′ described as
+   "not applicable" and then applied. Both correctly found by the reviewer.
+6. Claude's reference draft had 2 real errors that the reviewer found (28-day window not stated as
+   incomplete; sensitivity limits paraphrased). Fixed in controlled.py.
+
+**Checks / results (my runs):**
+- 184 → 192 tests passed.
+- Live explainer + reviewer: RPT-2010-04-24-49334f65, RPT-2010-11-25-8b695038 (REVISION_REQUIRED, unpublished).
+- Publication attempt from the CLI: denied (published: false).
+- Step 10 failure replayed from the cache at US$0.
+- Controlled reviewer runs (2010-04-24):
+
+  | Run | Reviewer | Passed | False findings on T01 | Cost |
+  |---|---|---|---|---|
+  | 20261227T100352_0aa446 | claude-haiku-5-5 | 7/9 | 11 | |
+  | 20261227T102310_5a2db5 | claude-haiku-5-5 | 8/9 | 7 | |
+  | 20261227T105927_01b640 | claude-haiku-5-5 | 8/9 | 2 | US$0.023 |
+  | 20261227T110101_fd67ee | claude-sonnet-5-6 | refused (HTTP 400) | — | US$0 |
+  | 20261227T111302_8bf03e | claude-sonnet-5-6 | 9/9 | 0 | US$0.441 |
+
+- Caveat: the reviewer prompt was tuned on T01's false findings, so T01 is not an independent
+  precision test; Step 13 measures precision on 30 new drafts.
+- Cumulative API cost: US$0.542213 (56 API calls).
+
+**Accepted / changed by me:** *()*
+**Commits:** *(checkpoint)*, *(per-model settings and reviewer comparison)*, 4d197db
