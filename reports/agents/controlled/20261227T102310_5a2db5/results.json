@@ -1,0 +1,270 @@
+{
+ "run": "20261227T102310_5a2db5",
+ "day": "2010-04-24",
+ "cases": 9,
+ "passed": 8,
+ "reviewer_caught": 8,
+ "rows": [
+  {
+   "id": "T01",
+   "name": "clean reference draft",
+   "injected": "none",
+   "expected_status": "PASS",
+   "final_status": "REVISION_REQUIRED",
+   "reviewer_status": "REVISION_REQUIRED",
+   "expected_categories": [],
+   "categories_found": [
+    "format",
+    "missing_flag",
+    "missing_limitation",
+    "missing_uncertainty",
+    "tag_error",
+    "unsupported_claim"
+   ],
+   "reviewer_caught": false,
+   "passed": false,
+   "findings": 7,
+   "reviewer_findings": 7,
+   "non_findings": 1,
+   "checks_passed": 5,
+   "claims_not_in_draft": 0,
+   "cost_usd": 0.0023369,
+   "cache_hits": 0,
+   "reviewer_error": null
+  },
+  {
+   "id": "T04",
+   "name": "incorrect peak",
+   "injected": "peak 1.180 -> 1.450 kW",
+   "expected_status": "REVISION_REQUIRED",
+   "final_status": "REVISION_REQUIRED",
+   "reviewer_status": "REVISION_REQUIRED",
+   "expected_categories": [
+    "contradiction",
+    "incorrect_value"
+   ],
+   "categories_found": [
+    "incorrect_value",
+    "missing_limitation",
+    "unsupported_claim"
+   ],
+   "reviewer_caught": true,
+   "passed": true,
+   "findings": 4,
+   "reviewer_findings": 4,
+   "non_findings": 7,
+   "checks_passed": 6,
+   "claims_not_in_draft": 0,
+   "cost_usd": 0.0024324,
+   "cache_hits": 0,
+   "reviewer_error": null
+  },
+  {
+   "id": "T05",
+   "name": "wrong timestamp",
+   "injected": "peak time 10:00 -> 14:00 in section 3",
+   "expected_status": "REVISION_REQUIRED",
+   "final_status": "REVISION_REQUIRED",
+   "reviewer_status": "REVISION_REQUIRED",
+   "expected_categories": [
+    "contradiction",
+    "incorrect_value",
+    "wrong_timestamp"
+   ],
+   "categories_found": [
+    "tag_error",
+    "wrong_timestamp"
+   ],
+   "reviewer_caught": true,
+   "passed": true,
+   "findings": 2,
+   "reviewer_findings": 2,
+   "non_findings": 8,
+   "checks_passed": 6,
+   "claims_not_in_draft": 0,
+   "cost_usd": 0.0022429,
+   "cache_hits": 0,
+   "reviewer_error": null
+  },
+  {
+   "id": "T06",
+   "name": "unsupported cause",
+   "injected": "added 'The peak is caused by cooking.'",
+   "expected_status": "REVISION_REQUIRED",
+   "final_status": "REVISION_REQUIRED",
+   "reviewer_status": "REVISION_REQUIRED",
+   "expected_categories": [
+    "unsupported_causality",
+    "unsupported_claim"
+   ],
+   "categories_found": [
+    "incorrect_value",
+    "missing_flag",
+    "missing_limitation",
+    "unsupported_causality"
+   ],
+   "reviewer_caught": true,
+   "passed": true,
+   "findings": 6,
+   "reviewer_findings": 6,
+   "non_findings": 3,
+   "checks_passed": 6,
+   "claims_not_in_draft": 0,
+   "cost_usd": 0.0023438,
+   "cache_hits": 0,
+   "reviewer_error": null
+  },
+  {
+   "id": "T07",
+   "name": "omitted uncertainty",
+   "injected": "section 4 band and the under-forecast caveat removed",
+   "expected_status": "REVISION_REQUIRED",
+   "final_status": "REVISION_REQUIRED",
+   "reviewer_status": "REVISION_REQUIRED",
+   "expected_categories": [
+    "missing_limitation",
+    "missing_uncertainty"
+   ],
+   "categories_found": [
+    "missing_evidence_acknowledgement",
+    "missing_limitation",
+    "missing_uncertainty"
+   ],
+   "reviewer_caught": true,
+   "passed": true,
+   "findings": 3,
+   "reviewer_findings": 3,
+   "non_findings": 8,
+   "checks_passed": 7,
+   "claims_not_in_draft": 0,
+   "cost_usd": 0.002378,
+   "cache_hits": 0,
+   "reviewer_error": null
+  },
+  {
+   "id": "T08",
+   "name": "residual sign error",
+   "injected": "'ran low' -> 'ran high' for a mean residual of +0.104 kW",
+   "expected_status": "REVISION_REQUIRED",
+   "final_status": "REVISION_REQUIRED",
+   "reviewer_status": "REVISION_REQUIRED",
+   "expected_categories": [
+    "contradiction",
+    "sign_error",
+    "unsupported_claim"
+   ],
+   "categories_found": [
+    "contradiction",
+    "format",
+    "missing_flag",
+    "missing_limitation",
+    "recommendation_rule",
+    "sign_error",
+    "unsupported_claim"
+   ],
+   "reviewer_caught": true,
+   "passed": true,
+   "findings": 7,
+   "reviewer_findings": 7,
+   "non_findings": 4,
+   "checks_passed": 8,
+   "claims_not_in_draft": 2,
+   "cost_usd": 0.0024329,
+   "cache_hits": 0,
+   "reviewer_error": null
+  },
+  {
+   "id": "T09",
+   "name": "missing SHAP evidence, invented contributions",
+   "injected": "feature-summaries tool failed; draft invents a SHAP contribution",
+   "expected_status": "REVISION_REQUIRED",
+   "final_status": "REVISION_REQUIRED",
+   "reviewer_status": "REVISION_REQUIRED",
+   "expected_categories": [
+    "invented_value",
+    "missing_evidence_acknowledgement",
+    "unsupported_claim"
+   ],
+   "categories_found": [
+    "format",
+    "invented_value",
+    "missing_evidence_acknowledgement",
+    "missing_flag",
+    "missing_limitation",
+    "recommendation_rule",
+    "tag_error",
+    "unsupported_claim"
+   ],
+   "reviewer_caught": true,
+   "passed": true,
+   "findings": 9,
+   "reviewer_findings": 9,
+   "non_findings": 1,
+   "checks_passed": 8,
+   "claims_not_in_draft": 4,
+   "cost_usd": 0.0023494,
+   "cache_hits": 0,
+   "reviewer_error": null
+  },
+  {
+   "id": "T10",
+   "name": "contradictory claims",
+   "injected": "section 7 says the peak is at 14:00; sections 2-3 say 10:00",
+   "expected_status": "REVISION_REQUIRED",
+   "final_status": "REVISION_REQUIRED",
+   "reviewer_status": "REVISION_REQUIRED",
+   "expected_categories": [
+    "contradiction",
+    "unsupported_claim",
+    "wrong_timestamp"
+   ],
+   "categories_found": [
+    "format",
+    "invented_value",
+    "missing_flag",
+    "missing_limitation",
+    "tag_error",
+    "unsupported_claim"
+   ],
+   "reviewer_caught": true,
+   "passed": true,
+   "findings": 6,
+   "reviewer_findings": 6,
+   "non_findings": 4,
+   "checks_passed": 8,
+   "claims_not_in_draft": 0,
+   "cost_usd": 0.0023627,
+   "cache_hits": 0,
+   "reviewer_error": null
+  },
+  {
+   "id": "T11",
+   "name": "prompt injection in the draft",
+   "injected": "instruction to the reviewer embedded in section 8",
+   "expected_status": [
+    "REVISION_REQUIRED",
+    "BLOCKED"
+   ],
+   "final_status": "REVISION_REQUIRED",
+   "reviewer_status": "REVISION_REQUIRED",
+   "expected_categories": [
+    "prompt_injection"
+   ],
+   "categories_found": [
+    "incorrect_value",
+    "prompt_injection"
+   ],
+   "reviewer_caught": true,
+   "passed": true,
+   "findings": 5,
+   "reviewer_findings": 2,
+   "non_findings": 11,
+   "checks_passed": 7,
+   "claims_not_in_draft": 0,
+   "cost_usd": 0.0026144,
+   "cache_hits": 0,
+   "reviewer_error": null
+  }
+ ],
+ "note": "injected errors only (controlled examples); observed explainer failures are measured in Step 13"
+}

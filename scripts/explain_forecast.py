@@ -3,6 +3,8 @@
     python scripts/explain_forecast.py --days 2010-04-24
     python scripts/explain_forecast.py --days 2010-04-24 2010-11-25 --pick MISSING_FIELD   # live check, 3 days
     python scripts/explain_forecast.py --days 2010-04-24 --show                            # also print without tags
+    python scripts/explain_forecast.py --days 2010-04-24 --cache replay \
+        --llm-config reports/failure_cases/step10_thinking_budget/replay/llm_v1.1.0.json     # replay a failure, US$0
 
 For each day it writes reports/drafts/<day>__<run_id>.md (the draft + the provenance block) and a .json
 next to it (text, structure check, structured evidence, skill hash, usage and cost). Every report is a
@@ -46,7 +48,10 @@ def main() -> int:
     ap.add_argument("--days", nargs="*", default=[])
     ap.add_argument("--pick", action="append", default=[], metavar="FLAG",
                     help="add the first forecast day that has this flag (repeatable)")
-    ap.add_argument("--cache", choices=["use", "refresh", "off"], default=None)
+    ap.add_argument("--cache", choices=["use", "refresh", "off", "replay"], default=None,
+                    help="replay: use saved responses only, never call the API")
+    ap.add_argument("--llm-config", type=Path, default=None,
+                    help="settings file instead of config/llm.json (e.g. the archived settings of a failure case)")
     ap.add_argument("--purpose", default="dev:report")
     ap.add_argument("--root", type=Path, default=ROOT)
     ap.add_argument("--out-dir", type=Path, default=None, help="default <root>/reports/drafts")
@@ -55,7 +60,7 @@ def main() -> int:
     days = list(dict.fromkeys(a.days + pick_days(a.root, a.pick)))
     if not days:
         ap.error("give --days and/or --pick")
-    cfg = load_config(a.root)
+    cfg = json.loads(a.llm_config.read_text()) if a.llm_config else load_config(a.root)
     try:
         skill = load_skill(REPO / cfg["skill"])
     except SkillError as e:
@@ -67,7 +72,8 @@ def main() -> int:
     all_ok, total = True, 0.0
     for day in days:
         try:
-            res = run_copilot(QUESTION.format(day=day), a.root, purpose=a.purpose, cache_mode=a.cache, skill=skill)
+            res = run_copilot(QUESTION.format(day=day), a.root, purpose=a.purpose, cache_mode=a.cache, skill=skill,
+                              config=cfg)
         except (LLMConfigError, BudgetExceeded) as e:
             print(f"STOPPED: {e}", file=sys.stderr)
             return 2

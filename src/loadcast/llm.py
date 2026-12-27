@@ -115,7 +115,7 @@ class BudgetGuard:
 
 # -------------------------------------------------------------------- cache
 class ResponseCache:
-    MODES = ("use", "refresh", "off")
+    MODES = ("use", "refresh", "off", "replay")
 
     def __init__(self, directory: Path, mode: str = "use"):
         if mode not in self.MODES:
@@ -126,13 +126,13 @@ class ResponseCache:
         return self.dir / key[:2] / f"{key}.json"
 
     def get(self, key: str):
-        if self.mode != "use":
+        if self.mode not in ("use", "replay"):
             return None
         p = self._p(key)
         return json.loads(p.read_text())["response"] if p.exists() else None
 
     def put(self, key: str, response: dict, meta: dict) -> None:
-        if self.mode == "off":
+        if self.mode in ("off", "replay"):
             return
         p = self._p(key)
         p.parent.mkdir(parents=True, exist_ok=True)

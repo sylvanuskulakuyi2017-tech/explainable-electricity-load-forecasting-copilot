@@ -26,6 +26,8 @@ FLAGS = ["BAND_CLIPPED_AT_ZERO", "FORECAST_OUTSIDE_OWN_BAND", "NEGATIVE_FORECAST
 FORBIDDEN = {"daily energy": "the sum of hourly forecasts must not be called daily energy",
              "expected energy": "the sum of hourly forecasts must not be called expected energy",
              "total consumption": "the sum of hourly forecasts must not be called total consumption"}
+JUDGEMENT_WORDS = ["wide", "narrow", "large", "small", "significant", "strong", "weak", "close to actual"]
+BRACE_RE = re.compile(r"\{[^{}]*\}")
 SEG = r"[A-Za-z_][A-Za-z0-9_]*(?:\[\d+\])*"
 TAG_RE = re.compile(r"\{(" + SEG + r"(?:\." + SEG + r")*)\}")
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -149,7 +151,7 @@ def strip_tags(text: str) -> str:
 
 
 # ------------------------------------------------------------------ report check
-def check_report(text: str, evidence: list[dict], max_words: int = 550) -> dict:
+def check_report(text: str, evidence: list[dict], max_words: int = 600, hard_max_words: int = 700) -> dict:
     errors, warnings = [], []
     t = (text or "").strip()
     forecast_ok = any(e["tool"] == "forecast" and not e["is_error"] for e in evidence)
@@ -189,13 +191,29 @@ def check_report(text: str, evidence: list[dict], max_words: int = 550) -> dict:
     for phrase, why in FORBIDDEN.items():
         if phrase in low:
             errors.append(f"forbidden wording '{phrase}': {why}")
+    malformed = sorted({m for m in BRACE_RE.findall(t) if not TAG_RE.fullmatch(m)})
+    if malformed:
+        errors.append(f"{len(malformed)} malformed evidence tag(s) (a tag holds exactly one field path): "
+                      + ", ".join(malformed[:6]))
+    rest = BRACE_RE.sub("", t)
+    if "{" in rest or "}" in rest:
+        errors.append("unmatched curly brace")
+    for wd in JUDGEMENT_WORDS:
+        if re.search(r"\b" + re.escape(wd) + r"\b", low):
+            warnings.append(f"judgement word '{wd}' (the skill asks for values, not judgements)")
     ev = merge_evidence(evidence)
     unknown = sorted({p for p in tags if resolve(p, ev) is _MISSING})
     if unknown:
         errors.append(f"{len(unknown)} evidence tag(s) do not name a field of the tool results: " + ", ".join(unknown[:8]))
+    nonscalar = sorted({p for p in tags if p not in unknown and isinstance(resolve(p, ev), (list, dict))})
+    if nonscalar:
+        errors.append(f"{len(nonscalar)} evidence tag(s) name a whole list or object instead of one value: "
+                      + ", ".join(nonscalar[:8]))
     words = len(re.findall(r"\S+", "\n".join(l for l in strip_tags(t).splitlines() if not l.startswith("#"))))
-    if words > max_words:
-        warnings.append(f"report has {words} words (guide: about 500)")
+    if words > hard_max_words:
+        errors.append(f"report has {words} words (limit {max_words}; refused above {hard_max_words})")
+    elif words > max_words:
+        warnings.append(f"report has {words} words (limit {max_words})")
     if not tags:
         errors.append("the report has no evidence tags")
     return {"ok": not errors, "kind": "report", "errors": errors, "warnings": warnings, "words": words,

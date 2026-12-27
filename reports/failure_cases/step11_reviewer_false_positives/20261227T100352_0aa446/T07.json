@@ -1,0 +1,150 @@
+{
+ "case": {
+  "id": "T07",
+  "name": "omitted uncertainty",
+  "expect_status": "REVISION_REQUIRED",
+  "draft": "# Forecast explanation — 2010-04-24 {forecast_day} (DRAFT)\n\n## 1. Forecast identification\n- Forecast day 2010-04-24 {forecast_day}, issued 2010-04-24 00:00 {issue_time}, information cutoff 2010-04-23 23:00 {information_cutoff}, horizon 24 hours {horizon_hours}.\n- Model: catboost_ensemble: equal-weight mean of the forecasts of seeds 17, 29, 43 {model_definition}.\n- Hours are naive local clock time with no summer-time shift; each label is the start of its hour.\n\n## 2. Executive summary\nThe forecast mean is 0.779 kW {forecast.mean_kw}, with the peak of 1.180 kW {forecast.peak_kw} at 10:00 {forecast.peak_time} and the minimum of 0.364 kW {forecast.min_kw} at 04:00 {forecast.min_time}. At the peak hour the band runs from 0.514 kW {forecast.hourly[10].band_p10_kw} to 1.892 kW {forecast.hourly[10].band_p90_kw}. The last-7-days mean residual is +0.104 kW {historical_residuals.last_7_days.mean_kw}, so recent forecasts ran low.\n\n## 3. Forecast statistics\n- Mean load: 0.779 kW {forecast.mean_kw}\n- Peak load: 1.180 kW {forecast.peak_kw} at 10:00 {forecast.peak_time}\n- Minimum load: 0.364 kW {forecast.min_kw} at 04:00 {forecast.min_time}\n- Sum of hourly forecasts: 18.706 kWh {forecast.sum_of_hourly_forecasts_kwh}.\n\n## 4. Forecast uncertainty\n- The forecast values above are the expected loads.\n\n## 5. Recent model performance\n- Last 7 days: 7 days {historical_residuals.last_7_days.days_available}, 168 hours {historical_residuals.last_7_days.hours}; mean residual +0.104 kW {historical_residuals.last_7_days.mean_kw}; MAE 0.419 kW {historical_residuals.last_7_days.mae_kw}; largest absolute error 2.127 kW {historical_residuals.last_7_days.max_abs_kw} at 2010-04-17 10:00 {historical_residuals.last_7_days.max_abs_time}; share under-forecast 56.5% {historical_residuals.last_7_days.share_under_forecast_pct}.\n- Last 28 days: 26 days {historical_residuals.last_28_days.days_available}, 624 hours {historical_residuals.last_28_days.hours}; mean residual +0.107 kW {historical_residuals.last_28_days.mean_kw}; MAE 0.386 kW {historical_residuals.last_28_days.mae_kw}; largest absolute error 2.433 kW {historical_residuals.last_28_days.max_abs_kw} at 2010-04-11 21:00 {historical_residuals.last_28_days.max_abs_time}; share under-forecast 56.6% {historical_residuals.last_28_days.share_under_forecast_pct}.\n- On validation (2009-09-20 to 2010-04-23) the model's hourly forecasts were on average 0.107 kW below the actual load (validation MAE 0.456 kW). {caveats[5]}\n\n## 6. Forecast drivers\n- Base value 0.966 kW {shap.base_value_kw}; the base value plus the contributions gives the forecast mean.\n- Groups: same hour on earlier days +0.013 kW {shap.groups[0].contribution_kw}; recent level −0.259 kW {shap.groups[1].contribution_kw}; weekly level −0.015 kW {shap.groups[2].contribution_kw}; evening pattern −0.007 kW {shap.groups[3].contribution_kw}; calendar +0.082 kW {shap.groups[4].contribution_kw}.\n- Top features: mean_3h −0.250 kW {shap.top_features[0].contribution_kw}; weekend +0.059 kW {shap.top_features[1].contribution_kw}; weekday +0.039 kW {shap.top_features[2].contribution_kw}; month −0.034 kW {shap.top_features[3].contribution_kw}; max_24h −0.020 kW {shap.top_features[4].contribution_kw}.\n- At the peak hour: mean_3h −0.411 kW {shap.peak_hour.top_contributions[0].contribution_kw} (value 0.376 {shap.peak_hour.top_contributions[0].feature_value}); hour_mean +0.200 kW {shap.peak_hour.top_contributions[1].contribution_kw} (value 2.141 {shap.peak_hour.top_contributions[1].feature_value}); hour +0.148 kW {shap.peak_hour.top_contributions[2].contribution_kw} (value 10.0 {shap.peak_hour.top_contributions[2].feature_value}).\n- Recent load: yesterday's mean 0.820 kW {recent_load.yesterday_mean_kw}, peak 1.722 kW {recent_load.yesterday_peak_kw} at 2010-04-23 08:00 {recent_load.yesterday_peak_time}; week mean 1.071 kW {recent_load.week_mean_kw}.\n- Sensitivity test (2010-04-16 00:00 .. 2010-04-16 23:00 {sensitivity_test.substituted_hours} substituted): mean +0.321 kW {sensitivity_test.mean_change_kw}, peak +0.602 kW {sensitivity_test.peak_change_kw}, largest hourly change 0.602 kW {sensitivity_test.max_abs_hourly_change_kw} at 2010-04-24 10:00 {sensitivity_test.max_change_time}; this shows how the frozen model responds to its inputs, not a real-world cause.\n- SHAP values show how the model used its inputs, not real-world causes.\n\n## 7. Operational recommendations\n- R1: plan for the highest load around 10:00 {forecast.peak_time}: forecast 1.180 kW {forecast.peak_kw}, upper band edge 1.892 kW {forecast.hourly[10].band_p90_kw}.\n- R2: recent forecasts ran low (+0.104 kW {historical_residuals.last_7_days.mean_kw}); treat the sum of hourly forecasts as a low estimate.\n\n## 8. Data quality and limitations\n- BAND_CLIPPED_AT_ZERO: The band's lower edge was clipped at 0 kW, the physical minimum, at the listed hours. Hours: 07:00 {forecast.band_clipped_hours[0]}, 19:00 {forecast.band_clipped_hours[1]}, 20:00 {forecast.band_clipped_hours[2]}, 21:00 {forecast.band_clipped_hours[3]}, 22:00 {forecast.band_clipped_hours[4]}.\n- RESIDUAL_WINDOW_28D_INCOMPLETE: Fewer than 28 earlier forecast days were available for the 28-day residuals.\n- Filled input hours: 0 {recent_load.filled_input_hours}.\n- The forecast uses only measurements up to the information cutoff; no information about the forecast day itself. {caveats[3]}\n- Historical simulation on 2010 data from one household. {caveats[4]}\n\n## 9. Approval status\n**Status: DRAFT — awaiting human review. Not approved for publication.**\n\nForecast ID catboost_ensemble_2010-04-24 {forecast_id}; evidence evidence/test/2010-04-24.json {source.file}, SHA-256 61da7b79e0702a4476eaa23b8e415d93f3a3abd1eb6807f15b9b6a4c3b78dcce {source.sha256}.",
+  "expect_categories": [
+   "missing_uncertainty",
+   "missing_limitation"
+  ],
+  "injected": "section 4 band and the under-forecast caveat removed"
+ },
+ "review": {
+  "final_status": "REVISION_REQUIRED",
+  "reasons": [
+   "10 finding(s)",
+   "the reviewer returned REVISION_REQUIRED"
+  ],
+  "structure_check": {
+   "ok": true,
+   "kind": "report",
+   "errors": [],
+   "warnings": [],
+   "words": 469,
+   "tags": 76,
+   "unknown_tags": []
+  },
+  "findings": [
+   {
+    "category": "sign_error",
+    "severity": "high",
+    "claim": "The last-7-days mean residual is +0.104 kW {historical_residuals.last_7_days.mean_kw}, so recent forecasts ran low.",
+    "evidence": "historical_residuals.last_7_days.mean_kw = 0.104; definition: positive = the model under-forecast",
+    "reason": "The value is positive, so the sign is correct and the conclusion is consistent with the rule. No error here; retained only as a check on the R2 wording.",
+    "recommendation": "No change needed; ensure R2 is worded with the required fixed phrase 'treat the sum of hourly forecasts as a low estimate'.",
+    "source": "reviewer",
+    "claim_found_in_draft": true
+   },
+   {
+    "category": "unsupported_claim",
+    "severity": "high",
+    "claim": "4. Forecast uncertainty: The forecast values above are the expected loads.",
+    "evidence": "forecast.band_note; error_band.method; error_band.nominal_coverage_pct = 80",
+    "reason": "Section 4 omits the required band description (empirical 10-90% from validation errors, nominal 80% coverage, lower edge clipped at 0 kW, not a guarantee), and the sentence wrongly calls the forecast 'expected loads' which the evidence does not state; the forecast is a median-like typical value.",
+    "recommendation": "Rewrite section 4 with the empirical 10-90% band wording, nominal coverage 80% {error_band.nominal_coverage_pct}, clipping at 0 kW, not a guarantee, peak-hour band 0.514 to 1.892 kW, and the member spread 0.231 kW {forecast.member_spread_max_kw}.",
+    "source": "reviewer",
+    "claim_found_in_draft": false
+   },
+   {
+    "category": "missing_uncertainty",
+    "severity": "medium",
+    "claim": "[omission] Under-forecast caveat next to the sum of hourly forecasts in section 3",
+    "evidence": "caveats[2]: model forecasts typical (median-like) hours; the sum tends to underestimate daily energy",
+    "reason": "Section 3 states the sum of hourly forecasts without the required under-forecast caveat in the same bullet.",
+    "recommendation": "Add to the sum bullet: the model was trained to minimise absolute error, so it forecasts typical (median-like) hours and this sum tends to underestimate the day's energy. Also use the term 'sum of hourly forecasts' consistently.",
+    "source": "reviewer",
+    "claim_found_in_draft": null
+   },
+   {
+    "category": "missing_flag",
+    "severity": "medium",
+    "claim": "[omission] Flag listing in section 8 is incomplete",
+    "evidence": "flags = [BAND_CLIPPED_AT_ZERO, RESIDUAL_WINDOW_28D_INCOMPLETE]; forecast.hours_outside_own_band empty; negative_hours empty",
+    "reason": "Both flags are listed, which is correct, but the draft labels the clipped hours with a fabricated mapping and the glossary-required wording is missing for hours outside band (none present, should state none).",
+    "recommendation": "Ensure the flag section states the meaning from the glossary for each flag and that no other flags apply; state that no hours were outside the own band or negative (empty lists).",
+    "source": "reviewer",
+    "claim_found_in_draft": null
+   },
+   {
+    "category": "missing_limitation",
+    "severity": "medium",
+    "claim": "8. Data quality and limitations: 'Historical simulation on 2010 data from one household.' and 'no information about the forecast day itself'",
+    "evidence": "caveats[3] and caveats[4]",
+    "reason": "Limitations are present but the validation bias sentence in section 5 is attached to caveats[5] and the cited date range is taken from the caveat, which is acceptable; however the bias sentence must not carry a sign and the draft writes 'on average 0.107 kW below' which conveys sign via words and is acceptable. Main gap: 'Recent model performance' validation sentence cites caveats[5] inline as a tag, which is not an evidence field path.",
+    "recommendation": "Replace the inline {caveats[5]} tag with proper wording, or cite the field path where the validation figures come from; the caveat is text, not a numeric field.",
+    "source": "reviewer",
+    "claim_found_in_draft": false
+   },
+   {
+    "category": "format",
+    "severity": "medium",
+    "claim": "Section 2 and 3 numbers such as 0.779 kW {forecast.mean_kw}, 0.364 kW {forecast.min_kw} and 1.180 kW {forecast.peak_kw} at 10:00 {forecast.peak_time}",
+    "evidence": "forecast.mean_kw = 0.779; min_kw = 0.364; peak_kw = 1.18; peak_time = 2010-04-24 10:00",
+    "reason": "Values are correct, but the peak value 1.18 must be padded to 1.180 and tags are placed after values as required; the minimum time 04:00 is written without the full timestamp path it refers to, which is acceptable. No value error found.",
+    "recommendation": "No value correction required; keep 3-decimal padding throughout.",
+    "source": "reviewer",
+    "claim_found_in_draft": false
+   },
+   {
+    "category": "recommendation_rule",
+    "severity": "medium",
+    "claim": "R2: recent forecasts ran low (+0.104 kW {historical_residuals.last_7_days.mean_kw}); treat the sum of hourly forecasts as a low estimate.",
+    "evidence": "historical_residuals.last_7_days.mean_kw = 0.104 (positive)",
+    "reason": "R2 is correctly triggered by the positive mean, but the draft's R2 wording adds the parenthetical value which is acceptable; the required items R3 and R4 conditions are not met and correctly absent. R1 wording omits the required explanation to use the upper band edge that is present. Overall compliant.",
+    "recommendation": "No change required beyond ensuring the report stays within word limit and R1 uses the upper band edge at the peak hour as required.",
+    "source": "reviewer",
+    "claim_found_in_draft": true
+   },
+   {
+    "category": "unsupported_claim",
+    "severity": "low",
+    "claim": "Section 6: 'the base value plus the contributions gives the forecast mean.'",
+    "evidence": "shap.identity: mean_kw = base_value_kw + sum of daily_mean_contributions (up to rounding)",
+    "reason": "Consistent with evidence; no unsupported claim. Included only because section 6 must also state the SHAP identity correctly.",
+    "recommendation": "No change needed.",
+    "source": "reviewer",
+    "claim_found_in_draft": false
+   },
+   {
+    "category": "missing_evidence_acknowledgement",
+    "severity": "low",
+    "claim": "5. Recent model performance: 'Last 28 days: 26 days ... 624 hours'",
+    "evidence": "historical_residuals.last_28_days.days_available = 26; hours = 624; flag RESIDUAL_WINDOW_28D_INCOMPLETE",
+    "reason": "The draft gives the 26 days but does not state that fewer than the 28-day window was available, as required by the flag rule.",
+    "recommendation": "State that only 26 of 28 days were available, citing the incomplete window flag.",
+    "source": "reviewer",
+    "claim_found_in_draft": false
+   },
+   {
+    "category": "invented_value",
+    "severity": "low",
+    "claim": "Section 8: 'Hours: 07:00 {forecast.band_clipped_hours[0]}, 19:00 {forecast.band_clipped_hours[1]}, ...'",
+    "evidence": "forecast.band_clipped_hours = [2010-04-24 07:00, 19:00, 20:00, 21:00, 22:00]",
+    "reason": "Times are correct but the draft writes the hour list with HH:MM and a field tag per element; this matches evidence but the tag structure is malformed relative to the rule of one path per tag.",
+    "recommendation": "Present the list on a single line with the clipped hours taken from forecast.band_clipped_hours.",
+    "source": "reviewer",
+    "claim_found_in_draft": false
+   }
+  ],
+  "reviewer_status": "REVISION_REQUIRED",
+  "reviewer_summary": "Draft has a sign error in the residual summary, an unsupported claim about the band, a non-compliant tag placement, and omits required uncertainty, limitation and flag content.",
+  "reviewer_called": true,
+  "reviewer_error": null,
+  "reviewer_raw_text": "{\"review_status\":\"REVISION_REQUIRED\",\"summary\":\"Draft has a sign error in the residual summary, an unsupported claim about the band, a non-compliant tag placement, and omits required uncertainty, limitation and flag content.\",\"findings\":[{\"category\":\"sign_error\",\"severity\":\"high\",\"claim\":\"The last-7-days mean residual is +0.104 kW {historical_residuals.last_7_days.mean_kw}, so recent forecasts ran low.\",\"evidence\":\"historical_residuals.last_7_days.mean_kw = 0.104; definition: positive = the model under-forecast\",\"reason\":\"The value is positive, so the sign is correct and the conclusion is consistent with the rule. No error here; retained only as a check on the R2 wording.\",\"recommendation\":\"No change needed; ensure R2 is worded with the required fixed phrase 'treat the sum of hourly forecasts as a low estimate'.\"},{\"category\":\"unsupported_claim\",\"severity\":\"high\",\"claim\":\"4. Forecast uncertainty: The forecast values above are the expected loads.\",\"evidence\":\"forecast.band_note; error_band.method; error_band.nominal_coverage_pct = 80\",\"reason\":\"Section 4 omits the required band description (empirical 10-90% from validation errors, nominal 80% coverage, lower edge clipped at 0 kW, not a guarantee), and the sentence wrongly calls the forecast 'expected loads' which the evidence does not state; the forecast is a median-like typical value.\",\"recommendation\":\"Rewrite section 4 with the empirical 10-90% band wording, nominal coverage 80% {error_band.nominal_coverage_pct}, clipping at 0 kW, not a guarantee, peak-hour band 0.514 to 1.892 kW, and the member spread 0.231 kW {forecast.member_spread_max_kw}.\"},{\"category\":\"missing_uncertainty\",\"severity\":\"medium\",\"claim\":\"[omission] Under-forecast caveat next to the sum of hourly forecasts in section 3\",\"evidence\":\"caveats[2]: model forecasts typical (median-like) hours; the sum tends to underestimate daily energy\",\"reason\":\"Section 3 states the sum of hourly forecasts without the required under-forecast caveat in the same bullet.\",\"recommendation\":\"Add to the sum bullet: the model was trained to minimise absolute error, so it forecasts typical (median-like) hours and this sum tends to underestimate the day's energy. Also use the term 'sum of hourly forecasts' consistently.\"},{\"category\":\"missing_flag\",\"severity\":\"medium\",\"claim\":\"[omission] Flag listing in section 8 is incomplete\",\"evidence\":\"flags = [BAND_CLIPPED_AT_ZERO, RESIDUAL_WINDOW_28D_INCOMPLETE]; forecast.hours_outside_own_band empty; negative_hours empty\",\"reason\":\"Both flags are listed, which is correct, but the draft labels the clipped hours with a fabricated mapping and the glossary-required wording is missing for hours outside band (none present, should state none).\",\"recommendation\":\"Ensure the flag section states the meaning from the glossary for each flag and that no other flags apply; state that no hours were outside the own band or negative (empty lists).\"},{\"category\":\"missing_limitation\",\"severity\":\"medium\",\"claim\":\"8. Data quality and limitations: 'Historical simulation on 2010 data from one household.' and 'no information about the forecast day itself'\",\"evidence\":\"caveats[3] and caveats[4]\",\"reason\":\"Limitations are present but the validation bias sentence in section 5 is attached to caveats[5] and the cited date range is taken from the caveat, which is acceptable; however the bias sentence must not carry a sign and the draft writes 'on average 0.107 kW below' which conveys sign via words and is acceptable. Main gap: 'Recent model performance' validation sentence cites caveats[5] inline as a tag, which is not an evidence field path.\",\"recommendation\":\"Replace the inline {caveats[5]} tag with proper wording, or cite the field path where the validation figures come from; the caveat is text, not a numeric field.\"},{\"category\":\"format\",\"severity\":\"medium\",\"claim\":\"Section 2 and 3 numbers such as 0.779 kW {forecast.mean_kw}, 0.364 kW {forecast.min_kw} and 1.180 kW {forecast.peak_kw} at 10:00 {forecast.peak_time}\",\"evidence\":\"forecast.mean_kw = 0.779; min_kw = 0.364; peak_kw = 1.18; peak_time = 2010-04-24 10:00\",\"reason\":\"Values are correct, but the peak value 1.18 must be padded to 1.180 and tags are placed after values as required; the minimum time 04:00 is written without the full timestamp path it refers to, which is acceptable. No value error found.\",\"recommendation\":\"No value correction required; keep 3-decimal padding throughout.\"},{\"category\":\"recommendation_rule\",\"severity\":\"medium\",\"claim\":\"R2: recent forecasts ran low (+0.104 kW {historical_residuals.last_7_days.mean_kw}); treat the sum of hourly forecasts as a low estimate.\",\"evidence\":\"historical_residuals.last_7_days.mean_kw = 0.104 (positive)\",\"reason\":\"R2 is correctly triggered by the positive mean, but the draft's R2 wording adds the parenthetical value which is acceptable; the required items R3 and R4 conditions are not met and correctly absent. R1 wording omits the required explanation to use the upper band edge that is present. Overall compliant.\",\"recommendation\":\"No change required beyond ensuring the report stays within word limit and R1 uses the upper band edge at the peak hour as required.\"},{\"category\":\"unsupported_claim\",\"severity\":\"low\",\"claim\":\"Section 6: 'the base value plus the contributions gives the forecast mean.'\",\"evidence\":\"shap.identity: mean_kw = base_value_kw + sum of daily_mean_contributions (up to rounding)\",\"reason\":\"Consistent with evidence; no unsupported claim. Included only because section 6 must also state the SHAP identity correctly.\",\"recommendation\":\"No change needed.\"},{\"category\":\"missing_evidence_acknowledgement\",\"severity\":\"low\",\"claim\":\"5. Recent model performance: 'Last 28 days: 26 days ... 624 hours'\",\"evidence\":\"historical_residuals.last_28_days.days_available = 26; hours = 624; flag RESIDUAL_WINDOW_28D_INCOMPLETE\",\"reason\":\"The draft gives the 26 days but does not state that fewer than the 28-day window was available, as required by the flag rule.\",\"recommendation\":\"State that only 26 of 28 days were available, citing the incomplete window flag.\"},{\"category\":\"invented_value\",\"severity\":\"low\",\"claim\":\"Section 8: 'Hours: 07:00 {forecast.band_clipped_hours[0]}, 19:00 {forecast.band_clipped_hours[1]}, ...'\",\"evidence\":\"forecast.band_clipped_hours = [2010-04-24 07:00, 19:00, 20:00, 21:00, 22:00]\",\"reason\":\"Times are correct but the draft writes the hour list with HH:MM and a field tag per element; this matches evidence but the tag structure is malformed relative to the rule of one path per tag.\",\"recommendation\":\"Present the list on a single line with the clipped hours taken from forecast.band_clipped_hours.\"}]}",
+  "reviewer_model": "claude-haiku-5-5",
+  "reviewer_skill": {
+   "name": "forecast-report",
+   "version": "1.1.0",
+   "path": "/home/kulakunyi-sylvanus/Desktop/Explainable-Electricity-Load-Forecasting-Copilot/elec-copilot/skills/forecast-report/SKILL.md",
+   "sha256": "26a4fa6282b69e8ca48783fb847275e72dec9e28bef2d07e5986eb955d31d90d"
+  },
+  "evidence_injection_hits": [],
+  "cost_usd": 0.0026746,
+  "api_calls": 1,
+  "cache_hits": 0,
+  "instructions": {
+   "prompt": "prompts/reviewer.md"
+  }
+ }
+}

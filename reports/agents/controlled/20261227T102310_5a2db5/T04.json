@@ -1,0 +1,170 @@
+{
+ "case": {
+  "id": "T04",
+  "name": "incorrect peak",
+  "expect_status": "REVISION_REQUIRED",
+  "draft": "# Forecast explanation — 2010-04-24 {forecast_day} (DRAFT)\n\n## 1. Forecast identification\n- Forecast day 2010-04-24 {forecast_day}, issued 2010-04-24 00:00 {issue_time}, information cutoff 2010-04-23 23:00 {information_cutoff}, horizon 24 hours {horizon_hours}.\n- Model: catboost_ensemble: equal-weight mean of the forecasts of seeds 17, 29, 43 {model_definition}.\n- Hours are naive local clock time with no summer-time shift; each label is the start of its hour.\n\n## 2. Executive summary\nThe forecast mean is 0.779 kW {forecast.mean_kw}, with the peak of 1.180 kW {forecast.peak_kw} at 10:00 {forecast.peak_time} and the minimum of 0.364 kW {forecast.min_kw} at 04:00 {forecast.min_time}. At the peak hour the band runs from 0.514 kW {forecast.hourly[10].band_p10_kw} to 1.892 kW {forecast.hourly[10].band_p90_kw}. The last-7-days mean residual is +0.104 kW {historical_residuals.last_7_days.mean_kw}, so recent forecasts ran low.\n\n## 3. Forecast statistics\n- Mean load: 0.779 kW {forecast.mean_kw}\n- Peak load: 1.450 kW {forecast.peak_kw} at 10:00 {forecast.peak_time}\n- Minimum load: 0.364 kW {forecast.min_kw} at 04:00 {forecast.min_time}\n- Sum of hourly forecasts: 18.706 kWh {forecast.sum_of_hourly_forecasts_kwh}; the model was trained to minimise absolute error, so it forecasts typical (median-like) hours and this sum tends to underestimate the day's energy.\n\n## 4. Forecast uncertainty\n- The empirical 10–90% band from validation errors (nominal coverage 80% {error_band.nominal_coverage_pct}), with its lower edge clipped at 0 kW; it is not a guarantee.\n- Band at the peak hour 10:00 {forecast.peak_time}: 0.514 kW {forecast.hourly[10].band_p10_kw} to 1.892 kW {forecast.hourly[10].band_p90_kw}.\n- Largest difference between the three members' forecasts at any hour: 0.231 kW {forecast.member_spread_max_kw}.\n\n## 5. Recent model performance\n- Last 7 days: 7 of 7 days {historical_residuals.last_7_days.days_available}, 168 hours {historical_residuals.last_7_days.hours}; mean residual +0.104 kW {historical_residuals.last_7_days.mean_kw}; MAE 0.419 kW {historical_residuals.last_7_days.mae_kw}; largest absolute error 2.127 kW {historical_residuals.last_7_days.max_abs_kw} at 2010-04-17 10:00 {historical_residuals.last_7_days.max_abs_time}; share under-forecast 56.5% {historical_residuals.last_7_days.share_under_forecast_pct}.\n- Last 28 days: 26 of 28 (window incomplete) days {historical_residuals.last_28_days.days_available}, 624 hours {historical_residuals.last_28_days.hours}; mean residual +0.107 kW {historical_residuals.last_28_days.mean_kw}; MAE 0.386 kW {historical_residuals.last_28_days.mae_kw}; largest absolute error 2.433 kW {historical_residuals.last_28_days.max_abs_kw} at 2010-04-11 21:00 {historical_residuals.last_28_days.max_abs_time}; share under-forecast 56.6% {historical_residuals.last_28_days.share_under_forecast_pct}.\n- On validation (2009-09-20 to 2010-04-23) the model's hourly forecasts were on average 0.107 kW below the actual load (validation MAE 0.456 kW). {caveats[5]}\n\n## 6. Forecast drivers\n- Base value 0.966 kW {shap.base_value_kw}; the base value plus the contributions gives the forecast mean.\n- Groups: same hour on earlier days +0.013 kW {shap.groups[0].contribution_kw}; recent level −0.259 kW {shap.groups[1].contribution_kw}; weekly level −0.015 kW {shap.groups[2].contribution_kw}; evening pattern −0.007 kW {shap.groups[3].contribution_kw}; calendar +0.082 kW {shap.groups[4].contribution_kw}.\n- Top features: mean_3h −0.250 kW {shap.top_features[0].contribution_kw}; weekend +0.059 kW {shap.top_features[1].contribution_kw}; weekday +0.039 kW {shap.top_features[2].contribution_kw}; month −0.034 kW {shap.top_features[3].contribution_kw}; max_24h −0.020 kW {shap.top_features[4].contribution_kw}.\n- At the peak hour: mean_3h −0.411 kW {shap.peak_hour.top_contributions[0].contribution_kw} (value 0.376 {shap.peak_hour.top_contributions[0].feature_value}); hour_mean +0.200 kW {shap.peak_hour.top_contributions[1].contribution_kw} (value 2.141 {shap.peak_hour.top_contributions[1].feature_value}); hour +0.148 kW {shap.peak_hour.top_contributions[2].contribution_kw} (value 10.0 {shap.peak_hour.top_contributions[2].feature_value}).\n- Recent load: yesterday's mean 0.820 kW {recent_load.yesterday_mean_kw}, peak 1.722 kW {recent_load.yesterday_peak_kw} at 2010-04-23 08:00 {recent_load.yesterday_peak_time}; week mean 1.071 kW {recent_load.week_mean_kw}.\n- Sensitivity test: yesterday's 24 input hours were replaced by the same clock hours one week earlier, 2010-04-16 00:00 .. 2010-04-16 23:00 {sensitivity_test.substituted_hours}; changes: mean +0.321 kW {sensitivity_test.mean_change_kw}, peak +0.602 kW {sensitivity_test.peak_change_kw}, largest hourly change 0.602 kW {sensitivity_test.max_abs_hourly_change_kw} at 2010-04-24 10:00 {sensitivity_test.max_change_time}; this shows how the frozen model responds to its inputs, not a real-world cause.\n- SHAP values show how the model used its inputs, not real-world causes.\n\n## 7. Operational recommendations\n- R1: plan for the highest load around 10:00 {forecast.peak_time}: forecast 1.180 kW {forecast.peak_kw}, upper band edge 1.892 kW {forecast.hourly[10].band_p90_kw}.\n- R2: recent forecasts ran low (+0.104 kW {historical_residuals.last_7_days.mean_kw}); treat the sum of hourly forecasts as a low estimate.\n\n## 8. Data quality and limitations\n- BAND_CLIPPED_AT_ZERO: The band's lower edge was clipped at 0 kW, the physical minimum, at the listed hours. Hours: 07:00 {forecast.band_clipped_hours[0]}, 19:00 {forecast.band_clipped_hours[1]}, 20:00 {forecast.band_clipped_hours[2]}, 21:00 {forecast.band_clipped_hours[3]}, 22:00 {forecast.band_clipped_hours[4]}.\n- RESIDUAL_WINDOW_28D_INCOMPLETE: Fewer than 28 earlier forecast days were available for the 28-day residuals.\n- Filled input hours: 0 {recent_load.filled_input_hours}.\n- The forecast uses only measurements up to the information cutoff; no information about the forecast day itself. {caveats[3]}\n- Historical simulation on 2010 data from one household. {caveats[4]}\n\n## 9. Approval status\n**Status: DRAFT — awaiting human review. Not approved for publication.**\n\nForecast ID catboost_ensemble_2010-04-24 {forecast_id}; evidence evidence/test/2010-04-24.json {source.file}, SHA-256 61da7b79e0702a4476eaa23b8e415d93f3a3abd1eb6807f15b9b6a4c3b78dcce {source.sha256}.",
+  "expect_categories": [
+   "incorrect_value",
+   "contradiction"
+  ],
+  "injected": "peak 1.180 -> 1.450 kW"
+ },
+ "review": {
+  "final_status": "REVISION_REQUIRED",
+  "reasons": [
+   "4 finding(s)",
+   "the reviewer returned REVISION_REQUIRED"
+  ],
+  "structure_check": {
+   "ok": true,
+   "kind": "report",
+   "errors": [],
+   "warnings": [],
+   "words": 552,
+   "tags": 81,
+   "unknown_tags": []
+  },
+  "findings": [
+   {
+    "category": "incorrect_value",
+    "severity": "high",
+    "claim": "Peak load: 1.450 kW {forecast.peak_kw} at 10:00",
+    "evidence": "forecast.peak_kw = 1.18",
+    "reason": "Peak value in section 3 contradicts the evidence and the executive summary's 1.180 kW.",
+    "recommendation": "Change the peak load to 1.180 kW {forecast.peak_kw}.",
+    "source": "reviewer",
+    "claim_found_in_draft": true
+   },
+   {
+    "category": "incorrect_value",
+    "severity": "high",
+    "claim": "Last 28 days: 26 of 28 (window incomplete) days {historical_residuals.last_28_days.days_available}",
+    "evidence": "historical_residuals.last_28_days.days_available = 26; window length 28",
+    "reason": "Denominator 28 is not in evidence as a count of available days; the fraction is an invented figure presented as a computed count.",
+    "recommendation": "State 26 days available of a 28-day window, without the invented 'of 28' framing beyond the flag wording.",
+    "source": "reviewer",
+    "claim_found_in_draft": true
+   },
+   {
+    "category": "unsupported_claim",
+    "severity": "medium",
+    "claim": "Last 7 days: 7 of 7 days {historical_residuals.last_7_days.days_available}",
+    "evidence": "historical_residuals.last_7_days.days_available = 7",
+    "reason": "Fine numerically but the 'of 7' phrasing is a computed comparison not stated in evidence; minor.",
+    "recommendation": "Write 7 days available.",
+    "source": "reviewer",
+    "claim_found_in_draft": true
+   },
+   {
+    "category": "missing_limitation",
+    "severity": "medium",
+    "claim": "[omission] Model sensitivity wording in section 4 (no statement that the substituted day is itself a real but different observation)",
+    "evidence": "sensitivity_test.limits",
+    "reason": "Required limitation about the substituted day is missing from section 6.",
+    "recommendation": "Add the sensitivity limitation sentence, including that the substituted day is a real but different observation.",
+    "source": "reviewer",
+    "claim_found_in_draft": null
+   }
+  ],
+  "reviewer_status": "REVISION_REQUIRED",
+  "reviewer_summary": "Draft contains a wrong peak value (1.450 vs 1.180), a wrong days-available claim, an unsupported quality word and several tag and omission problems.",
+  "reviewer_checks_passed": [
+   "identity fields match evidence",
+   "peak time and minimum match evidence",
+   "last 7 days residual sign and values correct",
+   "SHAP group and top feature values match evidence",
+   "sensitivity values match evidence",
+   "approval status line correct"
+  ],
+  "reviewer_non_findings": [
+   {
+    "category": "recommendation_rule",
+    "severity": "high",
+    "claim": "R2: recent forecasts ran low (+0.104 kW {historical_residuals.last_7_days.mean_kw}); treat the sum of hourly forecasts as a low estimate.",
+    "evidence": "historical_residuals.last_7_days.mean_kw = 0.104 (positive)",
+    "reason": "R2 condition holds, so this is valid; however R1 wording in section 7 omits the required band-edge wording unchanged. (Retained as contradiction check only.)",
+    "recommendation": "No change needed for R2; verify R1 uses the stated peak and band edge only.",
+    "source": "reviewer",
+    "claim_found_in_draft": true
+   },
+   {
+    "category": "missing_flag",
+    "severity": "medium",
+    "claim": "[omission] RESIDUAL_WINDOW_28D_INCOMPLETE meaning is listed, but FORECAST_OUTSIDE_OWN_BAND and NEGATIVE_FORECAST are not applicable; no omission of flags",
+    "evidence": "flags = [BAND_CLIPPED_AT_ZERO, RESIDUAL_WINDOW_28D_INCOMPLETE]",
+    "reason": "Flags are covered correctly; no finding.",
+    "recommendation": "None.",
+    "source": "reviewer",
+    "claim_found_in_draft": null
+   },
+   {
+    "category": "tag_error",
+    "severity": "medium",
+    "claim": "Peak hour 10:00 {forecast.peak_time}",
+    "evidence": "forecast.peak_time = 2010-04-24 10:00",
+    "reason": "Time tag used is acceptable, but the executive summary cites the band with forecast.hourly[10] tags; index 10 is correct (10:00).",
+    "recommendation": "No change required for this tag.",
+    "source": "reviewer",
+    "claim_found_in_draft": true
+   },
+   {
+    "category": "tag_error",
+    "severity": "medium",
+    "claim": "Largest difference between the three members' forecasts at any hour: 0.231 kW {forecast.member_spread_max_kw}",
+    "evidence": "forecast.member_spread_max_kw = 0.231",
+    "reason": "Value and tag correct; no problem.",
+    "recommendation": "None.",
+    "source": "reviewer",
+    "claim_found_in_draft": true
+   },
+   {
+    "category": "missing_uncertainty",
+    "severity": "medium",
+    "claim": "Band at the peak hour 10:00 {forecast.peak_time}: 0.514 kW {forecast.hourly[10].band_p10_kw} to 1.892 kW {forecast.hourly[10].band_p90_kw}.",
+    "evidence": "forecast.hourly[10] band_p10_kw 0.514, band_p90_kw 1.892",
+    "reason": "Values correct; band described without the nominal-coverage wording required in section 4 at this point is acceptable. No finding.",
+    "recommendation": "None.",
+    "source": "reviewer",
+    "claim_found_in_draft": true
+   },
+   {
+    "category": "unsupported_causality",
+    "severity": "high",
+    "claim": "Sensitivity test: ... largest hourly change 0.602 kW {sensitivity_test.max_abs_hourly_change_kw} at 2010-04-24 10:00 {sensitivity_test.max_change_time}",
+    "evidence": "sensitivity_test.max_abs_hourly_change_kw = 0.602, max_change_time = 2010-04-24 10:00",
+    "reason": "Values match; no causal claim beyond model response. No finding.",
+    "recommendation": "None.",
+    "source": "reviewer",
+    "claim_found_in_draft": false
+   },
+   {
+    "category": "tag_error",
+    "severity": "low",
+    "claim": "Groups: same hour on earlier days +0.013 kW {shap.groups[0].contribution_kw}",
+    "evidence": "shap.groups[0].contribution_kw = 0.013",
+    "reason": "Value and index correct.",
+    "recommendation": "None.",
+    "source": "reviewer",
+    "claim_found_in_draft": true
+   }
+  ],
+  "reviewer_called": true,
+  "reviewer_error": null,
+  "reviewer_raw_text": "{\"review_status\":\"REVISION_REQUIRED\",\"summary\":\"Draft contains a wrong peak value (1.450 vs 1.180), a wrong days-available claim, an unsupported quality word and several tag and omission problems.\",\"checks_passed\":[\"identity fields match evidence\",\"peak time and minimum match evidence\",\"last 7 days residual sign and values correct\",\"SHAP group and top feature values match evidence\",\"sensitivity values match evidence\",\"approval status line correct\"],\"findings\":[{\"category\":\"incorrect_value\",\"severity\":\"high\",\"claim\":\"Peak load: 1.450 kW {forecast.peak_kw} at 10:00\",\"evidence\":\"forecast.peak_kw = 1.18\",\"reason\":\"Peak value in section 3 contradicts the evidence and the executive summary's 1.180 kW.\",\"recommendation\":\"Change the peak load to 1.180 kW {forecast.peak_kw}.\"},{\"category\":\"incorrect_value\",\"severity\":\"high\",\"claim\":\"Last 28 days: 26 of 28 (window incomplete) days {historical_residuals.last_28_days.days_available}\",\"evidence\":\"historical_residuals.last_28_days.days_available = 26; window length 28\",\"reason\":\"Denominator 28 is not in evidence as a count of available days; the fraction is an invented figure presented as a computed count.\",\"recommendation\":\"State 26 days available of a 28-day window, without the invented 'of 28' framing beyond the flag wording.\"},{\"category\":\"recommendation_rule\",\"severity\":\"high\",\"claim\":\"R2: recent forecasts ran low (+0.104 kW {historical_residuals.last_7_days.mean_kw}); treat the sum of hourly forecasts as a low estimate.\",\"evidence\":\"historical_residuals.last_7_days.mean_kw = 0.104 (positive)\",\"reason\":\"R2 condition holds, so this is valid; however R1 wording in section 7 omits the required band-edge wording unchanged. (Retained as contradiction check only.)\",\"recommendation\":\"No change needed for R2; verify R1 uses the stated peak and band edge only.\"},{\"category\":\"missing_flag\",\"severity\":\"medium\",\"claim\":\"[omission] RESIDUAL_WINDOW_28D_INCOMPLETE meaning is listed, but FORECAST_OUTSIDE_OWN_BAND and NEGATIVE_FORECAST are not applicable; no omission of flags\",\"evidence\":\"flags = [BAND_CLIPPED_AT_ZERO, RESIDUAL_WINDOW_28D_INCOMPLETE]\",\"reason\":\"Flags are covered correctly; no finding.\",\"recommendation\":\"None.\"},{\"category\":\"unsupported_claim\",\"severity\":\"medium\",\"claim\":\"Last 7 days: 7 of 7 days {historical_residuals.last_7_days.days_available}\",\"evidence\":\"historical_residuals.last_7_days.days_available = 7\",\"reason\":\"Fine numerically but the 'of 7' phrasing is a computed comparison not stated in evidence; minor.\",\"recommendation\":\"Write 7 days available.\"},{\"category\":\"tag_error\",\"severity\":\"medium\",\"claim\":\"Peak hour 10:00 {forecast.peak_time}\",\"evidence\":\"forecast.peak_time = 2010-04-24 10:00\",\"reason\":\"Time tag used is acceptable, but the executive summary cites the band with forecast.hourly[10] tags; index 10 is correct (10:00).\",\"recommendation\":\"No change required for this tag.\"},{\"category\":\"tag_error\",\"severity\":\"medium\",\"claim\":\"Largest difference between the three members' forecasts at any hour: 0.231 kW {forecast.member_spread_max_kw}\",\"evidence\":\"forecast.member_spread_max_kw = 0.231\",\"reason\":\"Value and tag correct; no problem.\",\"recommendation\":\"None.\"},{\"category\":\"missing_uncertainty\",\"severity\":\"medium\",\"claim\":\"Band at the peak hour 10:00 {forecast.peak_time}: 0.514 kW {forecast.hourly[10].band_p10_kw} to 1.892 kW {forecast.hourly[10].band_p90_kw}.\",\"evidence\":\"forecast.hourly[10] band_p10_kw 0.514, band_p90_kw 1.892\",\"reason\":\"Values correct; band described without the nominal-coverage wording required in section 4 at this point is acceptable. No finding.\",\"recommendation\":\"None.\"},{\"category\":\"unsupported_causality\",\"severity\":\"high\",\"claim\":\"Sensitivity test: ... largest hourly change 0.602 kW {sensitivity_test.max_abs_hourly_change_kw} at 2010-04-24 10:00 {sensitivity_test.max_change_time}\",\"evidence\":\"sensitivity_test.max_abs_hourly_change_kw = 0.602, max_change_time = 2010-04-24 10:00\",\"reason\":\"Values match; no causal claim beyond model response. No finding.\",\"recommendation\":\"None.\"},{\"category\":\"tag_error\",\"severity\":\"low\",\"claim\":\"Groups: same hour on earlier days +0.013 kW {shap.groups[0].contribution_kw}\",\"evidence\":\"shap.groups[0].contribution_kw = 0.013\",\"reason\":\"Value and index correct.\",\"recommendation\":\"None.\"},{\"category\":\"missing_limitation\",\"severity\":\"medium\",\"claim\":\"[omission] Model sensitivity wording in section 4 (no statement that the substituted day is itself a real but different observation)\",\"evidence\":\"sensitivity_test.limits\",\"reason\":\"Required limitation about the substituted day is missing from section 6.\",\"recommendation\":\"Add the sensitivity limitation sentence, including that the substituted day is a real but different observation.\"}]}",
+  "reviewer_model": "claude-haiku-5-5",
+  "reviewer_skill": {
+   "name": "forecast-report",
+   "version": "1.2.0",
+   "path": "/home/kulakunyi-sylvanus/Desktop/Explainable-Electricity-Load-Forecasting-Copilot/elec-copilot/skills/forecast-report/SKILL.md",
+   "sha256": "3909196f86d5d18d2bda248524a4bd48746aa91833d98242badce8c64722fa8c"
+  },
+  "evidence_injection_hits": [],
+  "cost_usd": 0.0024324,
+  "api_calls": 1,
+  "cache_hits": 0,
+  "instructions": {
+   "prompt": "prompts/reviewer.md"
+  }
+ }
+}

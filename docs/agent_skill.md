@@ -54,3 +54,13 @@ when the `thinking` field is omitted, its thinking is not displayed, and thinkin
 `max_tokens`. Thinking is now turned off (`{"type": "disabled"}`), `max_tokens` is 4000, and thinking
 tokens are recorded in the ledger. Also fixed: `flags` and `caveats` tags now resolve against the
 forecast tool's full lists (the other tools return subsets), which caused the `caveats[2]` error.
+
+## Version 1.1.0 (2026-12-27, from the Step 10 failure cases)
+- A tag holds exactly one field path; the structure check refuses malformed tags such as
+  `{forecast_kw, peak_time}` or `{forecast_day: 2010-11-25}` and unmatched braces.
+- Sign rule: positive > 0.000, negative < 0.000 (−0.003 is negative); R2/R2′ follow it.
+- No judgement words ("wide", "large", "close to actual", …); the check warns on them.
+- Recommendation items that do not apply are left out, without explanation.
+- Exact band wording "nominal coverage 80% {error_band.nominal_coverage_pct}".
+- At most 600 words (warning above 600, refused above 700); a skill-compliant reference draft needs ~560.
+- v1.0.0 is kept in `skills/archive/1.0.0/forecast-report/SKILL.md` to replay the Step 10 failure.

@@ -63,7 +63,7 @@ def good_report(st, day):
 # ------------------------------------------------------------------ the skill file
 def test_skill_loads_and_is_valid():
     s = load_skill(SKILL)
-    assert s.name == "forecast-report" and s.version == "1.0.0" and len(s.description) <= 1024
+    assert s.name == "forecast-report" and s.version == "1.2.0" and len(s.description) <= 1024
     assert s.sha256 == __import__("hashlib").sha256(SKILL.read_bytes()).hexdigest()
     assert not s.body.startswith("---")
 
@@ -83,7 +83,9 @@ def test_tags_named_in_the_skill_exist_in_the_tool_results(env):
     body = load_skill(SKILL).body.replace("[i]", "[0]")
     tags = set(TAG_RE.findall(body)) - {"the"}
     assert len(tags) > 15
-    bad = sorted(t for t in tags if resolve(t, ev) is _MISSING)
+    def exists(t):  # an index into a list that is empty on this synthetic day still names a real field
+        return resolve(t, ev) is not _MISSING or ("[" in t and isinstance(resolve(t[:t.rindex("[")], ev), list))
+    bad = sorted(t for t in tags if not exists(t))
     assert not bad, bad
 
 
@@ -93,7 +95,7 @@ def test_tags_named_in_the_skill_exist_in_the_tool_results(env):
     (lambda t: t.replace("| SENSITIVITY_UNAVAILABLE |", "| SENS |"), "SENSITIVITY_UNAVAILABLE"),
     (lambda t: t.replace(DRAFT_LINE, "Status: draft"), "DRAFT status line"),
     (lambda t: t.split("---\n", 2)[2], "frontmatter"),
-    (lambda t: t.replace('  version: "1.0.0"\n', ""), "metadata.version"),
+    (lambda t: t.replace('  version: "1.2.0"\n', ""), "metadata.version"),
 ])
 def test_invalid_skill_is_refused(tmp_path, change, msg):
     p = tmp_path / "forecast-report" / "SKILL.md"
@@ -156,7 +158,7 @@ def test_application_loads_the_skill_into_claudes_system_prompt(env, tmp_path):
                       dotenv_path=tmp_path / "none")
     skill = load_skill(SKILL)
     sysp = fake.requests[0]["system"]
-    assert sysp.startswith(cfg["system_prompt"]) and skill.body in sysp and '<skill name="forecast-report" version="1.0.0">' in sysp
+    assert sysp.startswith(cfg["system_prompt"]) and skill.body in sysp and '<skill name="forecast-report" version="1.2.0">' in sysp
     assert res["skill"] == skill.info()
     assert check_report(res["text"], res["evidence"])["ok"]
 
@@ -218,3 +220,62 @@ def test_full_caveats_and_flags_come_from_the_forecast_tool(env):
         m = merge_evidence(order)
         assert m["caveats"] == st.forecast(day)["caveats"] and m["flags"] == st.forecast(day)["flags"]
     assert len(st.feature_summaries(day)["caveats"]) < len(st.forecast(day)["caveats"])
+
+
+# ------------------------------------------------------------------ v1.1 checks
+@pytest.mark.parametrize("mutate,msg", [
+    (lambda t: t.replace("{shap.base_value_kw}", "{shap.base_value_kw, forecast.mean_kw}"), "malformed evidence tag"),
+    (lambda t: t.replace("{forecast_day} (DRAFT)", "{forecast_day: 2010} (DRAFT)"), "malformed evidence tag"),
+    (lambda t: t + " }", "unmatched curly brace"),
+    (lambda t: t.replace("SHAP values show", " ".join(["word"] * 720) + " SHAP values show"), "refused above 700"),
+])
+def test_v11_checker_errors(env, mutate, msg):
+    _, st, _ = env
+    day = st.days[4]
+    c = check_report(mutate(good_report(st, day)), evidence_for(st, day))
+    assert not c["ok"] and any(msg in e for e in c["errors"]), c["errors"]
+
+
+def test_v11_checker_warnings(env):
+    _, st, _ = env
+    day = st.days[4]
+    c = check_report(good_report(st, day).replace("Base value", "A wide base value"), evidence_for(st, day))
+    assert c["ok"] and any("judgement word 'wide'" in w for w in c["warnings"])
+    c = check_report(good_report(st, day).replace("SHAP values show", " ".join(["word"] * 480) + " SHAP values show"),
+                     evidence_for(st, day))
+    assert c["ok"] and any("limit 600" in w for w in c["warnings"])
+
+
+def test_skill_v11_rules_present():
+    body = load_skill(SKILL).body
+    for needle in ("−0.003 is negative", "A tag holds exactly one path", "do not explain why an item does not apply",
+                   "nominal coverage 80% {error_band.nominal_coverage_pct}", "at most 600 words", "R2′ (when it is negative"):
+        assert needle in body, needle
+
+
+def test_archived_skill_and_replay_settings():
+    old = load_skill(ROOT / "skills" / "archive" / "1.0.0" / "forecast-report" / "SKILL.md")
+    assert old.version == "1.0.0" and old.sha256.startswith("3820de66e29e")
+    rp = json.loads((ROOT / "reports" / "failure_cases" / "step10_thinking_budget" / "replay" / "llm_v1.1.0.json").read_text())
+    assert rp["max_tokens"] == 3000 and "thinking" not in rp and rp["skill"].startswith("skills/archive/1.0.0/")
+
+
+def test_replay_mode_never_calls_the_api(env, tmp_path):
+    b, st, _ = env
+    from loadcast.llm import LLMConfigError
+    day = st.days[4]
+    kw = dict(ledger_path=tmp_path / "l.jsonl", cache_dir=tmp_path / "c", dotenv_path=tmp_path / "none")
+    with pytest.raises(LLMConfigError, match="replay mode"):
+        run_copilot("Write the report.", b, client=FakeClient(report_script(st, day)), cache_mode="replay", **kw)
+    run_copilot("Write the report.", b, client=FakeClient(report_script(st, day)), **kw)
+    f = FakeClient([])
+    r = run_copilot("Write the report.", b, client=f, cache_mode="replay", **kw)
+    assert f.requests == [] and r["cache_hits"] == 2 and r["api_calls"] == 0
+
+
+def test_tags_must_name_one_value(env):
+    _, st, _ = env
+    day = st.days[4]
+    t = good_report(st, day).replace("{caveats[5]}", "{caveats}")
+    c = check_report(t, evidence_for(st, day))
+    assert not c["ok"] and any("whole list or object" in e for e in c["errors"])

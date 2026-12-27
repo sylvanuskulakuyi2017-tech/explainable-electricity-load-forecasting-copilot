@@ -71,37 +71,115 @@ def _live_client(root: Path, dotenv_path: Path | None):
     return anthropic.Anthropic(api_key=key)
 
 
+class CallContext:
+    """Everything one Claude call needs: budget guard, response cache, usage ledger and the client.
+    Shared by the Step 9 copilot loop and the Step 11 agents, so every call is cached, guarded,
+    costed and written to the ledger in the same way."""
+
+    def __init__(self, root: Path, cfg: dict, *, purpose: str = "dev", role: str = "copilot", cache_mode: str | None = None,
+                 client=None, ledger_path: Path | None = None, cache_dir: Path | None = None,
+                 dotenv_path: Path | None = None, run_id: str | None = None):
+        self.root, self.cfg, self.purpose, self.role = Path(root).resolve(), cfg, purpose, role
+        self.ledger = UsageLedger(ledger_path or self.root / cfg["ledger"])
+        self.guard = BudgetGuard(self.ledger, cfg["budget"])
+        self.cache = ResponseCache(cache_dir or self.root / cfg["cache"]["dir"], cache_mode or cfg["cache"]["default_mode"])
+        self.client, self.dotenv_path = client, dotenv_path
+        self.model = cfg["model"]
+        if self.model not in cfg["pricing"]["models"]:
+            raise LLMConfigError(f"no price for model '{self.model}' in config/llm.json")
+        self.manifest_sha = (self.root / "evidence" / "manifest.json.sha256").read_text().split()[0]
+        self.run_id = run_id or new_run_id()
+        self.calls: list[dict] = []
+        self.stats = {"api_calls": 0, "cache_hits": 0, "cost_usd": 0.0, "usage": {}, "cumulative_usd": None}
+
+    def request(self, **fields) -> dict:
+        req = {"model": self.model, "max_tokens": self.cfg["max_tokens"], **fields}
+        if self.cfg.get("thinking") is not None:
+            req["thinking"] = self.cfg["thinking"]
+        if self.cfg.get("temperature") is not None:
+            req["temperature"] = self.cfg["temperature"]
+        return req
+
+    def call(self, req: dict, round_no: int = 0, extra: dict | None = None) -> dict:
+        key = sha256_text(canonical({"request": req, "evidence_manifest_sha256": self.manifest_sha}))
+        resp = self.cache.get(key)
+        if resp is not None:
+            status, cost = "hit", 0.0
+            self.stats["cache_hits"] += 1
+        else:
+            if self.cache.mode == "replay":
+                raise LLMConfigError("replay mode: this request is not in the local cache, so it cannot be replayed; "
+                                     "no API call was made")
+            self.guard.check()
+            if self.client is None:
+                self.client = _live_client(self.root, self.dotenv_path)
+            live = _create(self.client, req)
+            resp = {"id": getattr(live, "id", None), "model": getattr(live, "model", self.model),
+                    "stop_reason": live.stop_reason, "content": [_block(b) for b in live.content],
+                    "usage": usage_dict(live.usage)}
+            status = {"use": "miss", "refresh": "refresh", "off": "off"}[self.cache.mode]
+            cost = call_cost(self.model, resp["usage"], self.cfg["pricing"])
+            self.cache.put(key, resp, {"model": self.model, "purpose": self.purpose})
+            self.stats["api_calls"] += 1
+            for k, v in resp["usage"].items():
+                self.stats["usage"][k] = self.stats["usage"].get(k, 0) + v
+            self.stats["cost_usd"] = round(self.stats["cost_usd"] + cost, 8)
+        entry = self.ledger.append({"time": now(), "run_id": self.run_id, "purpose": self.purpose, "role": self.role,
+                                    "round": round_no, "model": self.model, "request_sha256": key, "cache": status,
+                                    "stop_reason": resp["stop_reason"], "usage": resp["usage"], "cost_usd": cost})
+        self.stats["cumulative_usd"] = entry["cumulative_usd"]
+        self.calls.append({**entry, **(extra or {})})
+        return resp
+
+
+def _create(client, req: dict):
+    try:
+        return client.messages.create(**req)
+    except TypeError as e:  # an older SDK without the output_config argument: send it as a raw body field
+        if "output_config" in req and "output_config" in str(e):
+            r = dict(req)
+            oc = r.pop("output_config")
+            return client.messages.create(**r, extra_body={"output_config": oc})
+        raise
+
+
+def new_run_id() -> str:
+    return f"{now().replace(':', '').replace('-', '')[:15]}_{uuid.uuid4().hex[:6]}"
+
+
+def resolve_skill(skill, cfg: dict):
+    if skill is True:
+        return load_skill(REPO / cfg["skill"]) if cfg.get("skill") else None  # the skill is application code
+    if isinstance(skill, (str, Path)):
+        return load_skill(Path(skill))
+    if skill is False:
+        return None
+    return skill
+
+
 async def run_copilot_async(question: str, root: Path = Path("."), *, purpose: str = "dev", cache_mode: str | None = None,
                             client=None, ledger_path: Path | None = None, cache_dir: Path | None = None,
                             dotenv_path: Path | None = None, config: dict | None = None,
-                            skill: Skill | Path | None | bool = True) -> dict:
+                            skill: Skill | Path | None | bool = True, system_base: str | None = None,
+                            role: str = "copilot") -> dict:
     root = Path(root).resolve()
     cfg = config or load_config(root)
-    ledger = UsageLedger(ledger_path or root / cfg["ledger"])
-    guard = BudgetGuard(ledger, cfg["budget"])
-    cache = ResponseCache(cache_dir or root / cfg["cache"]["dir"], cache_mode or cfg["cache"]["default_mode"])
-    model = cfg["model"]
-    if model not in cfg["pricing"]["models"]:
-        raise LLMConfigError(f"no price for model '{model}' in config/llm.json")
-    if skill is True:
-        skill = load_skill(REPO / cfg["skill"]) if cfg.get("skill") else None  # the skill is application code
-    elif isinstance(skill, (str, Path)):
-        skill = load_skill(Path(skill))
-    elif skill is False:
-        skill = None
-    manifest_sha = (root / "evidence" / "manifest.json.sha256").read_text().split()[0]
-    run_id = f"{now().replace(':', '').replace('-', '')[:15]}_{uuid.uuid4().hex[:6]}"
-
+    skill = resolve_skill(skill, cfg)
+    ctx = CallContext(root, cfg, purpose=purpose, role=role, cache_mode=cache_mode, client=client,
+                      ledger_path=ledger_path, cache_dir=cache_dir, dotenv_path=dotenv_path)
     params = StdioServerParameters(command=sys.executable,
                                    args=[str(REPO / "mcp_server" / "server.py"), "--root", str(root)])
-    out = {"run_id": run_id, "purpose": purpose, "question": question, "model": model,
-           "evidence_manifest_sha256": manifest_sha, "skill": skill.info() if skill else None, "tool_calls": [], "evidence": [], "usage": {}, "api_calls": 0, "cache_hits": 0,
-           "cost_usd": 0.0}
+    out = {"run_id": ctx.run_id, "purpose": purpose, "role": role, "question": question, "model": ctx.model,
+           "evidence_manifest_sha256": ctx.manifest_sha, "skill": skill.info() if skill else None,
+           "tool_calls": [], "evidence": [], "tools_offered": []}
     try:
-        await _session_loop(params, cfg, out, cache, guard, ledger, client, root, dotenv_path, model, manifest_sha,
-                            run_id, purpose, question, system_prompt(cfg["system_prompt"], skill))
+        await _session_loop(params, cfg, out, ctx, question,
+                            system_prompt(system_base if system_base is not None else cfg["system_prompt"], skill))
     except BaseExceptionGroup as eg:  # anyio wraps errors raised inside the MCP client's task group
         raise _leaf(eg) from None
+    finally:
+        out.update({k: ctx.stats[k] for k in ("api_calls", "cache_hits", "cost_usd", "usage", "cumulative_usd")})
+        out["calls"] = ctx.calls
     srcs = {(e["result"]["source"]["file"], e["result"]["source"]["sha256"])
             for e in out["evidence"] if not e["is_error"] and isinstance(e["result"], dict) and "source" in e["result"]}
     out["sources"] = [{"file": f, "sha256": s} for f, s in sorted(srcs)]
@@ -114,48 +192,20 @@ def _leaf(eg: BaseException) -> BaseException:
     return eg
 
 
-async def _session_loop(params, cfg, out, cache, guard, ledger, client, root, dotenv_path, model, manifest_sha,
-                        run_id, purpose, question, base_system):
+async def _session_loop(params, cfg, out, ctx: CallContext, question, base_system):
     async with stdio_client(params) as (r, w):
         async with ClientSession(r, w) as session:
             await session.initialize()
             tools = sorted(({"name": t.name, "description": t.description or "", "input_schema": t.inputSchema}
                             for t in (await session.list_tools()).tools), key=lambda t: t["name"])
+            out["tools_offered"] = [t["name"] for t in tools]
             system = base_system
             if cfg.get("prompt_caching"):
                 system = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
             messages = [{"role": "user", "content": question}]
             rounds, text, stop = 0, "", None
             while True:
-                req = {"model": model, "max_tokens": cfg["max_tokens"], "system": system, "tools": tools, "messages": messages}
-                if cfg.get("thinking") is not None:
-                    req["thinking"] = cfg["thinking"]
-                if cfg.get("temperature") is not None:
-                    req["temperature"] = cfg["temperature"]
-                key = sha256_text(canonical({"request": req, "evidence_manifest_sha256": manifest_sha}))
-                resp = cache.get(key)
-                if resp is not None:
-                    status, cost = "hit", 0.0
-                    out["cache_hits"] += 1
-                else:
-                    guard.check()
-                    if client is None:
-                        client = _live_client(root, dotenv_path)
-                    live = client.messages.create(**req)
-                    resp = {"id": getattr(live, "id", None), "model": getattr(live, "model", model),
-                            "stop_reason": live.stop_reason, "content": [_block(b) for b in live.content],
-                            "usage": usage_dict(live.usage)}
-                    status = {"use": "miss", "refresh": "refresh", "off": "off"}[cache.mode]
-                    cost = call_cost(model, resp["usage"], cfg["pricing"])
-                    cache.put(key, resp, {"model": model, "purpose": purpose})
-                    out["api_calls"] += 1
-                    for k, v in resp["usage"].items():
-                        out["usage"][k] = out["usage"].get(k, 0) + v
-                    out["cost_usd"] = round(out["cost_usd"] + cost, 8)
-                entry = ledger.append({"time": now(), "run_id": run_id, "purpose": purpose, "round": rounds,
-                                       "model": model, "request_sha256": key, "cache": status,
-                                       "stop_reason": resp["stop_reason"], "usage": resp["usage"], "cost_usd": cost})
-                out["cumulative_usd"] = entry["cumulative_usd"]
+                resp = ctx.call(ctx.request(system=system, tools=tools, messages=messages), rounds)
                 stop = resp["stop_reason"]
                 text = "\n".join(b["text"] for b in resp["content"] if b["type"] == "text").strip()
                 uses = [b for b in resp["content"] if b["type"] == "tool_use"]

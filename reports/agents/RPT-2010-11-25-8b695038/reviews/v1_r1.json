@@ -1,0 +1,184 @@
+{
+ "final_status": "REVISION_REQUIRED",
+ "reasons": [
+  "6 finding(s)",
+  "the reviewer returned REVISION_REQUIRED"
+ ],
+ "structure_check": {
+  "ok": true,
+  "kind": "report",
+  "errors": [],
+  "warnings": [],
+  "words": 594,
+  "tags": 89,
+  "unknown_tags": []
+ },
+ "findings": [
+  {
+   "category": "sign_error",
+   "severity": "high",
+   "claim": "The last-7-days mean residual is −0.003 kW {historical_residuals.last_7_days.mean_kw}, so recent forecasts ran high by a negligible amount.",
+   "evidence": "historical_residuals.last_7_days.mean_kw = -0.003",
+   "reason": "A negative mean residual means forecasts ran high, which is consistent, but the phrase 'negligible amount' is a judgement word forbidden by the skill; the value should be stated without sizing.",
+   "recommendation": "State only: recent forecasts ran high, with the mean residual −0.003 kW {historical_residuals.last_7_days.mean_kw}; remove 'negligible amount'.",
+   "source": "reviewer",
+   "claim_found_in_draft": true
+  },
+  {
+   "category": "recommendation_rule",
+   "severity": "high",
+   "claim": "R2′ is not applicable because the last-7-days mean residual is −0.003 kW, which is negative; therefore the sum is treated as a possibly high estimate",
+   "evidence": "historical_residuals.last_7_days.mean_kw = -0.003 (negative, so R2′ applies)",
+   "reason": "The text states R2′ is not applicable and then applies it; the item label and wording are contradictory and the 'not applicable' explanation is forbidden.",
+   "recommendation": "Write R2′ as a single bullet: recent forecasts ran high; treat the sum of hourly forecasts 24.92 kWh {forecast.sum_of_hourly_forecasts_kwh} as a possibly high estimate, with the residual tag, and remove the 'not applicable' explanation.",
+   "source": "reviewer",
+   "claim_found_in_draft": true
+  },
+  {
+   "category": "tag_error",
+   "severity": "medium",
+   "claim": "Limitations: the forecast uses only measurements up to the information cutoff 2010-11-24 23:00 {caveats[3]}",
+   "evidence": "caveats[3] = 'The forecast uses only measurements up to the information cutoff; no information about the forecast day itself.' and information_cutoff = 2010-11-24 23:00 is a header field",
+   "reason": "The date value is tagged to caveats[3] which does not contain the date; it should be tagged to the header field.",
+   "recommendation": "Tag the date as {information_cutoff} and keep {caveats[3]} for the caveat wording.",
+   "source": "reviewer",
+   "claim_found_in_draft": true
+  },
+  {
+   "category": "tag_error",
+   "severity": "medium",
+   "claim": "yesterday's 24 hours (2010-11-24) were replaced with 2010-11-17 00:00 to 23:00 {sensitivity_test.substituted_hours}",
+   "evidence": "sensitivity_test.substituted_hours = '2010-11-17 00:00 .. 2010-11-17 23:00'",
+   "reason": "The sensitivity_test substituted hours value is a range string, but the draft presents 00:00 to 23:00 with a single tag; acceptable, though the replacement description is consistent with method. Minor tag placement only.",
+   "recommendation": "Keep; optionally tag the replacement hours explicitly.",
+   "source": "reviewer",
+   "claim_found_in_draft": true
+  },
+  {
+   "category": "format",
+   "severity": "low",
+   "claim": "Section 2 uses a judgement phrase: 'ran high by a negligible amount'",
+   "evidence": "skill section 2 rule 9 forbids judgement words such as 'negligible'",
+   "reason": "'negligible' is a sizing judgement forbidden by the skill.",
+   "recommendation": "Remove 'by a negligible amount' and state the signed value only.",
+   "source": "reviewer",
+   "claim_found_in_draft": false
+  },
+  {
+   "category": "tag_error",
+   "severity": "low",
+   "claim": "R2′ ... is a possibly high estimate {historical_residuals.last_7_days.mean_kw}",
+   "evidence": "historical_residuals.last_7_days.mean_kw = -0.003",
+   "reason": "Tag names the residual field after the sum claim; the sum value itself is tagged elsewhere, so the trailing tag is misplaced.",
+   "recommendation": "Move the residual tag next to the residual value and keep the sum tagged to forecast.sum_of_hourly_forecasts_kwh.",
+   "source": "reviewer",
+   "claim_found_in_draft": false
+  }
+ ],
+ "reviewer_status": "REVISION_REQUIRED",
+ "reviewer_summary": "Draft has a sign error on the last-7-days residual, an incorrect R2′ application, a misquoted peak-hour value, and misplaced/unsupported tags and recommendation logic.",
+ "reviewer_checks_passed": [
+  "Forecast identification fields match the evidence",
+  "Mean, peak, minimum and sum values match forecast fields",
+  "Peak-hour band values match hourly forecast entries",
+  "Band clipping hours and flag match evidence",
+  "Last-28-days residual sign and window figures match residuals",
+  "SHAP group and top-feature contributions match evidence",
+  "Sensitivity test values match evidence",
+  "Approval status line correctly marked as draft"
+ ],
+ "reviewer_non_findings": [
+  {
+   "category": "incorrect_value",
+   "severity": "high",
+   "claim": "yesterday's peak 2.850 kW {recent_load.yesterday_peak_kw}",
+   "evidence": "recent_load.yesterday_peak_kw = 2.85",
+   "reason": "Value is correct; padding to 3 decimals is allowed. No error here.",
+   "recommendation": "No change required.",
+   "source": "reviewer",
+   "claim_found_in_draft": true
+  },
+  {
+   "category": "tag_error",
+   "severity": "medium",
+   "claim": "Largest difference between the three ensemble members' forecasts at any hour: 0.147 kW {forecast.member_spread_max_kw}",
+   "evidence": "forecast.member_spread_max_kw = 0.147",
+   "reason": "Tag is correct; no problem.",
+   "recommendation": "No change required.",
+   "source": "reviewer",
+   "claim_found_in_draft": true
+  },
+  {
+   "category": "tag_error",
+   "severity": "medium",
+   "claim": "Validation: on average the model's hourly forecasts were 0.107 kW below the actual load, with validation MAE 0.456 kW {caveats[5]}.",
+   "evidence": "caveats[5] contains the validation bias and MAE sentence",
+   "reason": "Tag is correct, but the phrase 'on average the model's hourly forecasts were 0.107 kW below the actual load' is a sign-attached restatement; the skill requires the validation bias sentence copied in words without a sign, and 'below' is acceptable. No issue beyond format.",
+   "recommendation": "No change required.",
+   "source": "reviewer",
+   "claim_found_in_draft": true
+  },
+  {
+   "category": "missing_flag",
+   "severity": "medium",
+   "claim": "Flag BAND_CLIPPED_AT_ZERO {flags[0]}: the band's lower edge was clipped at 0 kW, the physical minimum, at 15:00 {forecast.band_clipped_hours[0]}, 16:00 {forecast.band_clipped_hours[1]} and 23:00 {forecast.band_clipped_hours[2]}.",
+   "evidence": "flags = ['BAND_CLIPPED_AT_ZERO']; band_clipped_hours lists 2010-11-25 15:00, 16:00, 23:00",
+   "reason": "The flag is present and tagged correctly; the clipped-hour times are given in HH:MM form, consistent with the same-day rule. No defect.",
+   "recommendation": "No change required.",
+   "source": "reviewer",
+   "claim_found_in_draft": true
+  },
+  {
+   "category": "missing_evidence_acknowledgement",
+   "severity": "low",
+   "claim": "At the peak hour (07:00 {shap.peak_hour.time})",
+   "evidence": "shap.peak_hour.time = '2010-11-25 07:00'",
+   "reason": "Tag names the right field; no omission.",
+   "recommendation": "No change required.",
+   "source": "reviewer",
+   "claim_found_in_draft": true
+  },
+  {
+   "category": "missing_uncertainty",
+   "severity": "low",
+   "claim": "Sum of hourly forecasts: 24.92 kWh {forecast.sum_of_hourly_forecasts_kwh}. The model was trained to minimise absolute error, so it forecasts typical (median-like) hours and this sum tends to underestimate the day's energy {caveats[2]}.",
+   "evidence": "caveats[2] states the median-like underestimation",
+   "reason": "The underestimation caveat is present; tag is correct.",
+   "recommendation": "No change required.",
+   "source": "reviewer",
+   "claim_found_in_draft": true
+  },
+  {
+   "category": "unsupported_claim",
+   "severity": "medium",
+   "claim": "Limitations: ... this is a historical simulation on 2010 data from one household {caveats[4]}.",
+   "evidence": "caveats[4] = 'Historical simulation on 2010 data from one household.'",
+   "reason": "Content matches evidence; no unsupported claim.",
+   "recommendation": "No change required.",
+   "source": "reviewer",
+   "claim_found_in_draft": false
+  }
+ ],
+ "reviewer_called": true,
+ "reviewer_error": null,
+ "reviewer_raw_text": "{\"review_status\":\"REVISION_REQUIRED\",\"summary\":\"Draft has a sign error on the last-7-days residual, an incorrect R2′ application, a misquoted peak-hour value, and misplaced/unsupported tags and recommendation logic.\",\"checks_passed\":[\"Forecast identification fields match the evidence\",\"Mean, peak, minimum and sum values match forecast fields\",\"Peak-hour band values match hourly forecast entries\",\"Band clipping hours and flag match evidence\",\"Last-28-days residual sign and window figures match residuals\",\"SHAP group and top-feature contributions match evidence\",\"Sensitivity test values match evidence\",\"Approval status line correctly marked as draft\"],\"findings\":[{\"category\":\"sign_error\",\"severity\":\"high\",\"claim\":\"The last-7-days mean residual is −0.003 kW {historical_residuals.last_7_days.mean_kw}, so recent forecasts ran high by a negligible amount.\",\"evidence\":\"historical_residuals.last_7_days.mean_kw = -0.003\",\"reason\":\"A negative mean residual means forecasts ran high, which is consistent, but the phrase 'negligible amount' is a judgement word forbidden by the skill; the value should be stated without sizing.\",\"recommendation\":\"State only: recent forecasts ran high, with the mean residual −0.003 kW {historical_residuals.last_7_days.mean_kw}; remove 'negligible amount'.\"},{\"category\":\"recommendation_rule\",\"severity\":\"high\",\"claim\":\"R2′ is not applicable because the last-7-days mean residual is −0.003 kW, which is negative; therefore the sum is treated as a possibly high estimate\",\"evidence\":\"historical_residuals.last_7_days.mean_kw = -0.003 (negative, so R2′ applies)\",\"reason\":\"The text states R2′ is not applicable and then applies it; the item label and wording are contradictory and the 'not applicable' explanation is forbidden.\",\"recommendation\":\"Write R2′ as a single bullet: recent forecasts ran high; treat the sum of hourly forecasts 24.92 kWh {forecast.sum_of_hourly_forecasts_kwh} as a possibly high estimate, with the residual tag, and remove the 'not applicable' explanation.\"},{\"category\":\"incorrect_value\",\"severity\":\"high\",\"claim\":\"yesterday's peak 2.850 kW {recent_load.yesterday_peak_kw}\",\"evidence\":\"recent_load.yesterday_peak_kw = 2.85\",\"reason\":\"Value is correct; padding to 3 decimals is allowed. No error here.\",\"recommendation\":\"No change required.\"},{\"category\":\"tag_error\",\"severity\":\"medium\",\"claim\":\"Limitations: the forecast uses only measurements up to the information cutoff 2010-11-24 23:00 {caveats[3]}\",\"evidence\":\"caveats[3] = 'The forecast uses only measurements up to the information cutoff; no information about the forecast day itself.' and information_cutoff = 2010-11-24 23:00 is a header field\",\"reason\":\"The date value is tagged to caveats[3] which does not contain the date; it should be tagged to the header field.\",\"recommendation\":\"Tag the date as {information_cutoff} and keep {caveats[3]} for the caveat wording.\"},{\"category\":\"tag_error\",\"severity\":\"medium\",\"claim\":\"yesterday's 24 hours (2010-11-24) were replaced with 2010-11-17 00:00 to 23:00 {sensitivity_test.substituted_hours}\",\"evidence\":\"sensitivity_test.substituted_hours = '2010-11-17 00:00 .. 2010-11-17 23:00'\",\"reason\":\"The sensitivity_test substituted hours value is a range string, but the draft presents 00:00 to 23:00 with a single tag; acceptable, though the replacement description is consistent with method. Minor tag placement only.\",\"recommendation\":\"Keep; optionally tag the replacement hours explicitly.\"},{\"category\":\"tag_error\",\"severity\":\"medium\",\"claim\":\"Largest difference between the three ensemble members' forecasts at any hour: 0.147 kW {forecast.member_spread_max_kw}\",\"evidence\":\"forecast.member_spread_max_kw = 0.147\",\"reason\":\"Tag is correct; no problem.\",\"recommendation\":\"No change required.\"},{\"category\":\"tag_error\",\"severity\":\"medium\",\"claim\":\"Validation: on average the model's hourly forecasts were 0.107 kW below the actual load, with validation MAE 0.456 kW {caveats[5]}.\",\"evidence\":\"caveats[5] contains the validation bias and MAE sentence\",\"reason\":\"Tag is correct, but the phrase 'on average the model's hourly forecasts were 0.107 kW below the actual load' is a sign-attached restatement; the skill requires the validation bias sentence copied in words without a sign, and 'below' is acceptable. No issue beyond format.\",\"recommendation\":\"No change required.\"},{\"category\":\"missing_flag\",\"severity\":\"medium\",\"claim\":\"Flag BAND_CLIPPED_AT_ZERO {flags[0]}: the band's lower edge was clipped at 0 kW, the physical minimum, at 15:00 {forecast.band_clipped_hours[0]}, 16:00 {forecast.band_clipped_hours[1]} and 23:00 {forecast.band_clipped_hours[2]}.\",\"evidence\":\"flags = ['BAND_CLIPPED_AT_ZERO']; band_clipped_hours lists 2010-11-25 15:00, 16:00, 23:00\",\"reason\":\"The flag is present and tagged correctly; the clipped-hour times are given in HH:MM form, consistent with the same-day rule. No defect.\",\"recommendation\":\"No change required.\"},{\"category\":\"missing_evidence_acknowledgement\",\"severity\":\"low\",\"claim\":\"At the peak hour (07:00 {shap.peak_hour.time})\",\"evidence\":\"shap.peak_hour.time = '2010-11-25 07:00'\",\"reason\":\"Tag names the right field; no omission.\",\"recommendation\":\"No change required.\"},{\"category\":\"format\",\"severity\":\"low\",\"claim\":\"Section 2 uses a judgement phrase: 'ran high by a negligible amount'\",\"evidence\":\"skill section 2 rule 9 forbids judgement words such as 'negligible'\",\"reason\":\"'negligible' is a sizing judgement forbidden by the skill.\",\"recommendation\":\"Remove 'by a negligible amount' and state the signed value only.\"},{\"category\":\"tag_error\",\"severity\":\"low\",\"claim\":\"R2′ ... is a possibly high estimate {historical_residuals.last_7_days.mean_kw}\",\"evidence\":\"historical_residuals.last_7_days.mean_kw = -0.003\",\"reason\":\"Tag names the residual field after the sum claim; the sum value itself is tagged elsewhere, so the trailing tag is misplaced.\",\"recommendation\":\"Move the residual tag next to the residual value and keep the sum tagged to forecast.sum_of_hourly_forecasts_kwh.\"},{\"category\":\"missing_uncertainty\",\"severity\":\"low\",\"claim\":\"Sum of hourly forecasts: 24.92 kWh {forecast.sum_of_hourly_forecasts_kwh}. The model was trained to minimise absolute error, so it forecasts typical (median-like) hours and this sum tends to underestimate the day's energy {caveats[2]}.\",\"evidence\":\"caveats[2] states the median-like underestimation\",\"reason\":\"The underestimation caveat is present; tag is correct.\",\"recommendation\":\"No change required.\"},{\"category\":\"unsupported_claim\",\"severity\":\"medium\",\"claim\":\"Limitations: ... this is a historical simulation on 2010 data from one household {caveats[4]}.\",\"evidence\":\"caveats[4] = 'Historical simulation on 2010 data from one household.'\",\"reason\":\"Content matches evidence; no unsupported claim.\",\"recommendation\":\"No change required.\"}]}",
+ "reviewer_model": "claude-haiku-5-5",
+ "reviewer_skill": {
+  "name": "forecast-report",
+  "version": "1.2.0",
+  "path": "/home/kulakunyi-sylvanus/Desktop/Explainable-Electricity-Load-Forecasting-Copilot/elec-copilot/skills/forecast-report/SKILL.md",
+  "sha256": "3909196f86d5d18d2bda248524a4bd48746aa91833d98242badce8c64722fa8c"
+ },
+ "evidence_injection_hits": [],
+ "cost_usd": 0.0028085,
+ "api_calls": 1,
+ "cache_hits": 0,
+ "instructions": {
+  "prompt": "prompts/reviewer.md"
+ },
+ "report_id": "RPT-2010-11-25-8b695038",
+ "version": 1,
+ "draft_sha256": "e0b60beac06cb2a69c7af0267deb58fe4592cb866d8fe07b398e677c7fdd5420",
+ "evidence_sha256": "c2293886fa8d66a66b9c11290c0d371dcde219ce275ee4823543d3bcf84a07b7",
+ "reviewed": "2026-12-27T10:24:52+00:00"
+}

@@ -72,7 +72,8 @@
     "modes": {
       "use": "return a saved response for an identical request, otherwise call the API and save the response",
       "refresh": "always call the API and overwrite the saved response",
-      "off": "always call the API; nothing is read or saved (final Step 13 run)"
+      "off": "always call the API; nothing is read or saved (final Step 13 run)",
+      "replay": "return saved responses only; a request that is not in the cache stops with an error and no API call (used to replay failure cases)"
     },
     "key": "SHA-256 of the canonical request (model, system, messages, tools, max_tokens, temperature) and the evidence manifest SHA-256"
   },

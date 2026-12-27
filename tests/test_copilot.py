@@ -158,7 +158,7 @@ def test_ledger_holds_no_prompt_or_response_text(env, tmp_path):
     raw = (tmp_path / "ledger.jsonl").read_text()
     assert "Draft summary" not in raw and "Summarise" not in raw and "explanation assistant" not in raw
     keys = set(json.loads(raw.splitlines()[0]))
-    assert keys == {"time", "run_id", "purpose", "round", "model", "request_sha256", "cache", "stop_reason",
+    assert keys == {"time", "run_id", "purpose", "role", "round", "model", "request_sha256", "cache", "stop_reason",
                     "usage", "cost_usd", "cumulative_usd"}
     assert all(p.suffix == ".json" for p in (tmp_path / "cache").rglob("*") if p.is_file())
 

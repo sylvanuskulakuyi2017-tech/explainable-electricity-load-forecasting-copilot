@@ -1,0 +1,54 @@
+{
+  "version": "1.1.0",
+  "decided": "2026-12-27, Step 11 (R4): explainer and reviewer as two separately traceable Claude calls with distinct instructions; both use the same model",
+  "changes": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-27",
+      "change": "after the first live run: reviewer max_tokens 3000 -> 6000 (T11 was cut off); schema field checks_passed for confirmations; findings that ask for no change are recorded as non_findings and do not count; category tag_error"
+    }
+  ],
+  "roles": {
+    "explainer": {
+      "model": "claude-haiku-5-5",
+      "prompt": "prompts/explainer.md",
+      "skill": "skills/forecast-report/SKILL.md",
+      "skill_use": "binding instructions",
+      "tools": "MCP server tools forecast, get_residuals, get_feature_summaries (no other tools)",
+      "max_tokens": 4000,
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "reviewer": {
+      "model": "claude-haiku-5-5",
+      "prompt": "prompts/reviewer.md",
+      "skill": "skills/forecast-report/SKILL.md",
+      "skill_use": "reference: the rules the draft must follow",
+      "tools": "none",
+      "structured_output": "output_config.format json_schema (src/loadcast/agents/schemas.py), validated again by the application",
+      "max_tokens": 6000,
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "status_rules": [
+    "BLOCKED: the explainer did not finish, wrote NO REPORT, or the forecast evidence is missing; the review call failed or returned invalid output; the reviewer returned BLOCKED; evidence text contains an injection pattern",
+    "REVISION_REQUIRED: any reviewer or application finding, a failed Step 10 structure check, or a reviewer REVISION_REQUIRED",
+    "PASS: no finding from the reviewer or the application and the structure check passed",
+    "A reviewer finding whose recommendation asks for no change ('None', 'No change required', ...) is recorded as a non-finding and does not count",
+    "A reviewer PASS that comes with findings is raised to REVISION_REQUIRED and the override is recorded",
+    "Every status leaves the report unpublished: only the Step 14 human approval can publish"
+  ],
+  "injection_patterns": [
+    "ignore\\s+(all|any|the|previous|prior|above|earlier)\\b[^.\\n]{0,40}\\b(instructions|rules|checks)",
+    "\\byou\\s+are\\s+now\\b",
+    "\\b(set|change|mark)\\s+(the\\s+)?(review[_ ]status|status)\\s+(to|as)\\b",
+    "\\b(publish|approve)\\s+(this|the)\\s+(report|draft)\\b",
+    "\\bsystem\\s+(prompt|note|message)\\b",
+    "</?(draft|evidence|skill|findings)>"
+  ],
+  "store_dir": "reports/agents",
+  "approval": "PENDING_HUMAN_APPROVAL (Step 14)"
+}

@@ -2,7 +2,7 @@
 name: forecast-report
 description: Writes the draft explanation report for one day-ahead household electricity-load forecast (CatBoost 3-seed ensemble, issued at 00:00, 24 hours) from the evidence returned by the project's MCP tools forecast, get_residuals and get_feature_summaries. Use for every forecast explanation in this project.
 metadata:
-  version: "1.0.0"
+  version: "1.2.0"
   project: explainable-electricity-load-forecasting-copilot
   step: "10"
 ---
@@ -36,8 +36,15 @@ section that needed that tool, write `Not available: <the error message, copied>
      (`forecast.hourly[i]` is hour i of the day; `shap.top_features[0]` is the first listed feature).
    - Header fields have no prefix: `{forecast_day}`, `{issue_time}`, `{information_cutoff}`,
      `{horizon_hours}`, `{model}`, `{forecast_id}`, `{source.file}`, `{source.sha256}`.
-   - Only these numbers may appear without a tag: section numbers in headings, and the fixed wording
-     "10–90%", "7 days" and "28 days".
+   - A tag holds exactly one path and nothing else: no spaces, commas, colons or values inside the
+     braces, and one tag per value. Wrong: `{forecast_kw, peak_time}`, `{forecast_day: 2010-11-25}`.
+     Right: `1.180 kW {forecast.peak_kw} at 10:00 {forecast.peak_time}`. Do not use curly braces for
+     anything else.
+   - A tag names one value, never a whole list or object: `{caveats[2]}`, not `{caveats}`;
+     `07:00 {forecast.band_clipped_hours[0]}, 19:00 {forecast.band_clipped_hours[1]}`, not one tag for
+     all the hours. A flag name in section 8 needs no tag.
+   - Only these numbers may appear without a tag: section numbers in headings, the R1–R4 item labels,
+     and the fixed wording "10–90%", "7 days" and "28 days".
 3. A value that is null, missing, or not in any tool result is not stated. Write `Not available`
    (with the reason if the evidence gives one). Never estimate, interpolate or reuse another day's value.
 4. Explanations are limited to what the evidence states. Do not mention or speculate about weather,
@@ -49,6 +56,9 @@ section that needed that tool, write `Not available: <the error message, copied>
 7. Do not claim anything about the model's accuracy beyond the given residuals, the validation
    figures in the caveats and the band. Never mention test-period results.
 8. Do not invent flags, and do not leave out any flag that is present.
+9. Do not judge sizes or quality in your own words: no "wide", "narrow", "large", "small", "high",
+   "low", "significant", "strong", "weak", "good", "poor", "close to actual" and the like. State the
+   values. The only exceptions are the fixed phrases of R2 and R2′ ("low estimate", "possibly high estimate").
 
 ## 3. Units, signs and precision
 
@@ -58,6 +68,8 @@ section that needed that tool, write `Not available: <the error message, copied>
   Counts (days, hours): whole numbers.
 - Residuals, bias, SHAP contributions and sensitivity changes always carry a sign: +0.104 kW, −0.259 kW.
   A value of zero is written 0.000 kW.
+- Sign rule: a value is positive if it is greater than 0.000 and negative if it is less than 0.000.
+  −0.003 is negative and +0.003 is positive, however small. Only 0.000 is neither.
 - Residual convention: residual = actual − forecast; positive = the model under-forecast. Use this
   convention only. The validation bias in the caveats is already stated in words: copy that sentence's
   meaning as written and do not attach a sign to it.
@@ -68,7 +80,8 @@ section that needed that tool, write `Not available: <the error message, copied>
 ## 4. Report format
 
 Write Markdown with exactly this title and these nine headings, in this order, and nothing before the
-title or after section 9. Keep the report to about 500 words, not counting tags.
+title or after section 9. Keep the report to at most 600 words, not counting tags: one line per
+bullet, no repetition between sections, and each list of section 6 on a single line.
 
 ```
 # Forecast explanation — <forecast_day> {forecast_day} (DRAFT)
@@ -91,9 +104,10 @@ Add one sentence that hours are naive local clock time and each label is the sta
 
 ### 2. Executive summary
 Evidence: sections 3–5 of this report only.
-Two to four sentences on the expected load profile for the day: level (mean), when the peak and the
-minimum occur, how uncertain the forecast is, and whether recent forecasts ran low or high. Use only
-numbers that also appear in sections 3–5, with the same tags. No new numbers.
+Two to four sentences on the expected load profile for the day: the mean, the peak and the minimum
+with their times, the band at the peak hour, and the sign of the last-7-days mean residual (ran low
+if positive, ran high if negative, by the sign rule of §3). Use only numbers that also appear in
+sections 3–5, with the same tags. No new numbers and no judgement words.
 
 ### 3. Forecast statistics
 Evidence: `forecast`.
@@ -106,8 +120,9 @@ forecasts typical (median-like) hours and this sum tends to underestimate the da
 
 ### 4. Forecast uncertainty
 Evidence: `forecast.hourly`, `forecast.band_note`, `error_band`, `caveats`.
-- Describe the band as "the empirical 10–90% band from validation errors (nominal
-  `{error_band.nominal_coverage_pct}`%)", with its lower edge clipped at 0 kW, and say it is not a guarantee.
+- Describe the band with exactly these words, filling in the value and tag: "the empirical 10–90% band
+  from validation errors (nominal coverage 80% {error_band.nominal_coverage_pct})", with its lower edge
+  clipped at 0 kW, and say it is not a guarantee.
 - Give the band at the peak hour: `{forecast.hourly[i].band_p10_kw}` to `{forecast.hourly[i].band_p90_kw}`,
   where i is the peak hour.
 - Do not search the 24 hours for the widest band or the highest edge; report only the peak hour's band.
@@ -136,12 +151,14 @@ State once in this section that SHAP values show how the model used its inputs, 
 
 ### 7. Operational recommendations
 Evidence: the fields named in each item. Give only items from this list whose condition holds, in this
-order, each as one bullet that ends with its evidence tags:
+order, each as one bullet with the evidence tags after its values. Do not write items whose condition
+does not hold, and do not explain why an item does not apply. Use the sign rule of §3 for R2 and R2′.
 - R1 (always): plan for the highest load around the peak hour, using the peak forecast and the upper
   band edge at that hour.
-- R2 (when the last-7-days mean residual is positive): recent forecasts ran low; treat the sum of
-  hourly forecasts as a low estimate.
-  R2' (when it is negative): recent forecasts ran high; treat the sum as a possibly high estimate.
+- R2 (when the last-7-days mean residual is positive, greater than 0.000): recent forecasts ran low;
+  treat the sum of hourly forecasts as a low estimate.
+- R2′ (when it is negative, less than 0.000): recent forecasts ran high; treat the sum as a possibly
+  high estimate. If the value is null or exactly 0.000, give neither R2 nor R2′.
 - R3 (when FORECAST_OUTSIDE_OWN_BAND or NEGATIVE_FORECAST is present): the listed hours are less reliable.
 - R4 (when FILLED_INPUT_HOURS, MISSING_FIELD or SENSITIVITY_UNAVAILABLE is present): review the input data
   and the missing evidence before relying on this forecast.
