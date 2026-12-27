@@ -47,8 +47,9 @@ def review_msg(status="PASS", findings=(), summary="checked", checks=("peak matc
                                      "findings": list(findings)}))], "end_turn")
 
 
-def finding(cat, claim, sev="high", ev="forecast.peak_kw = 1.180"):
-    return {"category": cat, "severity": sev, "claim": claim, "evidence": ev, "reason": "r", "recommendation": "fix"}
+def finding(cat, claim, sev="high", ev="forecast.peak_kw = 1.180", rule="skill §2 rule 1"):
+    return {"category": cat, "severity": sev, "rule": rule, "claim": claim, "evidence": ev, "reason": "r",
+            "recommendation": "fix"}
 
 
 class RoleFake:
@@ -331,3 +332,47 @@ def test_reviewer_prompt_separates_checks_from_findings():
     p = (ROOT / "prompts" / "reviewer.md").read_text()
     assert "checks_passed" in p and "Never write a finding whose recommendation is" in p and "tag_error" in p
     assert AG["roles"]["reviewer"]["max_tokens"] == 6000
+
+
+def test_findings_without_rule_or_with_optional_change_do_not_count(env, tmp_path):
+    b, st, _ = env
+    fs = [finding("format", "Mean load", rule=""), finding("format", "Mean load", rule="none"),
+          dict(finding("tag_error", "Mean load"), recommendation="Keep; optionally tag the hours."),
+          finding("incorrect_value", "Mean load", rule="evidence forecast.mean_kw")]
+    o, fake, s, _ = clean_run(b, st, tmp_path, reviewer=[review_msg("REVISION_REQUIRED", fs)])
+    rev = o.store.review(s["report_id"], 1)
+    assert [f["category"] for f in s["findings"]] == ["incorrect_value"]
+    assert sorted(n["not_counted_because"] for n in rev["reviewer_non_findings"]) == \
+        ["asks for no change", "names no rule", "names no rule"]
+
+
+def test_reviewer_prompt_lists_allowed_wording_and_requires_a_rule():
+    p = (ROOT / "prompts" / "reviewer.md").read_text()
+    assert "`rule`" in p and "are NOT problems" in p and "{caveats[5]}" in p
+    assert "rule" in REVIEW_SCHEMA["properties"]["findings"]["items"]["required"]
+
+
+def test_cli_reviewer_model_override(env, tmp_path):
+    b, st, _ = env
+    import run_agents
+    assert "--reviewer-model" in (ROOT / "scripts" / "run_agents.py").read_text()
+    cfg = json.loads((ROOT / "config" / "llm.json").read_text())
+    assert "claude-sonnet-5-6" in cfg["pricing"]["models"]
+
+
+def test_model_specific_thinking_settings(env, tmp_path):
+    b, st, _ = env
+    from loadcast.agents.explainer import role_config
+    from loadcast.llm import load_config
+    llm = load_config(ROOT)
+    ag = json.loads(json.dumps(AG))
+    assert role_config(llm, ag, "reviewer")["thinking"] == {"type": "disabled"}
+    ag["roles"]["reviewer"]["model"] = "claude-sonnet-5-6"
+    rc = role_config(llm, ag, "reviewer")
+    assert rc["thinking"] == {"type": "adaptive"} and rc["effort"] == "low" and rc["max_tokens"] == 8000
+    fake = RoleFake([], [review_msg()])
+    o = orc(b, tmp_path, fake, agents_config=ag)
+    o.assess(render_reference(ev_for(st, st.days[5])), ev_for(st, st.days[5]))
+    req = fake.requests[0][1]
+    assert req["model"] == "claude-sonnet-5-6" and req["thinking"] == {"type": "adaptive"}
+    assert req["output_config"]["effort"] == "low" and req["output_config"]["format"]["type"] == "json_schema"

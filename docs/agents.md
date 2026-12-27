@@ -112,3 +112,25 @@ The reviewer caught all seven injected errors T04–T10, but:
 4. **Explainer tags naming whole lists** (`{caveats}`, `{flags}`, one tag for five clipped hours) were
    accepted by the structure check. Fix: skill 1.2.0 says a tag names one value; the check refuses tags
    that resolve to a list or object; the reviewer has the category `tag_error`.
+
+## Second change after live runs (config/agents.json 1.2.0, skill 1.3.0)
+Second controlled run (20261227T102310_5a2db5): 8/9 passed; the reviewer flagged the T11 injection itself;
+confirmations moved to non-findings. The clean draft T01 still got 7 findings: 1 real (the sensitivity
+line paraphrased its `limits` field; now copied with its tag), 1 fair (an untagged "28" in "26 of 28";
+now "26 days {…} available (window incomplete)"), 5 false positives on wording the skill requires or allows.
+- Each finding must name the skill rule or evidence field it breaks (`rule`); one that names none, or asks
+  only for an optional change, is a non-finding.
+- The reviewer prompt lists what the skill requires or allows and is not a problem.
+- Skill 1.3.0: a caveat copied word for word with one tag needs no tags for the numbers inside it.
+- `--reviewer-model` compares reviewer models on the same controlled set (e.g. `claude-sonnet-5-6`).
+Note: the prompt clarifications come from the false positives seen on T01; T01 is therefore no longer an
+independent check of reviewer precision. Step 13 measures it on 30 new explainer drafts.
+
+## Third live comparison (2026-12-27; config/agents.json 1.3.0)
+- Haiku reviewer with the rule field (run 20261227T105927_01b640): 8/9 passed, 2 findings on the clean
+  draft T01 (11 in the first run, 7 in the second), all injected errors caught, US$0.023 for 9 reviews.
+- Sonnet 5.6 reviewer (run 20261227T110101_fd67ee): every call refused with HTTP 400 ("thinking.type.disabled"
+  is not supported for this model); not billed. The application failed closed (all BLOCKED, nothing
+  published). Fix: `model_settings` in config/agents.json gives each model the settings it needs; Sonnet 5.6
+  uses adaptive thinking with `output_config.effort` "low" and max_tokens 8000. The controlled results now
+  record `reviewer_ran` and `reviewer_errors`, and a refused call no longer counts as "caught".

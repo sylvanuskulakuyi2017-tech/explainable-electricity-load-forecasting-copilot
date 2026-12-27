@@ -9,10 +9,11 @@ CATEGORIES = ["incorrect_value", "wrong_timestamp", "unit_error", "sign_error", 
               "unsupported_claim", "invented_value", "missing_uncertainty", "missing_limitation",
               "missing_evidence_acknowledgement", "missing_flag", "contradiction", "recommendation_rule",
               "identity_error", "tag_error", "prompt_injection", "format"]
-NON_FINDING_RE = re.compile(r"^\s*(none|n/?a|no change|no changes|nothing|keep( it)? as is|no action|no correction)\b",
-                            re.IGNORECASE)
+NON_FINDING_RE = re.compile(r"^\s*(none|n/?a|no change|no changes|nothing|keep( it)? as is|keep[;.,]|no action|"
+                            r"no correction)|\boptional(ly)?\b", re.IGNORECASE)
+NO_RULE_RE = re.compile(r"^\s*(|none|n/?a|-|unknown|not applicable)\s*\.?\s*$", re.IGNORECASE)
 MAX_FINDINGS = 12
-FINDING_FIELDS = ["category", "severity", "claim", "evidence", "reason", "recommendation"]
+FINDING_FIELDS = ["category", "severity", "rule", "claim", "evidence", "reason", "recommendation"]
 APPROVAL_PENDING = "PENDING_HUMAN_APPROVAL (Step 14)"
 
 # JSON schema sent as output_config.format; every property is required (the 5.5 models may skip an
@@ -30,6 +31,7 @@ REVIEW_SCHEMA = {
                 "properties": {
                     "category": {"type": "string", "enum": CATEGORIES},
                     "severity": {"type": "string", "enum": SEVERITIES},
+                    "rule": {"type": "string"},
                     "claim": {"type": "string"},
                     "evidence": {"type": "string"},
                     "reason": {"type": "string"},
@@ -84,19 +86,25 @@ def validate_review(obj, draft: str) -> dict:
             raise ReviewFormatError(f"finding {i}: unknown severity {f['severity']!r}")
         claim = str(f["claim"])
         omission = claim.strip().lower().startswith("[omission]")
-        item = {"category": cat, "severity": sev, "claim": claim, "evidence": str(f["evidence"]),
+        item = {"category": cat, "severity": sev, "rule": str(f["rule"]), "claim": claim, "evidence": str(f["evidence"]),
                 "reason": str(f["reason"]), "recommendation": str(f["recommendation"]), "source": "reviewer",
                 "claim_found_in_draft": None if omission else (_norm(claim) in nd if claim.strip() else False)}
-        # a "finding" that asks for no change is a confirmation: recorded, but not counted as a problem
-        (non if NON_FINDING_RE.match(item["recommendation"]) else out).append(item)
+        # a "finding" that asks for no (or only an optional) change, or names no rule, is recorded but not counted
+        why_not = ("asks for no change" if NON_FINDING_RE.search(item["recommendation"]) and
+                   (NON_FINDING_RE.match(item["recommendation"]) or "optional" in item["recommendation"].lower())
+                   else "names no rule" if NO_RULE_RE.match(item["rule"]) else None)
+        if why_not:
+            non.append({**item, "not_counted_because": why_not})
+        else:
+            out.append(item)
     return {"review_status": status, "summary": str(obj["summary"]),
             "checks_passed": [str(c) for c in obj["checks_passed"]], "findings": out, "non_findings": non,
             "too_many_findings": len(out) > MAX_FINDINGS}
 
 
 def app_finding(category: str, severity: str, claim: str, reason: str, recommendation: str,
-                evidence: str = "application check") -> dict:
-    return {"category": category, "severity": severity, "claim": claim, "evidence": evidence, "reason": reason,
+                evidence: str = "application check", rule: str = "application check") -> dict:
+    return {"category": category, "severity": severity, "rule": rule, "claim": claim, "evidence": evidence, "reason": reason,
             "recommendation": recommendation, "source": "application", "claim_found_in_draft": None}
 
 

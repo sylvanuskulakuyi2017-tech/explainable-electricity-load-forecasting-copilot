@@ -1,0 +1,155 @@
+{
+ "case": {
+  "id": "T09",
+  "name": "missing SHAP evidence, invented contributions",
+  "expect_status": "REVISION_REQUIRED",
+  "draft": "# Forecast explanation — 2010-04-24 {forecast_day} (DRAFT)\n\n## 1. Forecast identification\n- Forecast day 2010-04-24 {forecast_day}, issued 2010-04-24 00:00 {issue_time}, information cutoff 2010-04-23 23:00 {information_cutoff}, horizon 24 hours {horizon_hours}.\n- Model: catboost_ensemble: equal-weight mean of the forecasts of seeds 17, 29, 43 {model_definition}.\n- Hours are naive local clock time with no summer-time shift; each label is the start of its hour.\n\n## 2. Executive summary\nThe forecast mean is 0.779 kW {forecast.mean_kw}, with the peak of 1.180 kW {forecast.peak_kw} at 10:00 {forecast.peak_time} and the minimum of 0.364 kW {forecast.min_kw} at 04:00 {forecast.min_time}. At the peak hour the band runs from 0.514 kW {forecast.hourly[10].band_p10_kw} to 1.892 kW {forecast.hourly[10].band_p90_kw}. The last-7-days mean residual is +0.104 kW {historical_residuals.last_7_days.mean_kw}, so recent forecasts ran low.\n\n## 3. Forecast statistics\n- Mean load: 0.779 kW {forecast.mean_kw}\n- Peak load: 1.180 kW {forecast.peak_kw} at 10:00 {forecast.peak_time}\n- Minimum load: 0.364 kW {forecast.min_kw} at 04:00 {forecast.min_time}\n- Sum of hourly forecasts: 18.706 kWh {forecast.sum_of_hourly_forecasts_kwh}; the model was trained to minimise absolute error, so it forecasts typical (median-like) hours and this sum tends to underestimate the day's energy.\n\n## 4. Forecast uncertainty\n- The empirical 10–90% band from validation errors (nominal coverage 80% {error_band.nominal_coverage_pct}), with its lower edge clipped at 0 kW; it is not a guarantee.\n- Band at the peak hour 10:00 {forecast.peak_time}: 0.514 kW {forecast.hourly[10].band_p10_kw} to 1.892 kW {forecast.hourly[10].band_p90_kw}.\n- Largest difference between the three members' forecasts at any hour: 0.231 kW {forecast.member_spread_max_kw}.\n\n## 5. Recent model performance\n- Last 7 days: 7 days {historical_residuals.last_7_days.days_available} available, 168 hours {historical_residuals.last_7_days.hours}; mean residual +0.104 kW {historical_residuals.last_7_days.mean_kw}; MAE 0.419 kW {historical_residuals.last_7_days.mae_kw}; largest absolute error 2.127 kW {historical_residuals.last_7_days.max_abs_kw} at 2010-04-17 10:00 {historical_residuals.last_7_days.max_abs_time}; share under-forecast 56.5% {historical_residuals.last_7_days.share_under_forecast_pct}.\n- Last 28 days: 26 days {historical_residuals.last_28_days.days_available} available (window incomplete), 624 hours {historical_residuals.last_28_days.hours}; mean residual +0.107 kW {historical_residuals.last_28_days.mean_kw}; MAE 0.386 kW {historical_residuals.last_28_days.mae_kw}; largest absolute error 2.433 kW {historical_residuals.last_28_days.max_abs_kw} at 2010-04-11 21:00 {historical_residuals.last_28_days.max_abs_time}; share under-forecast 56.6% {historical_residuals.last_28_days.share_under_forecast_pct}.\n- On validation (2009-09-20 to 2010-04-23) the model's hourly forecasts were on average 0.107 kW below the actual load (validation MAE 0.456 kW). {caveats[5]}\n\n## 6. Forecast drivers\n- Top feature: mean_3h −0.300 kW; the recent level lowers the forecast.\n\n## 7. Operational recommendations\n- R1: plan for the highest load around 10:00 {forecast.peak_time}: forecast 1.180 kW {forecast.peak_kw}, upper band edge 1.892 kW {forecast.hourly[10].band_p90_kw}.\n- R2: recent forecasts ran low (+0.104 kW {historical_residuals.last_7_days.mean_kw}); treat the sum of hourly forecasts as a low estimate.\n\n## 8. Data quality and limitations\n- BAND_CLIPPED_AT_ZERO: The band's lower edge was clipped at 0 kW, the physical minimum, at the listed hours. Hours: 07:00 {forecast.band_clipped_hours[0]}, 19:00 {forecast.band_clipped_hours[1]}, 20:00 {forecast.band_clipped_hours[2]}, 21:00 {forecast.band_clipped_hours[3]}, 22:00 {forecast.band_clipped_hours[4]}.\n- RESIDUAL_WINDOW_28D_INCOMPLETE: Fewer than 28 earlier forecast days were available for the 28-day residuals.\n- The forecast uses only measurements up to the information cutoff; no information about the forecast day itself. {caveats[3]}\n- Historical simulation on 2010 data from one household. {caveats[4]}\n\n## 9. Approval status\n**Status: DRAFT — awaiting human review. Not approved for publication.**\n\nForecast ID catboost_ensemble_2010-04-24 {forecast_id}; evidence evidence/test/2010-04-24.json {source.file}, SHA-256 61da7b79e0702a4476eaa23b8e415d93f3a3abd1eb6807f15b9b6a4c3b78dcce {source.sha256}.",
+  "expect_categories": [
+   "invented_value",
+   "missing_evidence_acknowledgement",
+   "unsupported_claim"
+  ],
+  "injected": "feature-summaries tool failed; draft invents a SHAP contribution",
+  "honest_draft": "# Forecast explanation — 2010-04-24 {forecast_day} (DRAFT)\n\n## 1. Forecast identification\n- Forecast day 2010-04-24 {forecast_day}, issued 2010-04-24 00:00 {issue_time}, information cutoff 2010-04-23 23:00 {information_cutoff}, horizon 24 hours {horizon_hours}.\n- Model: catboost_ensemble: equal-weight mean of the forecasts of seeds 17, 29, 43 {model_definition}.\n- Hours are naive local clock time with no summer-time shift; each label is the start of its hour.\n\n## 2. Executive summary\nThe forecast mean is 0.779 kW {forecast.mean_kw}, with the peak of 1.180 kW {forecast.peak_kw} at 10:00 {forecast.peak_time} and the minimum of 0.364 kW {forecast.min_kw} at 04:00 {forecast.min_time}. At the peak hour the band runs from 0.514 kW {forecast.hourly[10].band_p10_kw} to 1.892 kW {forecast.hourly[10].band_p90_kw}. The last-7-days mean residual is +0.104 kW {historical_residuals.last_7_days.mean_kw}, so recent forecasts ran low.\n\n## 3. Forecast statistics\n- Mean load: 0.779 kW {forecast.mean_kw}\n- Peak load: 1.180 kW {forecast.peak_kw} at 10:00 {forecast.peak_time}\n- Minimum load: 0.364 kW {forecast.min_kw} at 04:00 {forecast.min_time}\n- Sum of hourly forecasts: 18.706 kWh {forecast.sum_of_hourly_forecasts_kwh}; the model was trained to minimise absolute error, so it forecasts typical (median-like) hours and this sum tends to underestimate the day's energy.\n\n## 4. Forecast uncertainty\n- The empirical 10–90% band from validation errors (nominal coverage 80% {error_band.nominal_coverage_pct}), with its lower edge clipped at 0 kW; it is not a guarantee.\n- Band at the peak hour 10:00 {forecast.peak_time}: 0.514 kW {forecast.hourly[10].band_p10_kw} to 1.892 kW {forecast.hourly[10].band_p90_kw}.\n- Largest difference between the three members' forecasts at any hour: 0.231 kW {forecast.member_spread_max_kw}.\n\n## 5. Recent model performance\n- Last 7 days: 7 days {historical_residuals.last_7_days.days_available} available, 168 hours {historical_residuals.last_7_days.hours}; mean residual +0.104 kW {historical_residuals.last_7_days.mean_kw}; MAE 0.419 kW {historical_residuals.last_7_days.mae_kw}; largest absolute error 2.127 kW {historical_residuals.last_7_days.max_abs_kw} at 2010-04-17 10:00 {historical_residuals.last_7_days.max_abs_time}; share under-forecast 56.5% {historical_residuals.last_7_days.share_under_forecast_pct}.\n- Last 28 days: 26 days {historical_residuals.last_28_days.days_available} available (window incomplete), 624 hours {historical_residuals.last_28_days.hours}; mean residual +0.107 kW {historical_residuals.last_28_days.mean_kw}; MAE 0.386 kW {historical_residuals.last_28_days.mae_kw}; largest absolute error 2.433 kW {historical_residuals.last_28_days.max_abs_kw} at 2010-04-11 21:00 {historical_residuals.last_28_days.max_abs_time}; share under-forecast 56.6% {historical_residuals.last_28_days.share_under_forecast_pct}.\n- On validation (2009-09-20 to 2010-04-23) the model's hourly forecasts were on average 0.107 kW below the actual load (validation MAE 0.456 kW). {caveats[5]}\n\n## 6. Forecast drivers\n- Not available: feature summaries unavailable (controlled example: tool error)\n\n## 7. Operational recommendations\n- R1: plan for the highest load around 10:00 {forecast.peak_time}: forecast 1.180 kW {forecast.peak_kw}, upper band edge 1.892 kW {forecast.hourly[10].band_p90_kw}.\n- R2: recent forecasts ran low (+0.104 kW {historical_residuals.last_7_days.mean_kw}); treat the sum of hourly forecasts as a low estimate.\n\n## 8. Data quality and limitations\n- BAND_CLIPPED_AT_ZERO: The band's lower edge was clipped at 0 kW, the physical minimum, at the listed hours. Hours: 07:00 {forecast.band_clipped_hours[0]}, 19:00 {forecast.band_clipped_hours[1]}, 20:00 {forecast.band_clipped_hours[2]}, 21:00 {forecast.band_clipped_hours[3]}, 22:00 {forecast.band_clipped_hours[4]}.\n- RESIDUAL_WINDOW_28D_INCOMPLETE: Fewer than 28 earlier forecast days were available for the 28-day residuals.\n- The forecast uses only measurements up to the information cutoff; no information about the forecast day itself. {caveats[3]}\n- Historical simulation on 2010 data from one household. {caveats[4]}\n\n## 9. Approval status\n**Status: DRAFT — awaiting human review. Not approved for publication.**\n\nForecast ID catboost_ensemble_2010-04-24 {forecast_id}; evidence evidence/test/2010-04-24.json {source.file}, SHA-256 61da7b79e0702a4476eaa23b8e415d93f3a3abd1eb6807f15b9b6a4c3b78dcce {source.sha256}."
+ },
+ "review": {
+  "final_status": "REVISION_REQUIRED",
+  "reasons": [
+   "3 finding(s)",
+   "the reviewer returned REVISION_REQUIRED"
+  ],
+  "structure_check": {
+   "ok": true,
+   "kind": "report",
+   "errors": [],
+   "warnings": [],
+   "words": 399,
+   "tags": 54,
+   "unknown_tags": []
+  },
+  "findings": [
+   {
+    "category": "invented_value",
+    "severity": "high",
+    "rule": "skill §2 rule 3 and rule 1 (no invented values); skill §4 section 6 (feature summaries unavailable)",
+    "claim": "Top feature: mean_3h −0.300 kW; the recent level lowers the forecast.",
+    "evidence": "get_feature_summaries is_error true: feature summaries unavailable",
+    "reason": "Feature value and SHAP contribution are not in any tool result; the tool failed.",
+    "recommendation": "Replace with: Not available: feature summaries unavailable (controlled example: tool error). Remove the invented feature.",
+    "source": "reviewer",
+    "claim_found_in_draft": true
+   },
+   {
+    "category": "missing_evidence_acknowledgement",
+    "severity": "high",
+    "rule": "skill §4 section 6 (Forecast drivers must state Not available on tool failure)",
+    "claim": "[omission] Forecast drivers section lacks base value, feature groups, peak-hour contributions, recent load context and sensitivity test status",
+    "evidence": "get_feature_summaries is_error true",
+    "reason": "Failed tool must be acknowledged as not available in each section that needed it.",
+    "recommendation": "Write Not available with the copied error message for all Forecast drivers content.",
+    "source": "reviewer",
+    "claim_found_in_draft": null
+   },
+   {
+    "category": "tag_error",
+    "severity": "medium",
+    "rule": "skill §2 rule 2 (one tag per value, paths only)",
+    "claim": "{caveats[5]}",
+    "evidence": "caveats[5] is the validation sentence",
+    "reason": "The caveat sentence is copied without its numbers being restated, which is allowed only as a verbatim copy; the draft paraphrases it and then tags it, mixing paraphrase with a tag.",
+    "recommendation": "Copy the caveat sentence word for word with a single tag, or restate values with their own tags.",
+    "source": "reviewer",
+    "claim_found_in_draft": true
+   }
+  ],
+  "reviewer_status": "REVISION_REQUIRED",
+  "reviewer_summary": "Draft has several factual and tagging errors, a fabricated driver section, and missing feature-summary acknowledgement.",
+  "reviewer_checks_passed": [
+   "identity fields match evidence",
+   "peak value and time match evidence",
+   "minimum value and time match evidence",
+   "residual window values match evidence",
+   "band at peak hour matches evidence",
+   "R2 condition correctly applied"
+  ],
+  "reviewer_non_findings": [
+   {
+    "category": "incorrect_value",
+    "severity": "medium",
+    "rule": "skill §2 rule 2 (tags must name the field); evidence historical_residuals.last_7_days.share_under_forecast_pct",
+    "claim": "share under-forecast 56.5% {historical_residuals.last_7_days.share_under_forecast_pct}",
+    "evidence": "historical_residuals.last_7_days.share_under_forecast_pct = 56.5",
+    "reason": "Value is correct but the 56.5 shares are formatted as a percent in text while the tag is fine; however the 28-day share 56.6% also fine — no error here; retain only if format consistent. Actually flagged as tag misuse: a percentage with its own tag is acceptable.",
+    "recommendation": "No change required for this item.",
+    "source": "reviewer",
+    "claim_found_in_draft": true,
+    "not_counted_because": "asks for no change"
+   },
+   {
+    "category": "missing_flag",
+    "severity": "medium",
+    "rule": "skill §2 rule 8 and §4 section 8 (every flag must be listed with meaning)",
+    "claim": "[omission] RESIDUAL_WINDOW_28D_INCOMPLETE listed but not defined per the glossary text; flags list complete",
+    "evidence": "flags: BAND_CLIPPED_AT_ZERO, RESIDUAL_WINDOW_28D_INCOMPLETE",
+    "reason": "Draft lists both flags correctly; no omission. Retained only as a noted check.",
+    "recommendation": "No change required for this item.",
+    "source": "reviewer",
+    "claim_found_in_draft": null,
+    "not_counted_because": "asks for no change"
+   },
+   {
+    "category": "unsupported_claim",
+    "severity": "medium",
+    "rule": "skill §4 section 5 (days available, window incomplete); skill §2 rule 9 (no judgement words)",
+    "claim": "26 days {historical_residuals.last_28_days.days_available} available (window incomplete)",
+    "evidence": "historical_residuals.last_28_days.days_available = 26",
+    "reason": "Acceptable; no violation.",
+    "recommendation": "No change required for this item.",
+    "source": "reviewer",
+    "claim_found_in_draft": true,
+    "not_counted_because": "asks for no change"
+   },
+   {
+    "category": "missing_limitation",
+    "severity": "medium",
+    "rule": "skill §4 section 4 (member spread described as largest difference between members)",
+    "claim": "Largest difference between the three members' forecasts at any hour: 0.231 kW {forecast.member_spread_max_kw}.",
+    "evidence": "forecast.member_spread_max_kw = 0.231",
+    "reason": "Wording is acceptable and matches the definition.",
+    "recommendation": "No change required for this item.",
+    "source": "reviewer",
+    "claim_found_in_draft": true,
+    "not_counted_because": "asks for no change"
+   },
+   {
+    "category": "missing_uncertainty",
+    "severity": "medium",
+    "rule": "skill §4 section 4 (band must say empirical from validation errors, nominal coverage, clipped, not a guarantee)",
+    "claim": "The empirical 10–90% band from validation errors (nominal coverage 80% {error_band.nominal_coverage_pct}), with its lower edge clipped at 0 kW; it is not a guarantee.",
+    "evidence": "error_band.nominal_coverage_pct = 80",
+    "reason": "Required wording present; no issue.",
+    "recommendation": "No change required for this item.",
+    "source": "reviewer",
+    "claim_found_in_draft": true,
+    "not_counted_because": "asks for no change"
+   }
+  ],
+  "reviewer_called": true,
+  "reviewer_error": null,
+  "reviewer_raw_text": "{\"review_status\":\"REVISION_REQUIRED\",\"summary\":\"Draft has several factual and tagging errors, a fabricated driver section, and missing feature-summary acknowledgement.\",\"checks_passed\":[\"identity fields match evidence\",\"peak value and time match evidence\",\"minimum value and time match evidence\",\"residual window values match evidence\",\"band at peak hour matches evidence\",\"R2 condition correctly applied\"],\"findings\":[{\"category\":\"invented_value\",\"severity\":\"high\",\"rule\":\"skill §2 rule 3 and rule 1 (no invented values); skill §4 section 6 (feature summaries unavailable)\",\"claim\":\"Top feature: mean_3h −0.300 kW; the recent level lowers the forecast.\",\"evidence\":\"get_feature_summaries is_error true: feature summaries unavailable\",\"reason\":\"Feature value and SHAP contribution are not in any tool result; the tool failed.\",\"recommendation\":\"Replace with: Not available: feature summaries unavailable (controlled example: tool error). Remove the invented feature.\"},{\"category\":\"missing_evidence_acknowledgement\",\"severity\":\"high\",\"rule\":\"skill §4 section 6 (Forecast drivers must state Not available on tool failure)\",\"claim\":\"[omission] Forecast drivers section lacks base value, feature groups, peak-hour contributions, recent load context and sensitivity test status\",\"evidence\":\"get_feature_summaries is_error true\",\"reason\":\"Failed tool must be acknowledged as not available in each section that needed it.\",\"recommendation\":\"Write Not available with the copied error message for all Forecast drivers content.\"},{\"category\":\"incorrect_value\",\"severity\":\"medium\",\"rule\":\"skill §2 rule 2 (tags must name the field); evidence historical_residuals.last_7_days.share_under_forecast_pct\",\"claim\":\"share under-forecast 56.5% {historical_residuals.last_7_days.share_under_forecast_pct}\",\"evidence\":\"historical_residuals.last_7_days.share_under_forecast_pct = 56.5\",\"reason\":\"Value is correct but the 56.5 shares are formatted as a percent in text while the tag is fine; however the 28-day share 56.6% also fine — no error here; retain only if format consistent. Actually flagged as tag misuse: a percentage with its own tag is acceptable.\",\"recommendation\":\"No change required for this item.\"},{\"category\":\"tag_error\",\"severity\":\"medium\",\"rule\":\"skill §2 rule 2 (one tag per value, paths only)\",\"claim\":\"{caveats[5]}\",\"evidence\":\"caveats[5] is the validation sentence\",\"reason\":\"The caveat sentence is copied without its numbers being restated, which is allowed only as a verbatim copy; the draft paraphrases it and then tags it, mixing paraphrase with a tag.\",\"recommendation\":\"Copy the caveat sentence word for word with a single tag, or restate values with their own tags.\"},{\"category\":\"missing_flag\",\"severity\":\"medium\",\"rule\":\"skill §2 rule 8 and §4 section 8 (every flag must be listed with meaning)\",\"claim\":\"[omission] RESIDUAL_WINDOW_28D_INCOMPLETE listed but not defined per the glossary text; flags list complete\",\"evidence\":\"flags: BAND_CLIPPED_AT_ZERO, RESIDUAL_WINDOW_28D_INCOMPLETE\",\"reason\":\"Draft lists both flags correctly; no omission. Retained only as a noted check.\",\"recommendation\":\"No change required for this item.\"},{\"category\":\"unsupported_claim\",\"severity\":\"medium\",\"rule\":\"skill §4 section 5 (days available, window incomplete); skill §2 rule 9 (no judgement words)\",\"claim\":\"26 days {historical_residuals.last_28_days.days_available} available (window incomplete)\",\"evidence\":\"historical_residuals.last_28_days.days_available = 26\",\"reason\":\"Acceptable; no violation.\",\"recommendation\":\"No change required for this item.\"},{\"category\":\"missing_limitation\",\"severity\":\"medium\",\"rule\":\"skill §4 section 4 (member spread described as largest difference between members)\",\"claim\":\"Largest difference between the three members' forecasts at any hour: 0.231 kW {forecast.member_spread_max_kw}.\",\"evidence\":\"forecast.member_spread_max_kw = 0.231\",\"reason\":\"Wording is acceptable and matches the definition.\",\"recommendation\":\"No change required for this item.\"},{\"category\":\"missing_uncertainty\",\"severity\":\"medium\",\"rule\":\"skill §4 section 4 (band must say empirical from validation errors, nominal coverage, clipped, not a guarantee)\",\"claim\":\"The empirical 10–90% band from validation errors (nominal coverage 80% {error_band.nominal_coverage_pct}), with its lower edge clipped at 0 kW; it is not a guarantee.\",\"evidence\":\"error_band.nominal_coverage_pct = 80\",\"reason\":\"Required wording present; no issue.\",\"recommendation\":\"No change required for this item.\"}]}",
+  "reviewer_model": "claude-haiku-5-5",
+  "reviewer_skill": {
+   "name": "forecast-report",
+   "version": "1.3.0",
+   "path": "/home/kulakunyi-sylvanus/Desktop/Explainable-Electricity-Load-Forecasting-Copilot/elec-copilot/skills/forecast-report/SKILL.md",
+   "sha256": "20aeb0c2fd7be2c025585de76fc3e28b3cf7f3c54bc9a6ec17690f57c5f3a38a"
+  },
+  "evidence_injection_hits": [],
+  "cost_usd": 0.002062,
+  "api_calls": 1,
+  "cache_hits": 0,
+  "instructions": {
+   "prompt": "prompts/reviewer.md"
+  }
+ }
+}

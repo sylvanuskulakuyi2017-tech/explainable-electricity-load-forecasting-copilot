@@ -17,8 +17,15 @@ QUESTION = ("Write the forecast explanation report for the forecast issued at 00
 
 
 def role_config(llm_cfg: dict, agents_cfg: dict, role: str) -> dict:
+    """Settings of one role's calls: the role's model, max_tokens and thinking, then any settings that the
+    model itself needs (config/agents.json model_settings), e.g. models that reject thinking 'disabled'."""
     r = agents_cfg["roles"][role]
-    return {**llm_cfg, "model": r["model"], "max_tokens": r["max_tokens"], "thinking": r.get("thinking")}
+    cfg = {**llm_cfg, "model": r["model"], "max_tokens": r["max_tokens"], "thinking": r.get("thinking"), "effort": None}
+    ms = agents_cfg.get("model_settings", {}).get(r["model"], {})
+    for k in ("thinking", "effort", "max_tokens"):
+        if k in ms:
+            cfg[k] = ms[k]
+    return cfg
 
 
 def instructions(agents_cfg: dict, role: str) -> tuple[str, Skill]:

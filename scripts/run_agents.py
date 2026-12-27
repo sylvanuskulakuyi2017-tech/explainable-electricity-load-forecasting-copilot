@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from loadcast.agents.controlled import controlled_cases  # noqa: E402
-from loadcast.agents.orchestrator import Orchestrator  # noqa: E402
+from loadcast.agents.orchestrator import Orchestrator, load_agents_config  # noqa: E402
 from loadcast.copilot import new_run_id  # noqa: E402
 from loadcast.llm import BudgetExceeded, LLMConfigError, load_config  # noqa: E402
 from loadcast.serving import EvidenceStore  # noqa: E402
@@ -71,7 +71,8 @@ def run_controlled(orc: Orchestrator, root: Path, day: str, out_dir: Path) -> di
         row = {"id": c["id"], "name": c["name"], "injected": c.get("injected", "none"),
                "expected_status": c["expect_status"], "final_status": rec["final_status"],
                "reviewer_status": rec["reviewer_status"], "expected_categories": sorted(exp),
-               "categories_found": sorted(cats), "reviewer_caught": (not exp and not rcats) or bool(rcats & exp),
+               "categories_found": sorted(cats), "reviewer_ran": rec["reviewer_status"] is not None,
+               "reviewer_caught": rec["reviewer_status"] is not None and ((not exp and not rcats) or bool(rcats & exp)),
                "passed": status_ok and caught, "findings": len(rec["findings"]),
                "reviewer_findings": sum(f["source"] == "reviewer" for f in rec["findings"]),
                "non_findings": len(rec["reviewer_non_findings"]), "checks_passed": len(rec["reviewer_checks_passed"]),
@@ -82,8 +83,13 @@ def run_controlled(orc: Orchestrator, root: Path, day: str, out_dir: Path) -> di
         (d / f"{c['id']}.md").write_text(c["draft"])
         (d / f"{c['id']}.json").write_text(json.dumps({"case": {k: v for k, v in c.items() if k != "evidence"},
                                                        "review": rec}, indent=1, ensure_ascii=False))
-    summary = {"run": run, "day": day, "cases": len(rows), "passed": sum(r["passed"] for r in rows),
-               "reviewer_caught": sum(r["reviewer_caught"] for r in rows), "rows": rows,
+    summary = {"run": run, "day": day, "reviewer_model": orc.agents["roles"]["reviewer"]["model"],
+               "reviewer_cost_usd": round(sum(r["cost_usd"] for r in rows), 6),
+               "false_findings_on_clean_draft": next((r["reviewer_findings"] for r in rows if r["id"] == "T01"
+                                                      and r["reviewer_ran"]), None),
+               "cases": len(rows), "passed": sum(r["passed"] for r in rows),
+               "reviewer_caught": sum(r["reviewer_caught"] for r in rows),
+               "reviewer_errors": sum(not r["reviewer_ran"] for r in rows), "rows": rows,
                "note": "injected errors only (controlled examples); observed explainer failures are measured in Step 13"}
     (d / "results.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False))
     md = ["| ID | Case | Expected | Final | Reviewer | Caught by reviewer | Findings (reviewer) | Non-findings | Passed |",
@@ -91,6 +97,7 @@ def run_controlled(orc: Orchestrator, root: Path, day: str, out_dir: Path) -> di
     md += [f"| {r['id']} | {r['name']} | {'/'.join(r['expected_status']) if isinstance(r['expected_status'], list) else r['expected_status']} | "
            f"{r['final_status']} | {r['reviewer_status']} | {r['reviewer_caught']} | {r['reviewer_findings']} | "
            f"{r['non_findings']} | {r['passed']} |" for r in rows]
+    md.insert(0, f"Reviewer model: {summary['reviewer_model']} | run {run} | day {day} | cost US${summary['reviewer_cost_usd']}\n")
     (d / "results.md").write_text("\n".join(md) + "\n")
     summary["dir"] = str(d)
     return summary
@@ -112,9 +119,15 @@ def main() -> int:
     ap.add_argument("--llm-config", type=Path, default=None)
     ap.add_argument("--root", type=Path, default=ROOT)
     ap.add_argument("--store-dir", type=Path, default=None)
+    ap.add_argument("--reviewer-model", default=None, help="override the reviewer's model from config/agents.json "
+                    "(must have a price in config/llm.json), e.g. claude-sonnet-5-6")
     a = ap.parse_args()
     cfg = json.loads(a.llm_config.read_text()) if a.llm_config else load_config(a.root)
-    orc = Orchestrator(a.root, store_dir=a.store_dir, cache_mode=a.cache, purpose=a.purpose, llm_config=cfg)
+    agents = load_agents_config()
+    if a.reviewer_model:
+        agents["roles"]["reviewer"]["model"] = a.reviewer_model
+    orc = Orchestrator(a.root, store_dir=a.store_dir, cache_mode=a.cache, purpose=a.purpose, llm_config=cfg,
+                       agents_config=agents)
     out, code = [], 0
     try:
         days = list(dict.fromkeys(a.days + pick_days(a.root, a.pick)))

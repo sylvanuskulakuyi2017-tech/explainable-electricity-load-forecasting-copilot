@@ -98,6 +98,8 @@ class CallContext:
             req["thinking"] = self.cfg["thinking"]
         if self.cfg.get("temperature") is not None:
             req["temperature"] = self.cfg["temperature"]
+        if self.cfg.get("effort"):
+            req["output_config"] = {**req.get("output_config", {}), "effort": self.cfg["effort"]}
         return req
 
     def call(self, req: dict, round_no: int = 0, extra: dict | None = None) -> dict:

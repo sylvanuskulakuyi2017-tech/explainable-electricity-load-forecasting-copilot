@@ -74,11 +74,12 @@ def render_reference(evidence: list[dict]) -> str:
         for wd in (7, 28):
             w, p = r["historical_residuals"][f"last_{wd}_days"], f"historical_residuals.last_{wd}_days"
             if w["mean_kw"] is None:
-                L.append(f"- Last {wd} days: Not available ({w['days_available']} of {wd} days {{{p}.days_available}} "
+                L.append(f"- Last {wd} days: Not available ({w['days_available']} days {{{p}.days_available}} "
                          "available, window incomplete).")
             else:
-                inc = f" of {wd} (window incomplete)" if w["days_available"] < wd else f" of {wd}"
-                L.append(f"- Last {wd} days: {w['days_available']}{inc} days {{{p}.days_available}}, {w['hours']} hours {{{p}.hours}}; "
+                inc = " (window incomplete)" if w["days_available"] < wd else ""
+                L.append(f"- Last {wd} days: {w['days_available']} days {{{p}.days_available}} available{inc}, "
+                         f"{w['hours']} hours {{{p}.hours}}; "
                          f"mean residual {sg(w['mean_kw'])} kW {{{p}.mean_kw}}; MAE {kw(w['mae_kw'])} kW {{{p}.mae_kw}}; "
                          f"largest absolute error {kw(w['max_abs_kw'])} kW {{{p}.max_abs_kw}} at {w['max_abs_time']} "
                          f"{{{p}.max_abs_time}}; share under-forecast {w['share_under_forecast_pct']:.1f}% "
@@ -104,15 +105,14 @@ def render_reference(evidence: list[dict]) -> str:
                  f"peak {kw(rl['yesterday_peak_kw'])} kW {{recent_load.yesterday_peak_kw}} at {rl['yesterday_peak_time']} "
                  f"{{recent_load.yesterday_peak_time}}; week mean {kw(rl['week_mean_kw'])} kW {{recent_load.week_mean_kw}}.")
         if st.get("available") is False:
-            L.append(f"- Sensitivity test: Not available ({st['reason']}).")
+            L.append(f"- Sensitivity test: Not available ({st['reason']} {{sensitivity_test.reason}}).")
         else:
             L.append(f"- Sensitivity test: yesterday's 24 input hours were replaced by the same clock hours one week earlier, "
                      f"{st['substituted_hours']} {{sensitivity_test.substituted_hours}}; changes: "
                      f"mean {sg(st['mean_change_kw'])} kW {{sensitivity_test.mean_change_kw}}, peak "
                      f"{sg(st['peak_change_kw'])} kW {{sensitivity_test.peak_change_kw}}, largest hourly change "
                      f"{kw(st['max_abs_hourly_change_kw'])} kW {{sensitivity_test.max_abs_hourly_change_kw}} at "
-                     f"{st['max_change_time']} {{sensitivity_test.max_change_time}}; this shows how the frozen model "
-                     "responds to its inputs, not a real-world cause.")
+                     f"{st['max_change_time']} {{sensitivity_test.max_change_time}}. {st['limits']} {{sensitivity_test.limits}}")
         L.append("- SHAP values show how the model used its inputs, not real-world causes.")
     L += ["", "## 7. Operational recommendations",
           f"- R1: plan for the highest load around {fc['peak_time'][11:]} {{forecast.peak_time}}: forecast "
