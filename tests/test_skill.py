@@ -63,7 +63,7 @@ def good_report(st, day):
 # ------------------------------------------------------------------ the skill file
 def test_skill_loads_and_is_valid():
     s = load_skill(SKILL)
-    assert s.name == "forecast-report" and s.version == "1.2.0" and len(s.description) <= 1024
+    assert s.name == "forecast-report" and s.version == "1.3.0" and len(s.description) <= 1024
     assert s.sha256 == __import__("hashlib").sha256(SKILL.read_bytes()).hexdigest()
     assert not s.body.startswith("---")
 
@@ -95,7 +95,7 @@ def test_tags_named_in_the_skill_exist_in_the_tool_results(env):
     (lambda t: t.replace("| SENSITIVITY_UNAVAILABLE |", "| SENS |"), "SENSITIVITY_UNAVAILABLE"),
     (lambda t: t.replace(DRAFT_LINE, "Status: draft"), "DRAFT status line"),
     (lambda t: t.split("---\n", 2)[2], "frontmatter"),
-    (lambda t: t.replace('  version: "1.2.0"\n', ""), "metadata.version"),
+    (lambda t: t.replace('  version: "1.3.0"\n', ""), "metadata.version"),
 ])
 def test_invalid_skill_is_refused(tmp_path, change, msg):
     p = tmp_path / "forecast-report" / "SKILL.md"
@@ -158,7 +158,7 @@ def test_application_loads_the_skill_into_claudes_system_prompt(env, tmp_path):
                       dotenv_path=tmp_path / "none")
     skill = load_skill(SKILL)
     sysp = fake.requests[0]["system"]
-    assert sysp.startswith(cfg["system_prompt"]) and skill.body in sysp and '<skill name="forecast-report" version="1.2.0">' in sysp
+    assert sysp.startswith(cfg["system_prompt"]) and skill.body in sysp and '<skill name="forecast-report" version="1.3.0">' in sysp
     assert res["skill"] == skill.info()
     assert check_report(res["text"], res["evidence"])["ok"]
 

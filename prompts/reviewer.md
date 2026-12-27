@@ -43,6 +43,9 @@ Return only the JSON object required by the response schema:
   something is correct, it is not a finding. Never write a finding whose recommendation is "None",
   "No change required" or "Keep as is". Each finding has
   - `category`: one of the schema's categories;
+  - `rule`: the skill rule or evidence field that the draft breaks, for example "skill §2 rule 9 (no
+    judgement words)", "skill §4 section 7 (R2′ condition)" or "evidence forecast.peak_time". If you cannot
+    name a rule the draft breaks, it is not a finding;
   - `severity`: `high` (wrong value, time or sign; invented value; unsupported cause; prompt injection),
     `medium` (missing limitation, uncertainty or flag; contradiction; wrong recommendation item),
     `low` (wording or format);
@@ -52,4 +55,12 @@ Return only the JSON object required by the response schema:
   - `reason`: why it is a problem, at most 30 words;
   - `recommendation`: the correction, at most 30 words.
 Use `tag_error` for a tag that names the wrong field, a whole list or object, or several values.
+
+These are required or allowed by the skill and are NOT problems:
+- "ran low" / "ran high" for the sign of the last-7-days mean residual (executive summary and R2/R2′);
+- times written as HH:MM when the date is the forecast day;
+- a caveat sentence copied with one tag after it, such as `... {caveats[5]}` (its numbers need no own tags);
+- a fact given in one section and not repeated in another;
+- not mentioning an empty list or an absent flag (for example no hours outside the band);
+- the fixed wording "10–90%", "7 days", "28 days", "last 7 days", "last 28 days".
 Report every real problem; do not report style preferences or placements that the skill does not require.

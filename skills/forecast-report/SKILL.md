@@ -2,7 +2,7 @@
 name: forecast-report
 description: Writes the draft explanation report for one day-ahead household electricity-load forecast (CatBoost 3-seed ensemble, issued at 00:00, 24 hours) from the evidence returned by the project's MCP tools forecast, get_residuals and get_feature_summaries. Use for every forecast explanation in this project.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   project: explainable-electricity-load-forecasting-copilot
   step: "10"
 ---
@@ -44,7 +44,8 @@ section that needed that tool, write `Not available: <the error message, copied>
      `07:00 {forecast.band_clipped_hours[0]}, 19:00 {forecast.band_clipped_hours[1]}`, not one tag for
      all the hours. A flag name in section 8 needs no tag.
    - Only these numbers may appear without a tag: section numbers in headings, the R1–R4 item labels,
-     and the fixed wording "10–90%", "7 days" and "28 days".
+     the fixed wording "10–90%", "7 days" and "28 days", and the numbers inside a caveat sentence that is
+     copied word for word with one tag after it (`... {caveats[5]}`).
 3. A value that is null, missing, or not in any tool result is not stated. Write `Not available`
    (with the reason if the evidence gives one). Never estimate, interpolate or reuse another day's value.
 4. Explanations are limited to what the evidence states. Do not mention or speculate about weather,
