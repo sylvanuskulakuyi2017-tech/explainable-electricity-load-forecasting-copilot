@@ -105,7 +105,9 @@ def test_T02_roles_get_distinct_instructions(env, tmp_path):
     assert ex[0]["system"] != rv[0]["system"] and exp_prompt != rev_prompt
     assert [t["name"] for t in ex[0]["tools"]] == ["forecast", "get_feature_summaries", "get_residuals"]
     assert "tools" not in rv[0] and rv[0]["output_config"]["format"]["schema"] == REVIEW_SCHEMA
-    assert rv[0]["thinking"] == {"type": "disabled"} and ex[0]["thinking"] == {"type": "disabled"}
+    assert ex[0]["model"] == "claude-haiku-5-5" and ex[0]["thinking"] == {"type": "disabled"}
+    assert rv[0]["model"] == "claude-sonnet-5-6" and rv[0]["thinking"] == {"type": "adaptive"}
+    assert rv[0]["output_config"]["effort"] == "low" and rv[0]["max_tokens"] == 8000
     user = rv[0]["messages"][0]["content"]
     assert user.count("<evidence>") == 1 and user.count("<draft>") == 1
 
@@ -303,6 +305,11 @@ def test_cli_returns_json_from_cache_and_refuses_publication(env, tmp_path):
     assert r2.returncode == 0 and json.loads(r2.stdout)["published"] is False
 
 
+def test_default_reviewer_is_sonnet_and_haiku_stays_available():
+    assert AG["roles"]["reviewer"]["model"] == "claude-sonnet-5-6" and AG["roles"]["explainer"]["model"] == "claude-haiku-5-5"
+    assert "claude-haiku-5-5" in AG["model_settings"] and "model_choice" in AG["roles"]["reviewer"]
+
+
 def test_agents_config_and_prompts():
     for role in ("explainer", "reviewer"):
         r = AG["roles"][role]
@@ -366,7 +373,9 @@ def test_model_specific_thinking_settings(env, tmp_path):
     from loadcast.llm import load_config
     llm = load_config(ROOT)
     ag = json.loads(json.dumps(AG))
-    assert role_config(llm, ag, "reviewer")["thinking"] == {"type": "disabled"}
+    ag["roles"]["reviewer"]["model"] = "claude-haiku-5-5"
+    hc = role_config(llm, ag, "reviewer")
+    assert hc["thinking"] == {"type": "disabled"} and hc["effort"] is None and hc["max_tokens"] == 6000
     ag["roles"]["reviewer"]["model"] = "claude-sonnet-5-6"
     rc = role_config(llm, ag, "reviewer")
     assert rc["thinking"] == {"type": "adaptive"} and rc["effort"] == "low" and rc["max_tokens"] == 8000

@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "decided": "2026-12-27, Step 11 (R4): explainer and reviewer as two separately traceable Claude calls with distinct instructions; both use the same model",
   "changes": [
     {
@@ -16,6 +16,11 @@
       "version": "1.3.0",
       "date": "2026-12-27",
       "change": "model-specific settings (model_settings): Sonnet 5.6 rejected thinking disabled, so it uses adaptive thinking with effort low and max_tokens 8000"
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-31",
+      "change": "default reviewer claude-sonnet-5-6 (Haiku 5.5 kept for comparison); Step 12 numerical verifier runs in every review and its findings count (source 'verifier')"
     }
   ],
   "roles": {
@@ -31,7 +36,7 @@
       }
     },
     "reviewer": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
       "prompt": "prompts/reviewer.md",
       "skill": "skills/forecast-report/SKILL.md",
       "skill_use": "reference: the rules the draft must follow",
@@ -40,7 +45,8 @@
       "max_tokens": 6000,
       "thinking": {
         "type": "disabled"
-      }
+      },
+      "model_choice": "2026-12-31, decided by the student after the controlled comparison on 2010-04-24: Sonnet 5.6 9/9 passed, 0 false findings on the clean draft, US$0.441 for 9 reviews; Haiku 5.5 8/9, 2 false findings, US$0.023. Haiku 5.5 stays available (--reviewer-model claude-haiku-5-5) and both reviewers are run in Step 13."
     }
   },
   "model_settings": {
@@ -61,6 +67,7 @@
   "status_rules": [
     "BLOCKED: the explainer did not finish, wrote NO REPORT, or the forecast evidence is missing; the review call failed or returned invalid output; the reviewer returned BLOCKED; evidence text contains an injection pattern",
     "REVISION_REQUIRED: any reviewer or application finding, a failed Step 10 structure check, or a reviewer REVISION_REQUIRED",
+    "REVISION_REQUIRED also when the Step 12 numerical verifier finds any incorrect, unsupported or unparseable claim",
     "PASS: no finding from the reviewer or the application and the structure check passed",
     "A reviewer finding that asks for no change or only an optional one ('None', 'No change required', 'optionally ...'), or names no rule, is recorded as a non-finding and does not count",
     "A reviewer PASS that comes with findings is raised to REVISION_REQUIRED and the override is recorded",

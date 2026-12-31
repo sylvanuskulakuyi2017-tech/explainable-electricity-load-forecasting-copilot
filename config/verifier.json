@@ -1,0 +1,727 @@
+{
+  "version": "1.0.1",
+  "decided": "2026-12-31 by the student (Step 12): keyword map decides the expected field and the evidence tag is the cross-check; a number with no keyword and no tag is unsupported; fewer decimals than the skill asks are correct with a precision warning; the verifier runs after the structure check and any incorrect, unsupported or unparseable claim makes the status REVISION_REQUIRED",
+  "changes": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-31",
+      "change": "after the first run on real drafts: a time followed by ':' is a time; fixed wording is judged by where the number starts ('fewer than 28 days'); in the sensitivity line the date of 'yesterday' is recent_load.window_end; a wrong date is checked against the other date fields"
+    }
+  ],
+  "rounding_rule": "a quoted number is correct if it equals the field value rounded half-up (decimal arithmetic) to the number of decimals quoted, with the same sign and unit; counts, times and dates must match exactly; no unit conversion",
+  "claim_kinds": {
+    "power": "number with unit kW",
+    "energy": "number with unit kWh",
+    "percent": "number with unit %",
+    "hours": "number with unit hour(s) or h",
+    "days": "number with unit day(s)",
+    "number": "number without unit",
+    "time": "HH:MM (valid only for a timestamp on the forecast day)",
+    "datetime": "YYYY-MM-DD HH:MM",
+    "date": "YYYY-MM-DD",
+    "id": "forecast ID, evidence file path or SHA-256 (exact)"
+  },
+  "required_decimals": {
+    "power": 3,
+    "energy": 3,
+    "percent": 1
+  },
+  "target_syntax": {
+    "path": "a field path in the tool results; {window} is last_7_days or last_28_days (from the line), {peak} is the peak hour index",
+    "seq:a|b": "the first claim after the phrase in the clause is field a, the second field b",
+    "text:path": "the claim must occur in the text of that field",
+    "caveat:words": "the claim must occur in the caveat that contains these words",
+    "list:path": "the claim must be one of the timestamps in that list"
+  },
+  "line_modes": {
+    "sensitivity": "sensitivity",
+    "recent_load": "recent load",
+    "peak_hour": "peak hour|peak-hour",
+    "clip": "clipped|band_clipped",
+    "outside": "outside (?:its|their|the) own band|forecast_outside_own_band",
+    "negative": "negative_forecast|negative (?:load|forecast|hours)",
+    "filled": "filled_input_hours|were filled|filled input times"
+  },
+  "window_patterns": {
+    "last_7_days": "last[- ]?7[- ]?days?|(?<!\\d)7[- ]day|(?<!\\d)7d(?![a-z0-9])",
+    "last_28_days": "last[- ]?28[- ]?days?|(?<!\\d)28[- ]day|(?<!\\d)28d(?![a-z0-9])"
+  },
+  "fixed_wording": [
+    {
+      "pattern": "10\\s*[–-]\\s*90\\s?%",
+      "why": "fixed band wording"
+    },
+    {
+      "pattern": "\\blast[- ]?(?:7|28)[- ]?days?\\b",
+      "why": "window name"
+    },
+    {
+      "pattern": "\\b(?:7|28)[- ]day\\b",
+      "why": "window name"
+    },
+    {
+      "pattern": "\\bof (?:7|28)(?: days)?\\b",
+      "why": "window length"
+    },
+    {
+      "pattern": "\\b(?:at|to)\\s+0(?:\\.0+)?\\s*kW\\b",
+      "why": "clipping at the physical minimum",
+      "line": "clip"
+    },
+    {
+      "pattern": "\\(?\\s*\\d{2}:\\d{2}\\s*=\\s*\\d{2}:\\d{2}\\s*[–-]\\s*\\d{2}:\\d{2}\\s*\\)?",
+      "why": "hour-label explanation"
+    },
+    {
+      "pattern": "\\b(?:24|168)\\s+(?:input\\s+)?hours\\b",
+      "why": "input-window description",
+      "line": "sensitivity|input"
+    },
+    {
+      "pattern": "\\b(?:three|3)\\s+(?:ensemble\\s+)?members\\b",
+      "why": "ensemble size"
+    },
+    {
+      "pattern": "\\bsections?\\s+\\d+(?:\\s*(?:[–-]|and|to)\\s*\\d+)?\\b|§\\s?\\d+(?:\\.\\d+)?",
+      "why": "reference to a report section"
+    },
+    {
+      "pattern": "\\bfewer than (?:7|28)\\b",
+      "why": "flag meaning (window length)"
+    }
+  ],
+  "approximation_words": [
+    "~",
+    "≈",
+    "about",
+    "approximately",
+    "roughly",
+    "around about"
+  ],
+  "sign_words": [
+    "lower",
+    "below",
+    "down",
+    "decrease",
+    "reduc",
+    "less than"
+  ],
+  "entries": [
+    {
+      "id": "K01",
+      "phrases": [
+        "forecast explanation"
+      ],
+      "sections": [
+        0
+      ],
+      "fields": {
+        "date": "forecast_day"
+      }
+    },
+    {
+      "id": "K02",
+      "phrases": [
+        "forecast day",
+        "forecast date"
+      ],
+      "fields": {
+        "date": "forecast_day"
+      }
+    },
+    {
+      "id": "K03",
+      "phrases": [
+        "issue time",
+        "issued"
+      ],
+      "fields": {
+        "datetime": "issue_time",
+        "time": "issue_time"
+      }
+    },
+    {
+      "id": "K04",
+      "phrases": [
+        "information cutoff",
+        "cutoff",
+        "cut-off"
+      ],
+      "fields": {
+        "datetime": "information_cutoff"
+      }
+    },
+    {
+      "id": "K05",
+      "phrases": [
+        "horizon"
+      ],
+      "fields": {
+        "hours": "horizon_hours",
+        "number": "horizon_hours"
+      }
+    },
+    {
+      "id": "K06",
+      "phrases": [
+        "seeds?",
+        "model definition"
+      ],
+      "fields": {
+        "number": "text:model_definition"
+      }
+    },
+    {
+      "id": "K10",
+      "phrases": [
+        "mean load",
+        "forecast mean",
+        "mean forecast",
+        "(?<!week )(?<!weekly )(?<!yesterday's )(?<!yesterday )\\bmean\\b(?!\\s+(?:residual|absolute|change))",
+        "average load"
+      ],
+      "fields": {
+        "power": "forecast.mean_kw"
+      }
+    },
+    {
+      "id": "K11",
+      "phrases": [
+        "peak load",
+        "\\bpeak\\b(?![\\s-]+hour)",
+        "highest load",
+        "highest"
+      ],
+      "fields": {
+        "power": "forecast.peak_kw",
+        "time": "forecast.peak_time",
+        "datetime": "forecast.peak_time"
+      }
+    },
+    {
+      "id": "K12",
+      "phrases": [
+        "minimum load",
+        "\\bminimum\\b",
+        "lowest load",
+        "lowest"
+      ],
+      "fields": {
+        "power": "forecast.min_kw",
+        "time": "forecast.min_time",
+        "datetime": "forecast.min_time"
+      }
+    },
+    {
+      "id": "K13",
+      "phrases": [
+        "sum of (?:the )?hourly forecasts",
+        "sum of hourly",
+        "\\bsum\\b"
+      ],
+      "fields": {
+        "energy": "forecast.sum_of_hourly_forecasts_kwh"
+      }
+    },
+    {
+      "id": "K14",
+      "phrases": [
+        "peak hour",
+        "peak-hour"
+      ],
+      "fields": {
+        "time": "forecast.peak_time",
+        "datetime": "forecast.peak_time"
+      }
+    },
+    {
+      "id": "K15",
+      "phrases": [
+        "\\bband\\b",
+        "band runs from",
+        "band is"
+      ],
+      "fields": {
+        "power": "seq:forecast.hourly[{peak}].band_p10_kw|forecast.hourly[{peak}].band_p90_kw"
+      }
+    },
+    {
+      "id": "K16",
+      "phrases": [
+        "upper band edge",
+        "upper edge",
+        "upper band"
+      ],
+      "fields": {
+        "power": "forecast.hourly[{peak}].band_p90_kw"
+      }
+    },
+    {
+      "id": "K17",
+      "phrases": [
+        "lower band edge",
+        "lower edge",
+        "lower band"
+      ],
+      "fields": {
+        "power": "forecast.hourly[{peak}].band_p10_kw"
+      }
+    },
+    {
+      "id": "K18",
+      "phrases": [
+        "nominal coverage",
+        "nominal",
+        "\\bband\\b"
+      ],
+      "fields": {
+        "percent": "error_band.nominal_coverage_pct"
+      }
+    },
+    {
+      "id": "K19",
+      "phrases": [
+        "members'? forecasts",
+        "member spread",
+        "largest difference",
+        "spread"
+      ],
+      "fields": {
+        "power": "forecast.member_spread_max_kw"
+      }
+    },
+    {
+      "id": "K20",
+      "phrases": [
+        "mean residual",
+        "residual"
+      ],
+      "window": true,
+      "fields": {
+        "power": "historical_residuals.{window}.mean_kw"
+      }
+    },
+    {
+      "id": "K20b",
+      "phrases": [
+        "\\bmean\\b"
+      ],
+      "window": true,
+      "sections": [
+        5
+      ],
+      "fields": {
+        "power": "historical_residuals.{window}.mean_kw"
+      }
+    },
+    {
+      "id": "K21",
+      "phrases": [
+        "\\bmae\\b",
+        "mean absolute error"
+      ],
+      "window": true,
+      "fields": {
+        "power": "historical_residuals.{window}.mae_kw"
+      }
+    },
+    {
+      "id": "K22",
+      "phrases": [
+        "largest absolute error",
+        "max(?:imum)? absolute error",
+        "largest error"
+      ],
+      "window": true,
+      "fields": {
+        "power": "historical_residuals.{window}.max_abs_kw",
+        "datetime": "historical_residuals.{window}.max_abs_time",
+        "time": "historical_residuals.{window}.max_abs_time"
+      }
+    },
+    {
+      "id": "K23",
+      "phrases": [
+        "under-forecast",
+        "under forecast",
+        "share"
+      ],
+      "window": true,
+      "fields": {
+        "percent": "historical_residuals.{window}.share_under_forecast_pct"
+      }
+    },
+    {
+      "id": "K24",
+      "phrases": [
+        "days available",
+        "days",
+        "available"
+      ],
+      "window": true,
+      "fields": {
+        "days": "historical_residuals.{window}.days_available",
+        "number": "historical_residuals.{window}.days_available"
+      }
+    },
+    {
+      "id": "K25",
+      "phrases": [
+        "\\bhours\\b"
+      ],
+      "window": true,
+      "fields": {
+        "hours": "historical_residuals.{window}.hours",
+        "number": "historical_residuals.{window}.hours"
+      }
+    },
+    {
+      "id": "K26",
+      "phrases": [
+        ""
+      ],
+      "window": true,
+      "fields": {
+        "days": "historical_residuals.{window}.days_available",
+        "hours": "historical_residuals.{window}.hours"
+      }
+    },
+    {
+      "id": "K27",
+      "phrases": [
+        "recent forecasts ran (?:low|high)",
+        "ran low",
+        "ran high"
+      ],
+      "fields": {
+        "power": "historical_residuals.last_7_days.mean_kw"
+      }
+    },
+    {
+      "id": "K28",
+      "phrases": [
+        "on validation",
+        "validation mae",
+        "validation",
+        "on average"
+      ],
+      "fields": {
+        "power": "caveat:On validation",
+        "date": "caveat:On validation",
+        "number": "caveat:On validation"
+      }
+    },
+    {
+      "id": "K29",
+      "phrases": [
+        "historical simulation"
+      ],
+      "fields": {
+        "number": "caveat:Historical simulation"
+      }
+    },
+    {
+      "id": "K30",
+      "phrases": [
+        "base value"
+      ],
+      "fields": {
+        "power": "shap.base_value_kw"
+      }
+    },
+    {
+      "id": "K31",
+      "phrases": [
+        "yesterday'?s mean",
+        "yesterday mean"
+      ],
+      "fields": {
+        "power": "recent_load.yesterday_mean_kw"
+      }
+    },
+    {
+      "id": "K32",
+      "phrases": [
+        "yesterday'?s peak",
+        "yesterday peak"
+      ],
+      "fields": {
+        "power": "recent_load.yesterday_peak_kw",
+        "datetime": "recent_load.yesterday_peak_time"
+      }
+    },
+    {
+      "id": "K33",
+      "phrases": [
+        "yesterday'?s minimum",
+        "yesterday'?s min"
+      ],
+      "fields": {
+        "power": "recent_load.yesterday_min_kw",
+        "datetime": "recent_load.yesterday_min_time"
+      }
+    },
+    {
+      "id": "K34",
+      "phrases": [
+        "week mean",
+        "week'?s mean",
+        "weekly mean"
+      ],
+      "fields": {
+        "power": "recent_load.week_mean_kw"
+      }
+    },
+    {
+      "id": "K35",
+      "phrases": [
+        "week'?s peak",
+        "week peak"
+      ],
+      "fields": {
+        "power": "recent_load.week_peak_kw",
+        "datetime": "recent_load.week_peak_time"
+      }
+    },
+    {
+      "id": "K36",
+      "phrases": [
+        "below the week mean",
+        "same hours"
+      ],
+      "fields": {
+        "power": "recent_load.same_hours_yesterday_vs_week_mean_kw"
+      }
+    },
+    {
+      "id": "K37",
+      "phrases": [
+        "filled input hours",
+        "filled"
+      ],
+      "fields": {
+        "number": "recent_load.filled_input_hours",
+        "hours": "recent_load.filled_input_hours"
+      }
+    },
+    {
+      "id": "K40",
+      "phrases": [
+        "\\bpeak\\b"
+      ],
+      "modes": [
+        "recent_load"
+      ],
+      "fields": {
+        "power": "recent_load.yesterday_peak_kw",
+        "datetime": "recent_load.yesterday_peak_time"
+      }
+    },
+    {
+      "id": "K41",
+      "phrases": [
+        "\\bmean\\b"
+      ],
+      "modes": [
+        "recent_load"
+      ],
+      "fields": {
+        "power": "recent_load.yesterday_mean_kw"
+      }
+    },
+    {
+      "id": "K50",
+      "phrases": [
+        "\\bmean\\b"
+      ],
+      "modes": [
+        "sensitivity"
+      ],
+      "fields": {
+        "power": "sensitivity_test.mean_change_kw"
+      }
+    },
+    {
+      "id": "K51",
+      "phrases": [
+        "\\bpeak\\b"
+      ],
+      "modes": [
+        "sensitivity"
+      ],
+      "fields": {
+        "power": "sensitivity_test.peak_change_kw"
+      }
+    },
+    {
+      "id": "K52",
+      "phrases": [
+        "largest hourly change",
+        "hourly change",
+        "largest change"
+      ],
+      "modes": [
+        "sensitivity"
+      ],
+      "fields": {
+        "power": "sensitivity_test.max_abs_hourly_change_kw",
+        "datetime": "sensitivity_test.max_change_time",
+        "time": "sensitivity_test.max_change_time"
+      }
+    },
+    {
+      "id": "K54",
+      "phrases": [
+        "yesterday"
+      ],
+      "modes": [
+        "sensitivity"
+      ],
+      "fields": {
+        "date": "recent_load.window_end"
+      }
+    },
+    {
+      "id": "K53",
+      "phrases": [
+        ""
+      ],
+      "modes": [
+        "sensitivity"
+      ],
+      "fields": {
+        "datetime": "text:sensitivity_test.substituted_hours",
+        "date": "text:sensitivity_test.substituted_hours",
+        "time": "text:sensitivity_test.substituted_hours"
+      }
+    },
+    {
+      "id": "K60",
+      "phrases": [
+        "forecast",
+        "\\bpeak\\b(?![\\s-]+hour)"
+      ],
+      "modes": [
+        "peak_hour"
+      ],
+      "sections": [
+        6
+      ],
+      "fields": {
+        "power": "shap.peak_hour.forecast_kw"
+      }
+    },
+    {
+      "id": "K61",
+      "phrases": [
+        "peak hour",
+        "peak-hour"
+      ],
+      "modes": [
+        "peak_hour"
+      ],
+      "sections": [
+        6
+      ],
+      "fields": {
+        "time": "shap.peak_hour.time",
+        "datetime": "shap.peak_hour.time"
+      }
+    },
+    {
+      "id": "K70",
+      "phrases": [
+        ""
+      ],
+      "modes": [
+        "clip"
+      ],
+      "fields": {
+        "time": "list:forecast.band_clipped_hours",
+        "datetime": "list:forecast.band_clipped_hours"
+      }
+    },
+    {
+      "id": "K71",
+      "phrases": [
+        ""
+      ],
+      "modes": [
+        "outside"
+      ],
+      "fields": {
+        "time": "list:forecast.hours_outside_own_band",
+        "datetime": "list:forecast.hours_outside_own_band"
+      }
+    },
+    {
+      "id": "K72",
+      "phrases": [
+        ""
+      ],
+      "modes": [
+        "negative"
+      ],
+      "fields": {
+        "time": "list:forecast.negative_hours",
+        "datetime": "list:forecast.negative_hours"
+      }
+    },
+    {
+      "id": "K73",
+      "phrases": [
+        ""
+      ],
+      "modes": [
+        "filled"
+      ],
+      "fields": {
+        "datetime": "list:recent_load.filled_input_times",
+        "time": "list:recent_load.filled_input_times"
+      }
+    },
+    {
+      "id": "K80",
+      "phrases": [
+        "forecast id"
+      ],
+      "fields": {
+        "id": "forecast_id"
+      }
+    },
+    {
+      "id": "K81",
+      "phrases": [
+        "evidence file",
+        "evidence"
+      ],
+      "fields": {
+        "id": "source.file"
+      }
+    },
+    {
+      "id": "K82",
+      "phrases": [
+        "sha-256",
+        "sha256",
+        "checksum"
+      ],
+      "fields": {
+        "id": "source.sha256"
+      }
+    }
+  ],
+  "generated_entries": {
+    "G1": "section 6: each SHAP group name in shap.groups -> power: shap.groups[j].contribution_kw",
+    "G2": "section 6: each feature name in shap.top_features -> power: shap.top_features[j].contribution_kw (then shap.daily_mean_contributions)",
+    "G3": "section 6, line in peak_hour mode: each feature in shap.peak_hour.top_contributions -> power: contribution_kw, number: feature_value"
+  },
+  "dominant_modes": [
+    "clip",
+    "outside",
+    "negative",
+    "filled"
+  ],
+  "ranking": "nearest phrase before the number (between the previous number and this one, then the whole clause), then after it; ties: longer phrase, then line-mode or window entries; on a line in a dominant mode every time or datetime belongs to that mode's list",
+  "range_rule": "in 'A to B kW' or 'A–B kW' the unit of B also applies to A"
+}

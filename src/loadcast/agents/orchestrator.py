@@ -18,6 +18,7 @@ from pathlib import Path
 from ..copilot import REPO
 from ..llm import UsageLedger, load_config
 from ..skill import check_report
+from ..verifier import findings as verifier_findings, verify as verify_claims
 from . import explainer, reviewer
 from .schemas import APPROVAL_PENDING, app_finding, decide_status
 from .store import PublicationDenied, ReportStore, evidence_sha256
@@ -67,6 +68,8 @@ class Orchestrator:
                 "approval_status": meta["approval_status"], "published": meta["published"],
                 "reasons": rev["reasons"] if rev else [], "findings": rev["findings"] if rev else [],
                 "structure_check": rev["structure_check"] if rev else None,
+                "verification": ({k: rev["verification"][k] for k in ("counts", "claims_counted", "mismatch_rate", "ok",
+                                                                       "warnings")} if rev and rev.get("verification") else None),
                 "files": {"report": f"{self.store.base.name}/{rid}/report.json", "draft": ver["file"],
                           "review": ver["review"], "evidence": "evidence.json"}}
 
@@ -96,6 +99,9 @@ class Orchestrator:
         app += [app_finding("prompt_injection", "high", h, "instruction-like text in the draft",
                             "Remove the text; drafts cannot instruct the reviewer or the application")
                 for h in injection_hits(draft, pats)]
+        verification = verify_claims(draft, evidence) if check["kind"] == "report" else None
+        if verification:
+            app += verifier_findings(verification)
         ev_hits = [h for s in _strings(evidence) for h in injection_hits(s, pats)]
         forecast_ok = any(e["tool"] == "forecast" and not e["is_error"] for e in evidence)
         ok = bool(complete and forecast_ok and check["kind"] == "report")
@@ -105,7 +111,11 @@ class Orchestrator:
         status, why = decide_status(draft_ok=ok, reviewer=rv["reviewer"] if rv else None,
                                     review_error=rv["error"] if rv else None, app_findings=app,
                                     structure_ok=check["ok"], evidence_injection=bool(ev_hits))
-        return {"final_status": status, "reasons": why, "structure_check": check,
+        if verification and not verification["ok"]:
+            why.append(f"numerical verifier: {verification['counts']['incorrect']} incorrect, "
+                       f"{verification['counts']['unsupported']} unsupported, {verification['counts']['unparseable']} "
+                       f"unparseable of {verification['claims_counted']} claims")
+        return {"final_status": status, "reasons": why, "structure_check": check, "verification": verification,
                 "findings": (rv["reviewer"]["findings"] if rv and rv["reviewer"] else []) + app,
                 "reviewer_status": rv["reviewer"]["review_status"] if rv and rv["reviewer"] else None,
                 "reviewer_summary": rv["reviewer"]["summary"] if rv and rv["reviewer"] else None,

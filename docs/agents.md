@@ -134,3 +134,9 @@ independent check of reviewer precision. Step 13 measures it on 30 new explainer
   published). Fix: `model_settings` in config/agents.json gives each model the settings it needs; Sonnet 5.6
   uses adaptive thinking with `output_config.effort` "low" and max_tokens 8000. The controlled results now
   record `reviewer_ran` and `reviewer_errors`, and a refused call no longer counts as "caught".
+
+## Reviewer model decision (2026-12-31; config/agents.json 1.4.0)
+Default reviewer: `claude-sonnet-5-6` (decided by the student from the controlled comparison: Sonnet 9/9 passed,
+0 false findings on the clean draft, US$0.441 for 9 reviews; Haiku 8/9, 2 false findings, US$0.023). The
+explainer stays `claude-haiku-5-5`. Haiku remains available as reviewer (`--reviewer-model claude-haiku-5-5`);
+Step 13 runs both reviewers on the 30 drafts. From Step 12 the numerical verifier runs in every review.
