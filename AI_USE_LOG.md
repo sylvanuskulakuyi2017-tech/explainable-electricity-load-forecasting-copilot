@@ -580,3 +580,63 @@ structured findings, no publishing by either agent, acceptance tests T01–T15.
 
 **Accepted / changed by me:** *()*
 **Commits:** *(checkpoint)*, *(per-model settings and reviewer comparison)*, 4d197db
+
+## 2026-12-31: Step 12, numerical verifier (Claude, `claude-opus-5-5`)
+
+**Task:** Extract every numerical claim (numbers, units, percentages, dates, times), match each one to its
+evidence field with a documented keyword-to-field map (to detect swapped fields), apply the rounding rule,
+and classify each claim as correct, incorrect, unsupported or unparseable.
+
+**Models called by the system in this step:** none. The verifier is deterministic (US$0).
+The default reviewer changed to `claude-sonnet-5-6`; `claude-haiku-5-5` stays the explainer and the
+alternative reviewer.
+
+**My decisions:**
+- My four task points.
+- Adopted all of Claude's recommendations:
+  1. the keyword map decides the field, the evidence tag is the cross-check;
+  2. no keyword and no tag = unsupported;
+  3. fewer decimals than the skill asks = correct with a precision warning;
+  4. the verifier runs after the structure check, is bound to the draft SHA-256, and any non-correct
+     claim makes the status REVISION_REQUIRED;
+  5. validated on tests, the controlled cases and the real drafts at US$0.
+- Reviewer: Sonnet 5.6 by default; both reviewers to be run in Step 13.
+
+**Corrections adopted:**
+- Keywords depend on context ("mean" has 5 meanings by section and line).
+- Times are HH:MM, valid only for the forecast day.
+- Rounding is half-up in decimal arithmetic, with sign and unit, and no unit conversion.
+- Fixed wording, section references and labels are not claims.
+- IDs and hashes are checked as exact strings.
+
+**AI contribution:**
+- Wrote src/loadcast/verifier.py, config/verifier.json (50 documented entries plus entries generated
+  from the SHAP names), scripts/verify_report.py, tests/test_verifier.py (14 tests) and docs/verifier.md.
+- Integrated the verifier into Orchestrator.assess; updated config/agents.json 1.4.0 and tests/test_agents.py.
+- Classes: correct; incorrect (wrong value, wrong field/swapped, wrong unit, wrong sign, wrong date);
+  unsupported (no field, missing or null field); unparseable (approximate, malformed number or tag).
+- Tag mismatches (value correct, tag on another field) are counted separately.
+
+**AI errors or corrections (verifier gaps found on real drafts, now fixed, map 1.0.1):**
+1. A time followed by ":" ("08:00:") was read as two numbers.
+2. "fewer than 28 days" was not ignored when "days" followed.
+3. The date of "yesterday" in the sensitivity line was checked against the wrong field.
+4. Skipped fixed wording cut off the keyword window ("(26 of 28 days)").
+- Claude also miscounted twice in its replies (49 tests instead of 48; 41 warnings instead of 35 tag mismatches).
+
+**Checks / results (my runs, US$0):**
+- 207 tests passed (full suite); 48 passed (verifier and agents).
+- Synthetic: reference drafts fully verified on every day (about 85 claims each, 0 false alarms).
+- Controlled cases: T04, T05 and T10 caught without the reviewer; T09's invented SHAP value flagged as unsupported.
+- Real stored drafts (8, original versions):
+  - first run: 502 claims, 1.4% mismatch rate (7 flagged);
+  - final run: 500 claims, **0.4%** (2 flagged, both real explainer errors).
+- The 2 real errors (Step 10 drafts):
+  - "clipped at 0 kW at 10 hours", a computed count (unsupported);
+  - `{forecast_day: 2010-11-25}`, a malformed tag (unparseable).
+- 35 tag mismatches with correct values: two tags bunched together, swapped band tags, whole-list tags,
+  and a caveat tag on a date (the reviewer flagged that one too).
+- Step 11 reports RPT-2010-04-24-49334f65 and RPT-2010-11-25-8b695038: 0 mismatches.
+
+**Accepted / changed by me:** *(fill in)*
+**Commit:** 9ff3765
