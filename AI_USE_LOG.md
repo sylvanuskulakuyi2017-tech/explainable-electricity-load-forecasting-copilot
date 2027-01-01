@@ -640,3 +640,48 @@ alternative reviewer.
 
 **Accepted / changed by me:** *(fill in)*
 **Commit:** 9ff3765
+### Step 12 – Deterministic numerical verifier (commit 9ff3765, 2027-01-01)
+
+- **AI tool:** Anthropic Claude (claude.ai chat), model Claude Opus 5.5, used as coding assistant.
+- **What the AI did:** proposed the verifier design (keyword-to-field map decides the evidence field, the inline
+  evidence tag is a cross-check; half-up rounding to the quoted decimals; classes correct / incorrect
+  (wrong_value, wrong_field, wrong_unit, wrong_sign, wrong_date) / unsupported / unparseable). Wrote
+  `config/verifier.json` (map 1.0.1), `src/loadcast/verifier.py`, `scripts/verify_report.py`,
+  `tests/test_verifier.py` (14 tests), `docs/verifier.md`, and the integration into `Orchestrator.assess`
+  (any non-correct numerical claim gives REVISION_REQUIRED).
+- **What I decided:** the verifier's scope and classes (my Step 12 task), and adopting the AI's recommendation that
+  the keyword map decides and the tag cross-checks.
+- **What I verified:** ran the tests and the verifier on the real drafts on my laptop. Three runs exposed mapping
+  bugs ("peak" inside "peak hour", "mean" vs "week mean", the date of "yesterday", and others), which the AI fixed.
+  Final check on real drafts: 500 claims, 0.4% mismatches (2 real explainer errors), 35 tag mismatches with
+  correct values.
+- **Models called by the system in this step:** none (the verifier is deterministic; no API calls).
+- **Known problem found later (Step 13):** the "keyword map decides" rule produced false positives on lines
+  that mention several fields (see Step 13).
+
+### Step 13 – Pre-registered evaluation on 30 held-out origins (commits 08563e9, 6a9219e, 2027-01-01)
+
+- **AI tool:** Anthropic Claude (claude.ai chat), model Claude Opus 5.5, used as coding assistant.
+- **What the AI did:** proposed the protocol (30 distinct test days at 00:00 chosen by a fixed spacing rule,
+  3 development days excluded, primary metric = numeric mismatch rate of the original drafts, bootstrap CI
+  over cases, reviewer metric and after-revision rate reported separately). Wrote `config/eval13.json`,
+  `src/loadcast/evaluation13.py` (pre-registration with file hashes, resumable run, report, audit),
+  `scripts/evaluate_agents.py`, `tests/test_eval13.py`, `docs/eval13.md`, and after the run the read-only
+  `scripts/eval13_findings.py` with `tests/test_eval13_findings.py`. It also **proposed the manual-audit labels**
+  for all 67 flagged claims (explainer_error / verifier_gap) and for Haiku's 7 non-numeric findings
+  (valid / false_positive), with a reason for each.
+- **What I decided:** adopted the protocol; committed the pre-registration before the run; reviewed and
+  accepted the audit labels; kept the verifier frozen (no post-hoc re-scoring); reported the after-revision
+  rate as unaudited.
+- **What I verified:** ran the pilot (1 case) and the full run on my laptop, the report and audit commands, and
+  the tests. Results: primary 2.73% (67/2458, 95% CI 1.89–3.67); audited 0.77% (19 explainer errors,
+  48 verifier false positives, verifier precision 28.4%); after one revision 1.54% (unaudited); Sonnet flagged
+  0 and Haiku 7 non-numeric unsupported claims, of which 1 was valid on manual check; all 60 reviews returned
+  REVISION_REQUIRED.
+- **Limitation to disclose:** the audit labels were proposed by the AI and accepted by me, so the audit is not
+  fully independent of the AI assistant.
+- **AI errors in this step:** miscounted the test total once (40 instead of 39); underestimated the run cost
+  (estimated about US$1.65 for the remaining cases; the Sonnet reviews alone cost US$1.73).
+- **Models called by the system in this step:** `claude-haiku-5-5` (explainer, revision, Haiku reviewer) and
+  `claude-sonnet-5-6` (Sonnet reviewer), Anthropic API. Step 13: 150 API calls, US$2.00. Project total so far:
+  206 API calls, 2,619,364 input and 440,107 output tokens, US$2.55.
