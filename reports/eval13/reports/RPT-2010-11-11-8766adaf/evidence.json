@@ -1,0 +1,478 @@
+[
+ {
+  "round": 1,
+  "tool": "forecast",
+  "input": {
+   "forecast_day": "2010-11-11"
+  },
+  "is_error": false,
+  "result": {
+   "forecast_id": "catboost_ensemble_2010-11-11",
+   "forecast_day": "2010-11-11",
+   "issue_time": "2010-11-11 00:00",
+   "information_cutoff": "2010-11-10 23:00",
+   "horizon_hours": 24,
+   "model": "catboost_ensemble",
+   "model_definition": "catboost_ensemble: equal-weight mean of the forecasts of seeds 17, 29, 43",
+   "record_version": "1.1",
+   "units": {
+    "load": "kW (hourly mean)",
+    "energy": "kWh",
+    "time": "naive local clock, no summer-time shift"
+   },
+   "source": {
+    "file": "evidence/test/2010-11-11.json",
+    "sha256": "8b6a7b91435caed89baf3a1f6e328c3cd8ff2e0c2e562486d361370c579bbf78"
+   },
+   "forecast": {
+    "hourly": [
+     {
+      "time": "2010-11-11 00:00",
+      "load_kw": 0.411,
+      "band_p10_kw": 0.295,
+      "band_p90_kw": 1.111
+     },
+     {
+      "time": "2010-11-11 01:00",
+      "load_kw": 0.368,
+      "band_p10_kw": 0.299,
+      "band_p90_kw": 1.058
+     },
+     {
+      "time": "2010-11-11 02:00",
+      "load_kw": 0.367,
+      "band_p10_kw": 0.293,
+      "band_p90_kw": 0.93
+     },
+     {
+      "time": "2010-11-11 03:00",
+      "load_kw": 0.349,
+      "band_p10_kw": 0.26,
+      "band_p90_kw": 0.701
+     },
+     {
+      "time": "2010-11-11 04:00",
+      "load_kw": 0.343,
+      "band_p10_kw": 0.232,
+      "band_p90_kw": 0.662
+     },
+     {
+      "time": "2010-11-11 05:00",
+      "load_kw": 0.357,
+      "band_p10_kw": 0.24,
+      "band_p90_kw": 0.761
+     },
+     {
+      "time": "2010-11-11 06:00",
+      "load_kw": 0.763,
+      "band_p10_kw": 0.405,
+      "band_p90_kw": 1.308
+     },
+     {
+      "time": "2010-11-11 07:00",
+      "load_kw": 2.411,
+      "band_p10_kw": 1.572,
+      "band_p90_kw": 3.243
+     },
+     {
+      "time": "2010-11-11 08:00",
+      "load_kw": 2.158,
+      "band_p10_kw": 1.414,
+      "band_p90_kw": 2.861
+     },
+     {
+      "time": "2010-11-11 09:00",
+      "load_kw": 1.628,
+      "band_p10_kw": 1.095,
+      "band_p90_kw": 2.21
+     },
+     {
+      "time": "2010-11-11 10:00",
+      "load_kw": 1.703,
+      "band_p10_kw": 1.037,
+      "band_p90_kw": 2.415
+     },
+     {
+      "time": "2010-11-11 11:00",
+      "load_kw": 1.797,
+      "band_p10_kw": 1.015,
+      "band_p90_kw": 2.634
+     },
+     {
+      "time": "2010-11-11 12:00",
+      "load_kw": 1.288,
+      "band_p10_kw": 0.6,
+      "band_p90_kw": 2.376
+     },
+     {
+      "time": "2010-11-11 13:00",
+      "load_kw": 1.185,
+      "band_p10_kw": 0.41,
+      "band_p90_kw": 2.267
+     },
+     {
+      "time": "2010-11-11 14:00",
+      "load_kw": 0.717,
+      "band_p10_kw": 0.146,
+      "band_p90_kw": 1.863
+     },
+     {
+      "time": "2010-11-11 15:00",
+      "load_kw": 0.763,
+      "band_p10_kw": 0.159,
+      "band_p90_kw": 1.894
+     },
+     {
+      "time": "2010-11-11 16:00",
+      "load_kw": 0.568,
+      "band_p10_kw": 0.049,
+      "band_p90_kw": 1.751
+     },
+     {
+      "time": "2010-11-11 17:00",
+      "load_kw": 0.711,
+      "band_p10_kw": 0.215,
+      "band_p90_kw": 2.26
+     },
+     {
+      "time": "2010-11-11 18:00",
+      "load_kw": 1.405,
+      "band_p10_kw": 0.706,
+      "band_p90_kw": 2.974
+     },
+     {
+      "time": "2010-11-11 19:00",
+      "load_kw": 2.18,
+      "band_p10_kw": 1.212,
+      "band_p90_kw": 3.331
+     },
+     {
+      "time": "2010-11-11 20:00",
+      "load_kw": 2.309,
+      "band_p10_kw": 1.263,
+      "band_p90_kw": 3.393
+     },
+     {
+      "time": "2010-11-11 21:00",
+      "load_kw": 1.938,
+      "band_p10_kw": 0.83,
+      "band_p90_kw": 2.962
+     },
+     {
+      "time": "2010-11-11 22:00",
+      "load_kw": 1.522,
+      "band_p10_kw": 0.483,
+      "band_p90_kw": 2.422
+     },
+     {
+      "time": "2010-11-11 23:00",
+      "load_kw": 0.629,
+      "band_p10_kw": 0.134,
+      "band_p90_kw": 1.456
+     }
+    ],
+    "mean_kw": 1.161,
+    "min_kw": 0.343,
+    "min_time": "2010-11-11 04:00",
+    "peak_kw": 2.411,
+    "peak_time": "2010-11-11 07:00",
+    "sum_of_hourly_forecasts_kwh": 27.869,
+    "negative_hours": [],
+    "member_spread_max_kw": 0.212,
+    "hours_outside_own_band": [],
+    "band_clipped_hours": [],
+    "band_note": "the band is forecast + validation error percentiles; if the model was biased at an hour, the forecast can lie outside its own band (listed in hours_outside_own_band); the lower edge is clipped at 0 kW, the physical minimum (hours listed in band_clipped_hours)"
+   },
+   "error_band": {
+    "method": "forecast + per-hour 10th and 90th percentiles of validation residuals",
+    "source": "validation residuals of the frozen catboost_ensemble (00:00 issues), per target hour",
+    "nominal_coverage_pct": 80
+   },
+   "flags": [],
+   "caveats": [
+    "SHAP values describe how the model used its inputs (model sensitivity); they are not real-world causes.",
+    "The error band is an empirical 10-90% range of validation errors per hour, with its lower edge clipped at 0 kW (the physical minimum); it is not a guarantee.",
+    "The model was trained to minimise absolute error, so it forecasts typical (median-like) hours; the sum of hourly forecasts tends to underestimate daily energy.",
+    "The forecast uses only measurements up to the information cutoff; no information about the forecast day itself.",
+    "Historical simulation on 2010 data from one household.",
+    "On validation (2009-09-20 to 2010-04-23) the model's hourly forecasts were on average 0.107 kW below the actual load (validation MAE 0.456 kW)."
+   ]
+  }
+ },
+ {
+  "round": 1,
+  "tool": "get_residuals",
+  "input": {
+   "forecast_day": "2010-11-11"
+  },
+  "is_error": false,
+  "result": {
+   "forecast_id": "catboost_ensemble_2010-11-11",
+   "forecast_day": "2010-11-11",
+   "issue_time": "2010-11-11 00:00",
+   "information_cutoff": "2010-11-10 23:00",
+   "horizon_hours": 24,
+   "model": "catboost_ensemble",
+   "model_definition": "catboost_ensemble: equal-weight mean of the forecasts of seeds 17, 29, 43",
+   "record_version": "1.1",
+   "units": {
+    "load": "kW (hourly mean)",
+    "energy": "kWh",
+    "time": "naive local clock, no summer-time shift"
+   },
+   "source": {
+    "file": "evidence/test/2010-11-11.json",
+    "sha256": "8b6a7b91435caed89baf3a1f6e328c3cd8ff2e0c2e562486d361370c579bbf78"
+   },
+   "historical_residuals": {
+    "definition": "actual minus predicted (kW); positive = the model under-forecast",
+    "last_7_days": {
+     "days_available": 7,
+     "hours": 168,
+     "mean_kw": 0.244,
+     "mae_kw": 0.508,
+     "max_abs_kw": 3.13,
+     "max_abs_time": "2010-11-04 08:00",
+     "share_under_forecast_pct": 58.3
+    },
+    "last_28_days": {
+     "days_available": 28,
+     "hours": 672,
+     "mean_kw": 0.138,
+     "mae_kw": 0.526,
+     "max_abs_kw": 3.13,
+     "max_abs_time": "2010-11-04 08:00",
+     "share_under_forecast_pct": 53.1
+    }
+   },
+   "flags": []
+  }
+ },
+ {
+  "round": 1,
+  "tool": "get_feature_summaries",
+  "input": {
+   "forecast_day": "2010-11-11"
+  },
+  "is_error": false,
+  "result": {
+   "forecast_id": "catboost_ensemble_2010-11-11",
+   "forecast_day": "2010-11-11",
+   "issue_time": "2010-11-11 00:00",
+   "information_cutoff": "2010-11-10 23:00",
+   "horizon_hours": 24,
+   "model": "catboost_ensemble",
+   "model_definition": "catboost_ensemble: equal-weight mean of the forecasts of seeds 17, 29, 43",
+   "record_version": "1.1",
+   "units": {
+    "load": "kW (hourly mean)",
+    "energy": "kWh",
+    "time": "naive local clock, no summer-time shift"
+   },
+   "source": {
+    "file": "evidence/test/2010-11-11.json",
+    "sha256": "8b6a7b91435caed89baf3a1f6e328c3cd8ff2e0c2e562486d361370c579bbf78"
+   },
+   "recent_load": {
+    "window_start": "2010-11-04 00:00",
+    "window_end": "2010-11-10 23:00",
+    "yesterday_mean_kw": 1.352,
+    "yesterday_peak_kw": 3.372,
+    "yesterday_peak_time": "2010-11-10 10:00",
+    "yesterday_min_kw": 0.308,
+    "yesterday_min_time": "2010-11-10 04:00",
+    "week_mean_kw": 1.346,
+    "week_peak_kw": 4.463,
+    "week_peak_time": "2010-11-04 20:00",
+    "same_hours_yesterday_vs_week_mean_kw": 0.006,
+    "filled_input_hours": 0,
+    "filled_input_times": []
+   },
+   "shap": {
+    "method": "CatBoost TreeSHAP (ShapValues), mean over the three ensemble members; base value + contributions = forecast",
+    "base_value_kw": 0.966,
+    "identity": "mean_kw = base_value_kw + sum of daily_mean_contributions (up to rounding)",
+    "daily_mean_contributions": [
+     {
+      "feature": "hour",
+      "contribution_kw": -0.011
+     },
+     {
+      "feature": "lag_7d",
+      "contribution_kw": 0.046
+     },
+     {
+      "feature": "lag_6d",
+      "contribution_kw": 0.002
+     },
+     {
+      "feature": "lag_5d",
+      "contribution_kw": 0.002
+     },
+     {
+      "feature": "lag_4d",
+      "contribution_kw": 0.001
+     },
+     {
+      "feature": "lag_3d",
+      "contribution_kw": 0.007
+     },
+     {
+      "feature": "lag_2d",
+      "contribution_kw": 0.003
+     },
+     {
+      "feature": "lag_1d",
+      "contribution_kw": 0.009
+     },
+     {
+      "feature": "hour_mean",
+      "contribution_kw": 0.043
+     },
+     {
+      "feature": "hour_median",
+      "contribution_kw": 0.036
+     },
+     {
+      "feature": "hour_std",
+      "contribution_kw": -0.001
+     },
+     {
+      "feature": "hour_mean_3d",
+      "contribution_kw": 0.003
+     },
+     {
+      "feature": "weekday",
+      "contribution_kw": -0.041
+     },
+     {
+      "feature": "weekend",
+      "contribution_kw": -0.031
+     },
+     {
+      "feature": "month",
+      "contribution_kw": 0.078
+     },
+     {
+      "feature": "last",
+      "contribution_kw": -0.003
+     },
+     {
+      "feature": "mean_3h",
+      "contribution_kw": 0.021
+     },
+     {
+      "feature": "mean_24h",
+      "contribution_kw": 0.022
+     },
+     {
+      "feature": "max_24h",
+      "contribution_kw": -0.012
+     },
+     {
+      "feature": "mean_week",
+      "contribution_kw": 0.012
+     },
+     {
+      "feature": "std_week",
+      "contribution_kw": -0.012
+     },
+     {
+      "feature": "median_week",
+      "contribution_kw": 0.017
+     },
+     {
+      "feature": "evening_mean",
+      "contribution_kw": 0.004
+     }
+    ],
+    "top_features": [
+     {
+      "feature": "month",
+      "contribution_kw": 0.078,
+      "direction": "raises"
+     },
+     {
+      "feature": "lag_7d",
+      "contribution_kw": 0.046,
+      "direction": "raises"
+     },
+     {
+      "feature": "hour_mean",
+      "contribution_kw": 0.043,
+      "direction": "raises"
+     },
+     {
+      "feature": "weekday",
+      "contribution_kw": -0.041,
+      "direction": "lowers"
+     },
+     {
+      "feature": "hour_median",
+      "contribution_kw": 0.036,
+      "direction": "raises"
+     }
+    ],
+    "groups": [
+     {
+      "group": "same hour on earlier days",
+      "contribution_kw": 0.151
+     },
+     {
+      "group": "recent level",
+      "contribution_kw": 0.028
+     },
+     {
+      "group": "weekly level",
+      "contribution_kw": 0.018
+     },
+     {
+      "group": "evening pattern",
+      "contribution_kw": 0.004
+     },
+     {
+      "group": "calendar",
+      "contribution_kw": -0.005
+     }
+    ],
+    "peak_hour": {
+     "time": "2010-11-11 07:00",
+     "forecast_kw": 2.411,
+     "base_value_kw": 0.966,
+     "top_contributions": [
+      {
+       "feature": "hour",
+       "contribution_kw": 0.361,
+       "feature_value": 7.0
+      },
+      {
+       "feature": "hour_mean",
+       "contribution_kw": 0.304,
+       "feature_value": 2.306
+      },
+      {
+       "feature": "hour_median",
+       "contribution_kw": 0.199,
+       "feature_value": 2.61
+      }
+     ]
+    },
+    "detail": "omitted; call again with include_detail=true for the full 24 x 23 table"
+   },
+   "sensitivity_test": {
+    "method": "replace the last 24 input hours (yesterday) with the same clock hours one week earlier (8 days before the forecast day) and forecast again",
+    "substituted_hours": "2010-11-03 00:00 .. 2010-11-03 23:00",
+    "mean_change_kw": -0.005,
+    "peak_change_kw": 0.096,
+    "max_abs_hourly_change_kw": 0.518,
+    "max_change_time": "2010-11-11 21:00",
+    "limits": "Shows how the frozen model responds to its own inputs. It is not evidence of a real-world cause, and the substituted day is itself a real but different observation."
+   },
+   "flags": [],
+   "caveats": [
+    "SHAP values describe how the model used its inputs (model sensitivity); they are not real-world causes.",
+    "The forecast uses only measurements up to the information cutoff; no information about the forecast day itself."
+   ]
+  }
+ }
+]

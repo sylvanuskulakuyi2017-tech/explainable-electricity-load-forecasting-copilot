@@ -1,0 +1,755 @@
+{
+ "cases": {
+  "C01": {
+   "forecast_day": "2010-04-25",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:29:03+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:29:15+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:29:32+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:29:41+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-04-25-4bcfe78b"
+  },
+  "C02": {
+   "forecast_day": "2010-05-01",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:32:49+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:32:59+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:33:23+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:33:32+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-05-01-346a5150"
+  },
+  "C03": {
+   "forecast_day": "2010-05-08",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:33:43+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:33:51+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:34:09+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:34:18+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-05-08-91ec101f"
+  },
+  "C04": {
+   "forecast_day": "2010-05-14",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:34:29+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:34:38+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:34:56+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:35:04+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-05-14-4c457591"
+  },
+  "C05": {
+   "forecast_day": "2010-05-21",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:35:16+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:35:24+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:35:41+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:35:50+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-05-21-f7dde574"
+  },
+  "C06": {
+   "forecast_day": "2010-05-27",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:36:02+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:36:11+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:36:29+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:36:39+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-05-27-20206d8a"
+  },
+  "C07": {
+   "forecast_day": "2010-06-03",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:36:51+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:37:00+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:37:13+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:37:22+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-06-03-736f776f"
+  },
+  "C08": {
+   "forecast_day": "2010-06-09",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:37:33+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:37:42+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:37:59+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:38:08+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-06-09-a2110cd1"
+  },
+  "C09": {
+   "forecast_day": "2010-06-16",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:38:20+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:38:29+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:38:44+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:38:53+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-06-16-ac948654"
+  },
+  "C10": {
+   "forecast_day": "2010-06-22",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:39:05+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:39:15+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:39:29+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:39:38+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-06-22-ff97059a"
+  },
+  "C11": {
+   "forecast_day": "2010-06-29",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:39:49+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:39:59+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:40:17+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:40:25+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-06-29-6b40179e"
+  },
+  "C12": {
+   "forecast_day": "2010-07-05",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:40:37+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:40:49+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:41:02+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:41:11+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-07-05-17fe38e4"
+  },
+  "C13": {
+   "forecast_day": "2010-07-12",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:41:23+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:41:32+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:41:46+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:41:56+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-07-12-72e16724"
+  },
+  "C14": {
+   "forecast_day": "2010-07-18",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:42:07+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:42:18+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:42:38+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:42:47+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-07-18-05647249"
+  },
+  "C15": {
+   "forecast_day": "2010-07-25",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:42:59+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:43:12+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:43:30+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:43:39+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-07-25-f096c7a0"
+  },
+  "C16": {
+   "forecast_day": "2010-07-31",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:43:51+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:43:58+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:44:16+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:44:24+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-07-31-984896cf"
+  },
+  "C17": {
+   "forecast_day": "2010-08-07",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:44:36+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:44:43+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:44:59+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:45:08+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-08-07-4da4c109"
+  },
+  "C18": {
+   "forecast_day": "2010-08-13",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:45:20+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:45:25+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:45:38+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:45:48+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-08-13-7926322c"
+  },
+  "C19": {
+   "forecast_day": "2010-09-03",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:45:59+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:46:11+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:46:27+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:46:36+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-09-03-d1b9aa38"
+  },
+  "C20": {
+   "forecast_day": "2010-09-09",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:46:48+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:46:59+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:47:26+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:47:35+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-09-09-59372019"
+  },
+  "C21": {
+   "forecast_day": "2010-09-16",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:47:47+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:47:59+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:48:11+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:48:20+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-09-16-faac2d6b"
+  },
+  "C22": {
+   "forecast_day": "2010-09-22",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:48:32+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:48:39+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:48:57+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:49:07+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-09-22-2184fcd3"
+  },
+  "C23": {
+   "forecast_day": "2010-10-10",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:49:18+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:49:35+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:49:58+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:50:08+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-10-10-bde96ad3"
+  },
+  "C24": {
+   "forecast_day": "2010-10-16",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:50:20+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:50:27+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:50:44+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:50:53+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-10-16-6df4667a"
+  },
+  "C25": {
+   "forecast_day": "2010-10-23",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:51:05+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:51:12+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:51:32+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:51:42+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-10-23-00d4aac6"
+  },
+  "C26": {
+   "forecast_day": "2010-10-29",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:51:53+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:52:02+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:52:25+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:52:34+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-10-29-bca6c69b"
+  },
+  "C27": {
+   "forecast_day": "2010-11-05",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:52:45+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:52:54+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:53:09+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:53:18+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-11-05-265d020e"
+  },
+  "C28": {
+   "forecast_day": "2010-11-11",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:53:29+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:53:37+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:53:52+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:54:01+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-11-11-8766adaf"
+  },
+  "C29": {
+   "forecast_day": "2010-11-18",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:54:12+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:54:20+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:54:45+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:54:54+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-11-18-5b0dd072"
+  },
+  "C30": {
+   "forecast_day": "2010-11-24",
+   "steps": {
+    "explain": {
+     "time": "2027-01-01T09:55:05+00:00",
+     "version": 1
+    },
+    "review:haiku": {
+     "time": "2027-01-01T09:55:13+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r1.json"
+    },
+    "review:sonnet": {
+     "time": "2027-01-01T09:55:31+00:00",
+     "status": "REVISION_REQUIRED",
+     "review": "v1_r2.json"
+    },
+    "revise": {
+     "time": "2027-01-01T09:55:40+00:00",
+     "version": 2,
+     "from_review": "v1_r2.json"
+    }
+   },
+   "report_id": "RPT-2010-11-24-8e799efa"
+  }
+ },
+ "preregistration_sha256": "21bca082685dcf4b774fb07eb10c8fa638d0d5968516295ac797ada5cba09f42"
+}

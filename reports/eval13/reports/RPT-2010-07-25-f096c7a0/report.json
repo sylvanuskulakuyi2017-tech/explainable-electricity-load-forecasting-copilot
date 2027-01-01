@@ -1,0 +1,128 @@
+{
+ "report_id": "RPT-2010-07-25-f096c7a0",
+ "created": "2027-01-01T09:42:59+00:00",
+ "forecast_day": "2010-07-25",
+ "forecast_id": "catboost_ensemble_2010-07-25",
+ "information_cutoff": "2010-07-24 23:00",
+ "evidence_sha256": "6858f2024a804b1a3a2a75c4829b81b56facfb7d3b399d3e8516b45d07e0a851",
+ "evidence_file_sha256": "0c98c9743cc0805dcdde87452f7a210818f72c8513aaade5a5e61c7bfa292440",
+ "evidence_sources": [
+  {
+   "file": "evidence/test/2010-07-25.json",
+   "sha256": "45a014959b3e01e2c5710ad8840ba7a98ba31cf320559dcb3841d31fb4cdf40e"
+  }
+ ],
+ "evidence_manifest_sha256": "8f1bd6e4ef308e6120f0640ade44b77669ba336d0e3d8b48d1600f188ed24d05",
+ "skill": {
+  "name": "forecast-report",
+  "version": "1.3.0",
+  "path": "/home/kulakunyi-sylvanus/Desktop/Explainable-Electricity-Load-Forecasting-Copilot/elec-copilot/skills/forecast-report/SKILL.md",
+  "sha256": "20aeb0c2fd7be2c025585de76fc3e28b3cf7f3c54bc9a6ec17690f57c5f3a38a"
+ },
+ "versions": [
+  {
+   "version": 1,
+   "author": "explainer",
+   "parent": null,
+   "created": "2027-01-01T09:42:59+00:00",
+   "sha256": "d983173f4c7f457d02aceba5eb13427a6f4aaad68ca87148a5f96cde0b18284d",
+   "file": "drafts/v1.md",
+   "note": "original explainer response, saved before any review or editing",
+   "run": {
+    "role": "explainer",
+    "run_id": "20270101T094247_c320d6",
+    "model": "claude-haiku-5-5",
+    "complete": true,
+    "stop_reason": "end_turn",
+    "tool_calls": [
+     {
+      "round": 1,
+      "tool": "forecast",
+      "input": {
+       "forecast_day": "2010-07-25"
+      },
+      "is_error": false
+     },
+     {
+      "round": 1,
+      "tool": "get_residuals",
+      "input": {
+       "forecast_day": "2010-07-25"
+      },
+      "is_error": false
+     },
+     {
+      "round": 1,
+      "tool": "get_feature_summaries",
+      "input": {
+       "forecast_day": "2010-07-25"
+      },
+      "is_error": false
+     }
+    ],
+    "tools_offered": [
+     "forecast",
+     "get_feature_summaries",
+     "get_residuals"
+    ],
+    "api_calls": 2,
+    "cache_hits": 0,
+    "cost_usd": 0.0035152,
+    "instructions": {
+     "prompt": "prompts/explainer.md",
+     "skill": {
+      "name": "forecast-report",
+      "version": "1.3.0",
+      "path": "/home/kulakunyi-sylvanus/Desktop/Explainable-Electricity-Load-Forecasting-Copilot/elec-copilot/skills/forecast-report/SKILL.md",
+      "sha256": "20aeb0c2fd7be2c025585de76fc3e28b3cf7f3c54bc9a6ec17690f57c5f3a38a"
+     }
+    }
+   },
+   "review_status": "REVISION_REQUIRED",
+   "review": "reviews/v1_r2.json"
+  },
+  {
+   "version": 2,
+   "author": "explainer",
+   "parent": 1,
+   "created": "2027-01-01T09:43:39+00:00",
+   "sha256": "97855bc2bf5e501eab188ed3c444b4a79f3a08e67ab2d20e0ec073e62fd324d9",
+   "file": "drafts/v2.md",
+   "note": "revision of v1 after review 2027-01-01T09:43:30+00:00",
+   "run": {
+    "role": "explainer",
+    "kind": "revision",
+    "run_id": "20270101T094330_858a86",
+    "model": "claude-haiku-5-5",
+    "complete": true,
+    "stop_reason": "end_turn",
+    "api_calls": 1,
+    "cache_hits": 0,
+    "cost_usd": 0.0030123
+   },
+   "review_status": "NOT_REVIEWED",
+   "review": null
+  }
+ ],
+ "reviews": [
+  {
+   "version": 1,
+   "file": "reviews/v1_r1.json",
+   "status": "REVISION_REQUIRED",
+   "draft_sha256": "d983173f4c7f457d02aceba5eb13427a6f4aaad68ca87148a5f96cde0b18284d",
+   "evidence_sha256": "6858f2024a804b1a3a2a75c4829b81b56facfb7d3b399d3e8516b45d07e0a851",
+   "reviewed": "2027-01-01T09:43:12+00:00"
+  },
+  {
+   "version": 1,
+   "file": "reviews/v1_r2.json",
+   "status": "REVISION_REQUIRED",
+   "draft_sha256": "d983173f4c7f457d02aceba5eb13427a6f4aaad68ca87148a5f96cde0b18284d",
+   "evidence_sha256": "6858f2024a804b1a3a2a75c4829b81b56facfb7d3b399d3e8516b45d07e0a851",
+   "reviewed": "2027-01-01T09:43:30+00:00"
+  }
+ ],
+ "approval_status": "PENDING_HUMAN_APPROVAL (Step 14)",
+ "published": false,
+ "publication_attempts": []
+}
