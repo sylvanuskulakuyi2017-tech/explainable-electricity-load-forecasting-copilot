@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "decided": "2027-01-01 by the student (Step 13): 30 held-out origins at 00:00 chosen by round(i*(N-1)/29) from the test days minus the 3 development days; numerical claims exclude identifiers; automatic verifier result is primary, with a manual audit of every flagged claim; protocol and hashes pre-registered before the run, no change to map or prompts after seeing results; cache mode refresh; optional result after one revision (revise + verify v2, no re-review)",
+  "cases": {
+    "n": 30,
+    "issue_time": "00:00",
+    "issue_time_note": "the frozen model and all evidence records are issued at 00:00 only; other issue hours would need a new model and new evidence after the test scoring",
+    "pool": "evidence/index.csv forecast days (UCI test period) minus the excluded development days",
+    "excluded_development_days": ["2010-04-24", "2010-08-30", "2010-11-25"],
+    "excluded_reason": "used to develop the skill and tune the reviewer prompt (Steps 9-12), so not held out",
+    "rule": "case i (i = 0..n-1) is pool[floor(i*(len(pool)-1)/(n-1) + 0.5)]"
+  },
+  "metrics": {
+    "primary": {
+      "name": "numeric mismatch rate (original explanations)",
+      "definition": "100 * (incorrect + unsupported + unparseable numerical claims) / all quoted numerical claims, pooled over the original explainer drafts (version 1, before any review or revision), as classified by the Step 12 verifier",
+      "numerical_claim_kinds": ["power", "energy", "percent", "hours", "days", "number", "watt", "time", "datetime", "date"],
+      "excluded_kinds": ["id"],
+      "excluded_note": "forecast ID, evidence file path and SHA-256 are identifiers, reported separately; fixed wording of the skill is not a claim",
+      "interval": "95% percentile bootstrap over cases, 10000 resamples, seed 13",
+      "also_reported": ["per-case rates (mean, median, min, max)", "breakdown by status, subtype, claim kind and report section", "incomplete or failed drafts"]
+    },
+    "audit": "every flagged claim of the primary metric is labelled by hand as explainer_error or verifier_gap (audit.csv); the audited rate counts only explainer errors and the verifier's precision is reported; the automatic rate stays the primary result",
+    "reviewer_non_numeric_unsupported": {
+      "definition": "reviewer findings (source reviewer) with category unsupported_causality or unsupported_claim whose quoted claim contains no numerical claim (per the verifier's extraction)",
+      "reported_per_reviewer": ["total", "mean per draft", "share of drafts with at least one"],
+      "note": "a separate metric, not inside the numeric mismatch rate"
+    },
+    "optional_after_revision": {
+      "definition": "the numeric mismatch rate of version 2: one explainer revision given the Sonnet review's findings, verified again; no second review",
+      "label": "SEPARATE RESULT - after review and one revision"
+    }
+  },
+  "reviewers": [
+    {"label": "sonnet", "model": "claude-sonnet-5-6", "default": true},
+    {"label": "haiku", "model": "claude-haiku-5-5"}
+  ],
+  "revision_uses_reviewer": "sonnet",
+  "cache_mode": "refresh",
+  "cache_note": "fresh API responses for every call, also saved to the local cache so the run can be replayed",
+  "preregistered_files": ["skills/forecast-report/SKILL.md", "prompts/explainer.md", "prompts/reviewer.md",
+                          "config/verifier.json", "config/agents.json", "config/llm.json", "config/eval13.json",
+                          "src/loadcast/verifier.py", "src/loadcast/skill.py", "src/loadcast/agents/schemas.py",
+                          "src/loadcast/agents/orchestrator.py", "evidence/manifest.json"],
+  "output_dir": "reports/eval13"
+}

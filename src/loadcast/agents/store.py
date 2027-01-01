@@ -137,6 +137,9 @@ class ReportStore:
         ver = self.meta(rid)["versions"][version - 1]
         return json.loads((self._dir(rid) / ver["review"]).read_text()) if ver["review"] else None
 
+    def review_file(self, rid: str, name: str) -> dict:
+        return json.loads((self._dir(rid) / "reviews" / name).read_text())
+
     def trace(self, rid: str, entries: list[dict], role: str, version: int | None) -> None:
         with (self._dir(rid) / "trace.jsonl").open("a") as f:
             for e in entries:

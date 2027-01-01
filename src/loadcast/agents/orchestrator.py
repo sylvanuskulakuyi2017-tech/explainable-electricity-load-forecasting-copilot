@@ -138,10 +138,12 @@ class Orchestrator:
         self.store.add_review(rid, version, record)
         return self._summary(rid, version)
 
-    def revise(self, rid: str, version: int | None = None, *, review: bool = True) -> dict:
+    def revise(self, rid: str, version: int | None = None, *, review: bool = True, review_name: str | None = None) -> dict:
+        """One explainer revision of `version`, given the findings of its latest review or of the review file
+        `review_name` (e.g. 'v1_r2.json')."""
         meta = self.store.meta(rid)
         version = version or len(meta["versions"])
-        rev = self.store.review(rid, version)
+        rev = self.store.review_file(rid, review_name) if review_name else self.store.review(rid, version)
         if rev is None:
             raise ValueError(f"{rid} v{version} has not been reviewed; review it before asking for a revision")
         res = explainer.revise(self.store.evidence(rid), self.store.draft(rid, version), rev["findings"], self.root,

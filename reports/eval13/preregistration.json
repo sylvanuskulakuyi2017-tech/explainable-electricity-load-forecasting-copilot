@@ -1,0 +1,114 @@
+{
+ "created": "2027-01-01T09:28:47+00:00",
+ "manifest_sha256": "b628f20acf07fcbf46856c139de1e40809de918e8dac883c60d0bd759cc61a6f",
+ "protocol": {
+  "version": "1.0.0",
+  "decided": "2027-01-01 by the student (Step 13): 30 held-out origins at 00:00 chosen by round(i*(N-1)/29) from the test days minus the 3 development days; numerical claims exclude identifiers; automatic verifier result is primary, with a manual audit of every flagged claim; protocol and hashes pre-registered before the run, no change to map or prompts after seeing results; cache mode refresh; optional result after one revision (revise + verify v2, no re-review)",
+  "cases": {
+   "n": 30,
+   "issue_time": "00:00",
+   "issue_time_note": "the frozen model and all evidence records are issued at 00:00 only; other issue hours would need a new model and new evidence after the test scoring",
+   "pool": "evidence/index.csv forecast days (UCI test period) minus the excluded development days",
+   "excluded_development_days": [
+    "2010-04-24",
+    "2010-08-30",
+    "2010-11-25"
+   ],
+   "excluded_reason": "used to develop the skill and tune the reviewer prompt (Steps 9-12), so not held out",
+   "rule": "case i (i = 0..n-1) is pool[floor(i*(len(pool)-1)/(n-1) + 0.5)]"
+  },
+  "metrics": {
+   "primary": {
+    "name": "numeric mismatch rate (original explanations)",
+    "definition": "100 * (incorrect + unsupported + unparseable numerical claims) / all quoted numerical claims, pooled over the original explainer drafts (version 1, before any review or revision), as classified by the Step 12 verifier",
+    "numerical_claim_kinds": [
+     "power",
+     "energy",
+     "percent",
+     "hours",
+     "days",
+     "number",
+     "watt",
+     "time",
+     "datetime",
+     "date"
+    ],
+    "excluded_kinds": [
+     "id"
+    ],
+    "excluded_note": "forecast ID, evidence file path and SHA-256 are identifiers, reported separately; fixed wording of the skill is not a claim",
+    "interval": "95% percentile bootstrap over cases, 10000 resamples, seed 13",
+    "also_reported": [
+     "per-case rates (mean, median, min, max)",
+     "breakdown by status, subtype, claim kind and report section",
+     "incomplete or failed drafts"
+    ]
+   },
+   "audit": "every flagged claim of the primary metric is labelled by hand as explainer_error or verifier_gap (audit.csv); the audited rate counts only explainer errors and the verifier's precision is reported; the automatic rate stays the primary result",
+   "reviewer_non_numeric_unsupported": {
+    "definition": "reviewer findings (source reviewer) with category unsupported_causality or unsupported_claim whose quoted claim contains no numerical claim (per the verifier's extraction)",
+    "reported_per_reviewer": [
+     "total",
+     "mean per draft",
+     "share of drafts with at least one"
+    ],
+    "note": "a separate metric, not inside the numeric mismatch rate"
+   },
+   "optional_after_revision": {
+    "definition": "the numeric mismatch rate of version 2: one explainer revision given the Sonnet review's findings, verified again; no second review",
+    "label": "SEPARATE RESULT - after review and one revision"
+   }
+  },
+  "reviewers": [
+   {
+    "label": "sonnet",
+    "model": "claude-sonnet-5-6",
+    "default": true
+   },
+   {
+    "label": "haiku",
+    "model": "claude-haiku-5-5"
+   }
+  ],
+  "revision_uses_reviewer": "sonnet",
+  "cache_mode": "refresh",
+  "cache_note": "fresh API responses for every call, also saved to the local cache so the run can be replayed",
+  "preregistered_files": [
+   "skills/forecast-report/SKILL.md",
+   "prompts/explainer.md",
+   "prompts/reviewer.md",
+   "config/verifier.json",
+   "config/agents.json",
+   "config/llm.json",
+   "config/eval13.json",
+   "src/loadcast/verifier.py",
+   "src/loadcast/skill.py",
+   "src/loadcast/agents/schemas.py",
+   "src/loadcast/agents/orchestrator.py",
+   "evidence/manifest.json"
+  ],
+  "output_dir": "reports/eval13"
+ },
+ "file_sha256": {
+  "skills/forecast-report/SKILL.md": "20aeb0c2fd7be2c025585de76fc3e28b3cf7f3c54bc9a6ec17690f57c5f3a38a",
+  "prompts/explainer.md": "fa79e71c84f7054512b1f30f06508711888a1a0f3ba07726d9164096d4afba2a",
+  "prompts/reviewer.md": "3d3fed3998f62a7a1c018bd83e4e6bcf785ea731a3995af0488736d107061855",
+  "config/verifier.json": "82890cf67264c315a750e16e46f94bee1607ea85e18b1ae827082df67572da01",
+  "config/agents.json": "27a5848060cbc26e5dff08cdae9c6565b2ebce1b9d622a9e15d660d5027e3cec",
+  "config/llm.json": "bff2216d1a323a09ddc0c76895633a6290640d22aa7262a3e9f3f52986162eff",
+  "config/eval13.json": "b0bb7f71e0dfe9398c80aed0eb3a446a6a6f7b3d863fade2d640db6bf9774cc7",
+  "src/loadcast/verifier.py": "e743436b5b8ed43478500b5702c9f6dfa711e4c1025b2ab9943d072cd5fd5868",
+  "src/loadcast/skill.py": "b4c5f1135267e52e5b5c8b5d3f5c5f44915cbbbfb491d0402d0926ec310ae908",
+  "src/loadcast/agents/schemas.py": "b852a357ddbc28e558932e9c7f28d8763b5d00a017a163cdd3f3d98597db367a",
+  "src/loadcast/agents/orchestrator.py": "4b4c05b547328dc83ca2f431ba15b5358eee3237e3d102cb8a324eb45ad2814f",
+  "evidence/manifest.json": "8f1bd6e4ef308e6120f0640ade44b77669ba336d0e3d8b48d1600f188ed24d05"
+ },
+ "models": {
+  "explainer": "claude-haiku-5-5",
+  "reviewers": [
+   "claude-sonnet-5-6",
+   "claude-haiku-5-5"
+  ]
+ },
+ "cumulative_usd_before": 0.5422129
+}

@@ -1,0 +1,223 @@
+{
+ "created": "2027-01-01T09:28:47+00:00",
+ "protocol_version": "1.0.0",
+ "rule": "case i (i = 0..n-1) is pool[floor(i*(len(pool)-1)/(n-1) + 0.5)]",
+ "pool_size": 189,
+ "excluded_development_days": [
+  "2010-04-24",
+  "2010-08-30",
+  "2010-11-25"
+ ],
+ "cases": [
+  {
+   "case": "C01",
+   "i": 0,
+   "pool_index": 0,
+   "forecast_day": "2010-04-25",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C02",
+   "i": 1,
+   "pool_index": 6,
+   "forecast_day": "2010-05-01",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C03",
+   "i": 2,
+   "pool_index": 13,
+   "forecast_day": "2010-05-08",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C04",
+   "i": 3,
+   "pool_index": 19,
+   "forecast_day": "2010-05-14",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C05",
+   "i": 4,
+   "pool_index": 26,
+   "forecast_day": "2010-05-21",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C06",
+   "i": 5,
+   "pool_index": 32,
+   "forecast_day": "2010-05-27",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C07",
+   "i": 6,
+   "pool_index": 39,
+   "forecast_day": "2010-06-03",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C08",
+   "i": 7,
+   "pool_index": 45,
+   "forecast_day": "2010-06-09",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C09",
+   "i": 8,
+   "pool_index": 52,
+   "forecast_day": "2010-06-16",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C10",
+   "i": 9,
+   "pool_index": 58,
+   "forecast_day": "2010-06-22",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C11",
+   "i": 10,
+   "pool_index": 65,
+   "forecast_day": "2010-06-29",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C12",
+   "i": 11,
+   "pool_index": 71,
+   "forecast_day": "2010-07-05",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C13",
+   "i": 12,
+   "pool_index": 78,
+   "forecast_day": "2010-07-12",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C14",
+   "i": 13,
+   "pool_index": 84,
+   "forecast_day": "2010-07-18",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C15",
+   "i": 14,
+   "pool_index": 91,
+   "forecast_day": "2010-07-25",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C16",
+   "i": 15,
+   "pool_index": 97,
+   "forecast_day": "2010-07-31",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C17",
+   "i": 16,
+   "pool_index": 104,
+   "forecast_day": "2010-08-07",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C18",
+   "i": 17,
+   "pool_index": 110,
+   "forecast_day": "2010-08-13",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C19",
+   "i": 18,
+   "pool_index": 117,
+   "forecast_day": "2010-09-03",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C20",
+   "i": 19,
+   "pool_index": 123,
+   "forecast_day": "2010-09-09",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C21",
+   "i": 20,
+   "pool_index": 130,
+   "forecast_day": "2010-09-16",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C22",
+   "i": 21,
+   "pool_index": 136,
+   "forecast_day": "2010-09-22",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C23",
+   "i": 22,
+   "pool_index": 143,
+   "forecast_day": "2010-10-10",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C24",
+   "i": 23,
+   "pool_index": 149,
+   "forecast_day": "2010-10-16",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C25",
+   "i": 24,
+   "pool_index": 156,
+   "forecast_day": "2010-10-23",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C26",
+   "i": 25,
+   "pool_index": 162,
+   "forecast_day": "2010-10-29",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C27",
+   "i": 26,
+   "pool_index": 169,
+   "forecast_day": "2010-11-05",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C28",
+   "i": 27,
+   "pool_index": 175,
+   "forecast_day": "2010-11-11",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C29",
+   "i": 28,
+   "pool_index": 182,
+   "forecast_day": "2010-11-18",
+   "issue_time": "00:00"
+  },
+  {
+   "case": "C30",
+   "i": 29,
+   "pool_index": 188,
+   "forecast_day": "2010-11-24",
+   "issue_time": "00:00"
+  }
+ ]
+}
